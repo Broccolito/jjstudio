@@ -26,9 +26,17 @@
   --focus:        #1C1915;
   --sun:          #E0B176;   /* honey — the one warm light source in the field figure */
 
-  /* Type */
+  /* Type. Newsreader, Noto Serif SC and Inter are self-hosted — see src/styles/fonts.css
+     and assets/fonts/README.md. Everything after them is a system face and stays in the
+     stack on purpose: a character the subsets miss has to degrade to Songti, not to tofu.
+     Newsreader leads every serif stack because its @font-face declares no CJK range, so
+     Han never matches it and falls straight through to the Chinese face — which is how
+     Latin inside a Chinese sentence ends up set in Newsreader, as the spec wants.
+     The kai faces in --font-voice are macOS-only and not vendored; Noto Serif SC is the
+     last resort before the browser default so a Windows visitor gets the page's own serif
+     for a pull-quote rather than whatever `serif` happens to mean there. */
   --font-serif: "Newsreader","Noto Serif SC","Songti SC","STSong",serif;
-  --font-voice: "Newsreader","LXGW WenKai","Kaiti SC","STKaiti",serif;
+  --font-voice: "Newsreader","LXGW WenKai","Kaiti SC","STKaiti","Noto Serif SC",serif;
   --font-label: "Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 
   --fs-label:   clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);

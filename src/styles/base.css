@@ -16,7 +16,10 @@ body {
   line-height: var(--lh-body);
   font-weight: var(--wght-text);
   font-variation-settings: "opsz" 16;
-  font-feature-settings: "onum","pnum";
+  /* Not "onum": none of the vendored faces has an oldstyle figure set, so it was a
+     no-op dressed up as a decision. tools/build-fonts.py prints the features each
+     face actually carries — check there before adding one back. */
+  font-feature-settings: "pnum";
   text-wrap: pretty;
   overflow-x: hidden;
 }
@@ -49,7 +52,7 @@ body {
   line-height: var(--lh-label);
   letter-spacing: var(--tr-label);
   font-weight: 500;
-  font-feature-settings: "lnum","tnum","cv11";
+  font-feature-settings: "tnum","cv11";
   color: var(--ink-faint);
   text-transform: uppercase;
 }
@@ -80,7 +83,7 @@ h2, .h2 {
 :lang(zh-Hans) .voice { font-style: normal; }
 .caption { font-family: var(--font-label); font-size: var(--fs-label);
   line-height: var(--lh-label); color: var(--ink-faint);
-  font-feature-settings: "lnum","tnum"; margin-block-start: var(--s-3); }
+  font-feature-settings: "tnum"; margin-block-start: var(--s-3); }
 
 /* ---- masthead ---------------------------------------------------------- */
 .masthead {
@@ -157,7 +160,7 @@ h2, .h2 {
 .legend li { display: grid; grid-template-columns: 2.2em 1fr; gap: var(--s-3);
   margin-block-end: var(--s-5); align-items: baseline; }
 .legend .n { font-family: var(--font-label); font-size: var(--fs-label);
-  font-feature-settings: "lnum","tnum"; color: var(--accent); }
+  font-feature-settings: "tnum"; color: var(--accent); }
 .legend .t { color: var(--ink-soft); }
 .legend li[aria-current="true"] .t { color: var(--ink); }
 
@@ -166,7 +169,7 @@ h2, .h2 {
 .svc__title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 350;
   font-variation-settings: "opsz" 60; letter-spacing: var(--tr-h2); }
 .svc__price { font-family: var(--font-label); font-size: var(--fs-body);
-  font-feature-settings: "lnum","tnum"; color: var(--ink); letter-spacing: .01em; }
+  font-feature-settings: "tnum"; color: var(--ink); letter-spacing: .01em; }
 .svc__incl { color: var(--ink-faint); font-size: var(--fs-label);
   font-family: var(--font-label); line-height: var(--lh-label); }
 

@@ -2,7 +2,7 @@
    Text is in the HTML at first paint, so crawlers, link previews and the animation code
    never wait on a dictionary — which is why this is a build step and not a client-side
    string swap. */
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "./page.mjs";
@@ -66,12 +66,68 @@ function i18nLint(all) {
   console.log(`  i18n lint passed: ${Object.keys(maps[a]).length} keys, both locales`);
 }
 
+/* Noto Serif SC is cut to exactly the characters the content uses — the full face is 25 MB
+   per weight and could never be served. The cost of that is a trap: add one Chinese
+   character to content/zh.json and it has no glyph in the served font, so the browser walks
+   on to Songti SC and the page shows a single character in a different typeface. Nobody
+   catches that in review.
+
+   tools/build-fonts.py writes what it actually cut, intersected with the unicode-range each
+   @font-face declares, to assets/fonts/fonts.json. This refuses to build once the content
+   has outgrown it, and names the character and the key it came from. Same idea for the
+   files themselves: a 404 on a font is invisible on screen, it just looks like a fallback. */
+function fontCoverageLint(all) {
+  const errs = [];
+  if (!existsSync(join(ROOT, "assets/fonts/fonts.json"))) {
+    console.error("\nfont coverage lint failed:");
+    console.error("  assets/fonts/fonts.json is missing — run: python3 tools/build-fonts.py");
+    process.exit(1);
+  }
+  const fonts = read("assets/fonts/fonts.json");
+  for (const f of fonts.faces)
+    if (!existsSync(join(ROOT, "assets/fonts", f.file)))
+      errs.push(`face file missing: assets/fonts/${f.file}`);
+
+  /* `covered` is sorted inclusive [lo, hi] runs — 1300-odd codepoints once the wide
+     U+4E00-9FFF declaration is intersected with what was really cut, so a flat Set is
+     cheaper than parsing a font binary here and cheaper than searching the runs. */
+  const covered = new Set();
+  for (const [lo, hi] of fonts.covered) for (let c = lo; c <= hi; c++) covered.add(c);
+
+  /* Same traversal as content_codepoints() in tools/build-fonts.py: every string value,
+     no key skipped. Control characters are not glyphs, so they are not the gate's business. */
+  const seen = new Map();
+  const walk = (v, where) => {
+    if (typeof v === "string") {
+      for (const ch of v) {
+        const cp = ch.codePointAt(0);
+        if (cp >= 0x20 && !covered.has(cp) && !seen.has(cp)) seen.set(cp, where);
+      }
+    } else if (v && typeof v === "object")
+      for (const [k, x] of Object.entries(v)) walk(x, where ? `${where}.${k}` : k);
+  };
+  for (const [name, c] of Object.entries(all)) walk(c, name);
+
+  for (const [cp, where] of [...seen.entries()].sort((a, b) => a[0] - b[0]))
+    errs.push(`U+${cp.toString(16).toUpperCase().padStart(4, "0")} "${String.fromCodePoint(cp)}" `
+      + `at ${where} is in no vendored face — it would fall back to a system typeface`);
+
+  if (errs.length) {
+    console.error("\nfont coverage lint failed:");
+    errs.forEach((e) => console.error("  " + e));
+    console.error("  fix: python3 tools/build-fonts.py   (re-cuts the subsets and the manifest)");
+    process.exit(1);
+  }
+  console.log(`  font coverage passed: ${covered.size} codepoints across ${fonts.faces.length} faces`);
+}
+
 const shared = read("content/shared.json");
 const content = Object.fromEntries(LOCALES.map(({ locale }) => [locale, read(`content/${locale}.json`)]));
 const manifest = existsSync(join(ROOT, "assets/web/manifest.json")) ? read("assets/web/manifest.json") : { images: [] };
 
 console.log("building…");
 i18nLint(content);
+fontCoverageLint({ ...content, shared });
 const figures = await loadFigures();
 
 rmSync(DIST, { recursive: true, force: true });
@@ -115,6 +171,16 @@ cpSync(join(ROOT, "src/styles"), join(DIST, "styles"), { recursive: true });
 cpSync(join(ROOT, "src/app.js"), join(DIST, "app.js"));
 for (const d of ["web", "brand"]) {
   if (existsSync(join(ROOT, "assets", d))) cpSync(join(ROOT, "assets", d), join(DIST, "assets", d), { recursive: true });
+}
+/* Fonts are hand-picked rather than copied wholesale: assets/fonts/source/ holds 26 MB of
+   upstream variable TTFs (git-ignored, the input to tools/build-fonts.py) and must never
+   reach dist/. The OFL files do travel with the subsets — redistributing an OFL face
+   without its licence is not allowed. fonts.json and the README stay out; they are build
+   inputs and documentation, not something to serve. */
+mkdirSync(join(DIST, "assets/fonts"), { recursive: true });
+for (const f of readdirSync(join(ROOT, "assets/fonts"))) {
+  if (f.endsWith(".woff2") || /^OFL.*\.txt$/.test(f))
+    cpSync(join(ROOT, "assets/fonts", f), join(DIST, "assets/fonts", f));
 }
 console.log("  assets, styles, sitemap, robots copied");
 console.log("done → dist/");

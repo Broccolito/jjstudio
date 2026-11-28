@@ -70,6 +70,23 @@ export function figure(fig, t, { labelPrefix, id }) {
   </div>`;
 }
 
+/* Which self-hosted faces the FIRST SCREEN actually sets, per locale. Everything else is
+   left to normal discovery: a preload that the first paint does not need competes with the
+   hero image for bandwidth, and over-preloading is the usual way this goes wrong.
+
+   en — the cover headline is .cover-h, Latin, var(--font-serif) → Newsreader roman. The
+        eyebrow, the "Jake Yang" caption and the whole masthead are .u-label →
+        var(--font-label) → Inter. The italic is not here on purpose: it is only used by
+        .voice, whose first instance is the pull-quote in section 2, below the fold.
+   zh — the cover headline and lede are Han → Noto Serif SC. "JJ Studio" and "Jake Yang"
+        are still .u-label → Inter. Newsreader roman is NOT preloaded: above the fold the
+        Chinese page sets no Latin in the serif face at all, it first needs it for the
+        equipment names much further down. */
+const PRELOAD_FONTS = {
+  en: ["newsreader-latin-roman.woff2", "inter-latin.woff2"],
+  zh: ["noto-serif-sc-subset.woff2", "inter-latin.woff2"],
+};
+
 export function render({ content, shared, locale, lang, manifest, figures, altLocale }) {
   const t = makeT(content, locale);
   const pick = (cat, slug) => (manifest.images || []).find((i) => i.category === cat && i.slug === slug);
@@ -99,6 +116,9 @@ export function render({ content, shared, locale, lang, manifest, figures, altLo
 <meta property="og:description" content="${t("meta.description")}">
 <meta property="og:locale" content="${t("meta.og_locale")}">
 <meta property="og:locale:alternate" content="${altLocale}">
+${(PRELOAD_FONTS[locale] || []).map((f) =>
+  `<link rel="preload" href="${B}/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join("\n")}
+<link rel="stylesheet" href="${B}/styles/fonts.css">
 <link rel="stylesheet" href="${B}/styles/tokens.css">
 <link rel="stylesheet" href="${B}/styles/base.css">
 <script>document.documentElement.classList.add('js');
