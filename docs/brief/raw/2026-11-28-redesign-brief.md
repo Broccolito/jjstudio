@@ -8,6 +8,11 @@ Recorded verbatim, as `CLAUDE.md` requires. The owner was looking at the deploye
 `https://broccolito.github.io/jjstudio/` and sent four screenshots: the Chinese cover, the
 portfolio section, the equipment section (Fig. 1 and Fig. 3), and the studio/field section.
 
+> That URL is kept because it is what was on screen at the time, but it is dead. Later the
+> same day the repository was transferred to `Mei-0310` and the site moved to
+> <https://mei-0310.github.io/jjstudio/>. GitHub redirects the repository but not Pages, so
+> the old address returns 404 rather than forwarding.
+
 ---
 
 > use opus model for another round (rounds) of visual check of the website ,there are a few
