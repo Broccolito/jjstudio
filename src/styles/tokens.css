@@ -4,23 +4,27 @@
 :root { color-scheme: light; }
 
 :root {
-  /* Paper stock — the default */
-  --paper:        #F3EFE7;
-  --paper-deep:   #E9E4D9;
-  --ink:          #16140F;
-  --ink-soft:     #57524A;
-  --ink-faint:    #6F695F;
-  --rule:         rgba(22,20,15,0.16);
-  --rule-strong:  rgba(22,20,15,0.38);
-  --accent:       #BF4A2A;
-  --accent-lo:    #A83F22;
-  --accent-hi:    #D56B4C;
-  --tone-0:       #CFC8BA;
-  --tone-1:       #DAD4C7;
-  --tone-2:       #E4DED2;
-  --tone-3:       #EEE9DE;
-  --focus:        #16140F;
-  --sun:          #F2B36B;
+  /* Paper stock — the default.
+     Natural materials only: paper, raw linen, walnut. The accent is a wood tone rather
+     than a signal colour, because the page sits behind photographs and a saturated accent
+     would compete with skin and fabric. Nothing here is more saturated than a material
+     you could actually hold. */
+  --paper:        #F4F0E7;   /* warm paper */
+  --paper-deep:   #E7E0D3;   /* raw linen — mats, placeholders, figure ground */
+  --ink:          #1C1915;   /* dark walnut, not black */
+  --ink-soft:     #5A5349;
+  --ink-faint:    #736B5F;
+  --rule:         rgba(28,25,21,0.14);
+  --rule-strong:  rgba(28,25,21,0.34);
+  --accent:       #9C6F49;   /* walnut */
+  --accent-lo:    #865E3C;   /* walnut, shadowed face */
+  --accent-hi:    #BE9068;   /* walnut, lit face */
+  --tone-0:       #CFC6B6;   /* figure tones: four warm neutrals, darkest face first */
+  --tone-1:       #DBD3C3;
+  --tone-2:       #E5DED0;
+  --tone-3:       #EFEADF;
+  --focus:        #1C1915;
+  --sun:          #E0B176;   /* honey — the one warm light source in the field figure */
 
   /* Type */
   --font-serif: "Newsreader","Noto Serif SC","Songti SC","STSong",serif;
@@ -79,16 +83,16 @@
 
 /* The Ink stock. One passage only — the light-build section — so the seam means something. */
 [data-stock="ink"] {
-  --paper:       #0E0D0B;
-  --paper-deep:  #17150F;
-  --ink:         #F0ECE3;
-  --ink-soft:    #A49D91;
-  --ink-faint:   #8A8276;
-  --rule:        rgba(240,236,227,0.18);
-  --rule-strong: rgba(240,236,227,0.42);
-  --tone-0:      #2A2721;
-  --tone-1:      #35312A;
-  --tone-2:      #413C33;
-  --tone-3:      #4D473D;
-  --focus:       #F0ECE3;
+  --paper:       #14120E;   /* the same walnut, taken down to near-black */
+  --paper-deep:  #1D1A15;
+  --ink:         #F1ECE1;
+  --ink-soft:    #A69D8D;
+  --ink-faint:   #8B8273;
+  --rule:        rgba(241,236,225,0.16);
+  --rule-strong: rgba(241,236,225,0.40);
+  --tone-0:      #2B2620;
+  --tone-1:      #363029;
+  --tone-2:      #423B32;
+  --tone-3:      #4E463B;
+  --focus:       #F1ECE1;
 }

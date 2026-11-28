@@ -1,24 +1,23 @@
 // Fig. 1 — Camera and standard zoom, exploding along the optical axis.
 //
-// Canon EOS R5 body (138.5 x 97.5 x 88 mm) with the RF 24-70mm f/2.8 L IS USM
-// (125.7 mm long, 88.5 mm max diameter, 82 mm filter thread).
+// Canon EOS R5 body (138.5 x 97.5 x 88 mm) carrying the RF 24-70mm f/2.8 L IS
+// USM (125.7 mm long, 88.5 mm maximum diameter, 82 mm filter thread).
 //
 // World units are millimetres. The optical axis runs along world +Y, which at
-// azimuth 45 reads as a diagonal from upper right (body) to lower left (hood),
-// so the explode fans across the frame rather than up or sideways.
+// azimuth 45 reads as a diagonal: the body sits upper right, the lens train
+// runs down to the lower left, so the explode fans across the frame.
 //
-//   +X  screen right-and-down  — the grip side of the body
-//   +Y  screen left-and-down    — forward along the optical axis, toward the viewer
-//   +Z  screen up               — up from the baseplate
+//   +X  screen right-and-down   the grip side of the body
+//   +Y  screen left-and-down    forward along the optical axis, toward the viewer
+//   +Z  screen up               up from the baseplate
 //
-// See src/figures/CONTRACT.md. No text, no colour literals, tones t0-t3 only,
-// with the sensor as the single lit part.
+// See src/figures/CONTRACT.md. No text, no colour literals; fills are t0-t3
+// with the sensor as the single lit part, strokes are ln and cr.
 
 import {
   circleRing,
   corners,
   cylinder,
-  dotGrid,
   extrude,
   fitProjection,
   insetPlan,
@@ -64,70 +63,79 @@ const ELEVATION = 30;
 
 /* ------------------------------------------------------------------ geometry */
 
-// Optical axis height above the baseplate, and the lathe frame that every
-// round part of the lens is turned on. s = millimetres forward of the mount
-// flange face, so s = 0 is where lens meets body.
+// Height of the optical axis above the baseplate. s = millimetres forward of
+// the mount flange, so s = 0 is where the lens meets the body.
 const AXIS_Z = 43;
 
 // Body shell.
 const BODY = { x: -69, y: -66, w: 137, d: 66, r: 7 };
 const BODY_H = 80;
-const GRIP = { x: 35, y: -32, w: 34.25, d: 42, r: 11 };
-const GRIP_H = 74;
+const GRIP = { x: 31, y: -30, w: 38.25, d: 40, r: 13 };
+const GRIP_H = 76;
+const PANEL_Z = [6, 62];
 const HUMP = { x: -20, y: -70, w: 40, d: 50, r: 7 };
 const HUMP_Z = 78;
 const HUMP_H = 17.5;
 const SHOE = { x: -7, y: -52, w: 16, d: 22, r: 1.5 };
-const SHOULDER = { x: 22, y: -52, w: 36, d: 26, r: 3 };
+const SHOULDER = { x: 20, y: -54, w: 36, d: 26, r: 3 };
 
-// Sensor stack. The sensor plane sits 20 mm behind the mount flange.
-const SENSOR_Y = -20;
+// Sensor stack: stabiliser frame, mount plate, the sensor itself, cover glass
+// in its frame. The sensor plane sits 20 mm behind the mount flange.
 const IS_FRAME = { x: -32, y: -27.4, w: 64, d: 3.2, r: 2.5 };
 const IS_Z = [22, 64];
 const PLATE = { x: -27, y: -24.2, w: 54, d: 2.6, r: 1.5 };
 const PLATE_Z = [28, 58];
 const DIE = { x: -18, y: -21.6, w: 36, d: 1.6, r: 0 };
 const DIE_Z = [31, 55];
-const GLASS_Y = [-20, -18.8];
+const COVER_Y = -20;
+const COVER = [
+  { x: -20, w: 40, z: [54.5, 56.5] },
+  { x: -20, w: 40, z: [29.5, 31.5] },
+  { x: -20, w: 2.5, z: [31.5, 54.5] },
+  { x: 17.5, w: 2.5, z: [31.5, 54.5] },
+];
 
-// Card bay.
-const DOOR = { x: 66.8, y: -58, w: 2.6, d: 36, r: 2 };
+// Card bay: door panel on the grip side, CFexpress ahead of SD.
+const DOOR = { x: 66.8, y: -60, w: 2.6, d: 38, r: 2 };
 const DOOR_Z = [12, 58];
-const CFE = { x: 30, y: -32, w: 38.5, d: 3.8, r: 0.8 };
+const CFE = { x: 30, y: -34, w: 38.5, d: 3.8, r: 0.8 };
 const CFE_Z = [22, 51.8];
-const SDC = { x: 36, y: -52, w: 32, d: 2.1, r: 0.5 };
+const SDC = { x: 36, y: -55, w: 32, d: 2.1, r: 0.5 };
 const SDC_Z = [17, 41];
 
-// Battery.
-const BATT = { x: 33, y: -28, w: 33, d: 21, r: 2.5 };
+// Battery, standing in the grip.
+const BATT = { x: 32, y: -26, w: 33, d: 21, r: 2.5 };
 const BATT_Z = [2, 58];
 
 // Lens stations along s.
 const MOUNT = { s0: 0, s1: 6, rOut: 34, rBore: 27.5, rStep: 21 };
 const REAR = { s0: 6, s1: 26, rOut: 33, rBore: 29 };
-const BARREL = { s0: 26, s1: 102, rCollar: 43.4, rFocus: 43.9, rInner: 38.2, rFront: 43.2 };
+const BARREL = { s0: 26, s1: 86, rCollar: 43.4, rFocus: 43.9, rInner: 38.2 };
 const ZOOM = { s0: 56, s1: 84, rIn: 38.2, rOut: 44.25 };
-const FRONT = { s0: 102, s1: 126, rOut: 42.6, rThread: 41, rBore: 38.6 };
-const HOOD = { s0: 118, sFlare: 134, rCollar: 46.6, rBore: 43.4, lip: 160, petal: 12, taper: 0.2, wall: 1.6 };
+const FRONT = { s0: 86, s1: 126, rOut: 43.2, rThread: 41, rBore: 38.6, step: 119.4 };
+const HOOD = { s0: 122, sFlare: 132, rCollar: 46.6, rBore: 43.6, lip: 158, petal: 15, taper: 0.3, wall: 1.8 };
 
 const hoodRadius = (s) => HOOD.rCollar + (s - HOOD.sFlare) * HOOD.taper;
-// Two long petals top and bottom, two short at the sides: the classic petal cut.
+// Two long petals top and bottom, two short at the sides: the petal cut.
 const hoodLip = (angle) => HOOD.lip - HOOD.petal * Math.cos(2 * angle);
+const HOOD_MAX_S = HOOD.lip + HOOD.petal;
+const HOOD_MAX_R = hoodRadius(HOOD_MAX_S);
 
-// Explode travel, world millimetres, outermost first. Lens parts run forward
-// along +Y; body parts run back along -Y, the card door swinging out on +X and
-// the battery dropping on -Z so the two halves fan apart.
+// Explode travel in world millimetres, outermost first. The lens train runs
+// forward on +Y with widening gaps; the body side fans into three directions
+// that match how the parts actually come out — the sensor back out of the
+// chassis, the card door sideways off the grip, the battery down out of it.
 const TRAVEL = {
-  hood: [0, 118, 0],
-  frontGroup: [0, 96, 0],
-  zoomRing: [0, 90, 0],
-  barrel: [0, 32, 0],
-  rearGroup: [0, 16, 0],
-  mountRing: [0, 5, 0],
-  bodyShell: [0, -9, 0],
-  sensor: [0, -82, 0],
-  cardDoor: [38, -90, 0],
-  battery: [0, -104, -24],
+  hood: [0, 150, 0],
+  frontGroup: [0, 118, 0],
+  zoomRing: [0, 106, 0],
+  barrel: [0, 46, 0],
+  rearGroup: [0, 22, 0],
+  mountRing: [0, 6, 0],
+  bodyShell: [0, -12, 0],
+  sensor: [0, -104, 24],
+  cardDoor: [80, -6, 0],
+  battery: [4, -6, -98],
 };
 
 export const PARTS = [
@@ -143,17 +151,17 @@ export const PARTS = [
   "battery",
 ];
 
-// Rest-state bounding boxes, used only to size the projection so that the
-// fully exploded figure still fits the viewBox.
+// Rest-state bounding boxes, used only to size the projection so the fully
+// exploded figure still fits the viewBox.
 const BOXES = {
-  hood: [-55, 55, HOOD.s0, hoodLip(Math.PI / 2), AXIS_Z - 55, AXIS_Z + 55],
+  hood: [-HOOD_MAX_R, HOOD_MAX_R, HOOD.s0, HOOD_MAX_S, AXIS_Z - HOOD_MAX_R, AXIS_Z + HOOD_MAX_R],
   frontGroup: [-FRONT.rOut, FRONT.rOut, FRONT.s0, FRONT.s1, AXIS_Z - FRONT.rOut, AXIS_Z + FRONT.rOut],
   zoomRing: [-ZOOM.rOut, ZOOM.rOut, ZOOM.s0, ZOOM.s1, AXIS_Z - ZOOM.rOut, AXIS_Z + ZOOM.rOut],
   barrel: [-BARREL.rFocus, BARREL.rFocus, BARREL.s0, BARREL.s1, AXIS_Z - BARREL.rFocus, AXIS_Z + BARREL.rFocus],
   rearGroup: [-REAR.rOut, REAR.rOut, REAR.s0, REAR.s1, AXIS_Z - REAR.rOut, AXIS_Z + REAR.rOut],
   mountRing: [-MOUNT.rOut, MOUNT.rOut, MOUNT.s0, MOUNT.s1, AXIS_Z - MOUNT.rOut, AXIS_Z + MOUNT.rOut],
-  bodyShell: [BODY.x, GRIP.x + GRIP.w, HUMP.y, GRIP.y + GRIP.d, 0, HUMP_Z + HUMP_H],
-  sensor: [IS_FRAME.x, IS_FRAME.x + IS_FRAME.w, IS_FRAME.y, GLASS_Y[1], IS_Z[0], IS_Z[1]],
+  bodyShell: [BODY.x, GRIP.x + GRIP.w, HUMP.y, GRIP.y + GRIP.d, 0, HUMP_Z + HUMP_H + 2],
+  sensor: [IS_FRAME.x, IS_FRAME.x + IS_FRAME.w, IS_FRAME.y, COVER_Y + 1.2, IS_Z[0], IS_Z[1]],
   cardDoor: [CFE.x, DOOR.x + DOOR.w, SDC.y, DOOR.y + DOOR.d, DOOR_Z[0], DOOR_Z[1]],
   battery: [BATT.x, BATT.x + BATT.w, BATT.y, BATT.y + BATT.d, BATT_Z[0], BATT_Z[1]],
 };
@@ -173,7 +181,7 @@ const area = (cls, d) => (d ? `<path class="${cls}" d="${d}"/>` : "");
 const TONES = { mask: "t1", shades: ["t0", "t1", "t2", "t3"], top: "t3" };
 const ACCENT = { mask: "lit-side", shades: ["lit-side", "lit-side", "lit", "lit"], top: "lit-top" };
 
-// One solid: an opaque mask, the four tone bands, its top face, creases, then
+// One solid: an opaque mask, the four tone bands, the top face, creases, then
 // the outline last so the hairline sits over its own fill.
 function solid(paths, { lit = false, mask = true, outline = true, crease = true, inner = "", extra = "" } = {}) {
   const map = lit ? ACCENT : TONES;
@@ -196,8 +204,8 @@ const dots = (points, { radius = 0.85, cls = "t0" } = {}) =>
     ? `<g class="${cls}">${points.map(([x, y]) => `<circle cx="${num(x)}" cy="${num(y)}" r="${radius}"/>`).join("")}</g>`
     : "";
 
-// ribsOf with a fade returns {d, alpha} rows; bucket them so knurling softens
-// toward the silhouette instead of stopping dead.
+// ribsOf with a fade returns {d, alpha} rows: bucket them so knurling softens
+// toward the silhouette instead of piling up into a solid band.
 function faded(list, cls = "cr") {
   const groups = new Map();
   for (const entry of list) {
@@ -246,8 +254,8 @@ function runsByKey(keys) {
   return out;
 }
 
-// A quad-strip surface from rows of matched 3D rings. Used for the petal hood,
-// whose lip is a wave on a cone and so is not a body of revolution.
+// A quad-strip surface built from matched rings. Used for the petal hood,
+// whose lip is a wave cut across a cone and so is not a body of revolution.
 function shellBands(rows, P, refOf) {
   const V = viewOf(P);
   const L = lightOf(P);
@@ -263,8 +271,7 @@ function shellBands(rows, P, refOf) {
     for (let j = 0; j < count; j++) {
       const next = (j + 1) % count;
       let normal = unit3(cross3(sub3(B[j], A[j]), sub3(A[next], A[j])));
-      const reference = refOf(i, j);
-      if (dot3(normal, reference) < 0) normal = mul3(normal, -1);
+      if (dot3(normal, refOf(i, j)) < 0) normal = mul3(normal, -1);
       keys.push(dot3(normal, V) > 1e-6 ? Math.min(3, bandOf(dot3(normal, L))) : null);
     }
     for (const { key, run } of runsByKey(keys)) {
@@ -272,16 +279,15 @@ function shellBands(rows, P, refOf) {
       buckets[key].push(pathOf(oriented(points), true));
     }
     for (let j = 0; j < count; j++) {
-      const previous = keys[(j + count - 1) % count] !== null;
-      if (previous !== (keys[j] !== null)) edges.push(pathOf([flatA[j], flatB[j]]));
+      if ((keys[(j + count - 1) % count] !== null) !== (keys[j] !== null)) edges.push(pathOf([flatA[j], flatB[j]]));
     }
   }
   const shades = buckets.map((list) => list.join(""));
   return { fill: shades.join(""), shades, top: "", crease: "", outline: edges.join("") };
 }
 
-// An annular sector drawn flat on a radial face: bayonet lugs, contact blocks.
-function sector(F, s, rIn, rOut, from, to, P, steps = 12) {
+// An annular sector drawn flat on a radial face: bayonet lugs.
+function sector(F, s, rIn, rOut, from, to, P, steps = 14) {
   const outer = Array.from({ length: steps + 1 }, (_, i) => iso(pointOf(F, s, rOut, from + ((to - from) * i) / steps), P));
   const inner = Array.from({ length: steps + 1 }, (_, i) => iso(pointOf(F, s, rIn, to + ((from - to) * i) / steps), P));
   return pathOf([...outer, ...inner], true);
@@ -289,23 +295,19 @@ function sector(F, s, rIn, rOut, from, to, P, steps = 12) {
 
 const closedRing = (points, P) => pathOf(points.map((point) => iso(point, P)), true);
 
-// A dot on an upright face of a box, offset a hair clear of the surface.
-const faceDot = (x, y, z, P) => iso([x, y, z], P);
-
 /* ------------------------------------------------------------------- figure */
 
 export function build(opts = {}) {
-  const pad = opts.pad ?? 13;
+  const pad = opts.pad ?? 12;
 
   // Size the projection on the fully exploded figure so nothing leaves the
-  // frame when the scroll runs the explode to 1.
+  // frame when the scroll drives the explode to 1.
   const extent = [];
   for (const id of PARTS) {
     const [x0, x1, y0, y1, z0, z1] = BOXES[id];
     const [mx, my, mz] = TRAVEL[id];
-    for (const [dx, dy, dz] of [[0, 0, 0], [mx, my, mz]]) {
+    for (const [dx, dy, dz] of [[0, 0, 0], [mx, my, mz]])
       for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) extent.push([x + dx, y + dy, z + dz]);
-    }
   }
   const P = fitProjection(extent, WIDTH, HEIGHT, { pad, azimuth: AZIMUTH, elevation: ELEVATION });
 
@@ -319,12 +321,16 @@ export function build(opts = {}) {
     return `<g class="pc" data-piece="${id}" data-m="${num(mx)},${num(my)},${num(mz)}"${tag}>${body}</g>`;
   };
 
+  // A pane standing upright in the x/z plane, thin along y: sensor layers,
+  // cards, the card door. extrude builds the prism, this names the faces.
+  const pane = ({ x, y, w, d, r = 0, z }, options = {}) =>
+    solid(extrude(ringOf({ x, y, w, d, r }, r > 0 ? 5 : 1), z[0], z[1] - z[0], P, { convex: true, bevel: options.bevel ?? 0 }), options);
+
   /* ---------------------------------------------------------------- battery */
 
-  const batteryBody = extrude(ringOf(BATT, 6), BATT_Z[0], BATT_Z[1] - BATT_Z[0], P, { convex: true, bevel: 1.2 });
   const battTop = BATT_Z[1];
   const contactPads = [0, 1, 2].map((index) => {
-    const x = BATT.x + 7 + index * 8;
+    const x = BATT.x + 6.5 + index * 8;
     return onTop(
       [
         [x, BATT.y + 5],
@@ -339,129 +345,96 @@ export function build(opts = {}) {
   });
   const battery = piece(
     "battery",
-    solid(batteryBody, {
+    solid(extrude(ringOf(BATT, 6), BATT_Z[0], BATT_Z[1] - BATT_Z[0], P, { convex: true, bevel: 1.2 }), {
       inner: [
-        // Terminal pads on the crown, a latch slot and the case seam.
         contactPads.map((d) => area("t0", d)).join(""),
         contactPads.map((d) => cr(d)).join(""),
         cr(lineOnTop([BATT.x + 1.5, BATT.y + 17.5], [BATT.x + BATT.w - 1.5, BATT.y + 17.5], battTop, P)),
-        cr(sideSeam(BATT, BATT_Z[0] + 8, P, 6)),
-        cr(sideSeam(BATT, BATT_Z[1] - 13, P, 6)),
+        cr(sideSeam(BATT, BATT_Z[0] + 9, P, 6)),
+        cr(sideSeam(BATT, BATT_Z[1] - 14, P, 6)),
       ].join(""),
     }),
   );
 
   /* -------------------------------------------------------------- card door */
 
-  const sdCard = extrude(ringOf(SDC, 4), SDC_Z[0], SDC_Z[1] - SDC_Z[0], P, { convex: true });
-  const cfCard = extrude(ringOf(CFE, 4), CFE_Z[0], CFE_Z[1] - CFE_Z[0], P, { convex: true });
-  const doorPanel = extrude(ringOf(DOOR, 6), DOOR_Z[0], DOOR_Z[1] - DOOR_Z[0], P, { convex: true, bevel: 0.9 });
-  const knuckles = [DOOR_Z[0] + 5, DOOR_Z[1] - 11].map((z) =>
-    solid(cylinder(DOOR.x + 1.3, DOOR.y + 2.6, 2.6, z, 6, P, 20), { crease: false }),
-  );
-  // Contact fingers at the inner end of each card, and the pull seam on the door.
-  const cardFace = (plan, zs, bands, from) =>
-    bands
-      .map((offset) => segment([plan.x + offset, plan.y + plan.d, zs[0] + 3], [plan.x + offset, plan.y + plan.d, zs[1] - 3], P))
-      .join("") + (from ? "" : "");
+  // Contact fingers on the buried end of a card, drawn on its forward face.
+  const fingers = (plan, zs, count, pitch) =>
+    Array.from({ length: count }, (_, index) =>
+      segment(
+        [plan.x + 2.4 + index * pitch, plan.y + plan.d, zs[0] + 3],
+        [plan.x + 2.4 + index * pitch, plan.y + plan.d, zs[1] - 3],
+        P,
+      ),
+    ).join("");
+  const faceRect = (plan, zs, from, inset) =>
+    pathOf(
+      [
+        at([plan.x + from, plan.y + plan.d, zs[0] + inset]),
+        at([plan.x + plan.w - 2.4, plan.y + plan.d, zs[0] + inset]),
+        at([plan.x + plan.w - 2.4, plan.y + plan.d, zs[1] - inset]),
+        at([plan.x + from, plan.y + plan.d, zs[1] - inset]),
+      ],
+      true,
+    );
   const cardDoor = piece(
     "cardDoor",
     [
-      solid(sdCard, {
-        inner: [
-          cr(cardFace(SDC, SDC_Z, [2.2, 4.2, 6.2, 8.2, 10.2, 12.2, 14.2, 16.2])),
-          cr(
-            pathOf([
-              at([SDC.x + 20, SDC.y + SDC.d, SDC_Z[0] + 3]),
-              at([SDC.x + SDC.w - 2, SDC.y + SDC.d, SDC_Z[0] + 3]),
-              at([SDC.x + SDC.w - 2, SDC.y + SDC.d, SDC_Z[1] - 3]),
-              at([SDC.x + 20, SDC.y + SDC.d, SDC_Z[1] - 3]),
-            ], true),
-          ),
-        ].join(""),
+      pane({ ...SDC, z: SDC_Z }, { inner: cr(fingers(SDC, SDC_Z, 8, 2)) + cr(faceRect(SDC, SDC_Z, 20, 3)) }),
+      pane({ ...CFE, z: CFE_Z }, { inner: cr(fingers(CFE, CFE_Z, 9, 2)) + cr(faceRect(CFE, CFE_Z, 23, 4)) }),
+      pane({ ...DOOR, z: DOOR_Z }, {
+        bevel: 0.9,
+        inner: cr(planOutline(insetPlan(DOOR, 0.9), DOOR_Z[1], P, 5)) + cr(sideSeam(DOOR, DOOR_Z[0] + 23, P, 5)),
       }),
-      solid(cfCard, {
-        inner: [
-          cr(cardFace(CFE, CFE_Z, [2.4, 4.4, 6.4, 8.4, 10.4, 12.4, 14.4, 16.4, 18.4])),
-          cr(
-            pathOf([
-              at([CFE.x + 23, CFE.y + CFE.d, CFE_Z[0] + 4]),
-              at([CFE.x + CFE.w - 2.5, CFE.y + CFE.d, CFE_Z[0] + 4]),
-              at([CFE.x + CFE.w - 2.5, CFE.y + CFE.d, CFE_Z[1] - 4]),
-              at([CFE.x + 23, CFE.y + CFE.d, CFE_Z[1] - 4]),
-            ], true),
-          ),
-        ].join(""),
-      }),
-      solid(doorPanel, {
-        inner: [
-          cr(planOutline(insetPlan(DOOR, 0.9), DOOR_Z[1], P, 6)),
-          cr(sideSeam(insetPlan(DOOR, -0.05), DOOR_Z[0] + 23, P, 6)),
-        ].join(""),
-      }),
-      knuckles.join(""),
+      [DOOR_Z[0] + 5, DOOR_Z[1] - 11]
+        .map((z) => solid(cylinder(DOOR.x + 1.3, DOOR.y + 2.6, 2.6, z, 6, P, 20), { crease: false }))
+        .join(""),
     ].join(""),
-    at([CFE.x + 8 + TRAVEL.cardDoor[0], CFE.y + CFE.d + TRAVEL.cardDoor[1], CFE_Z[1] - 2]),
+    at([CFE.x + 8 + TRAVEL.cardDoor[0], CFE.y + CFE.d + TRAVEL.cardDoor[1], CFE_Z[1]]),
   );
 
   /* ----------------------------------------------------------------- sensor */
 
-  const isFrame = extrude(ringOf(IS_FRAME, 6), IS_Z[0], IS_Z[1] - IS_Z[0], P, { convex: true, bevel: 1 });
   const actuators = [-26, 26].map((x) => {
     const A = frameAlong([x, IS_FRAME.y, AXIS_Z], [0, 1, 0]);
     return solid(disc(-3.4, 0, 6.4, A, P, { steps: 28 }), { crease: false });
   });
-  const mountPlate = extrude(ringOf(PLATE, 6), PLATE_Z[0], PLATE_Z[1] - PLATE_Z[0], P, { convex: true, bevel: 0.8 });
-  const die = extrude(ringOf(DIE, 2), DIE_Z[0], DIE_Z[1] - DIE_Z[0], P, { convex: true });
-  // Cover glass carried in a frame, so the lit sensor face reads through it.
-  const coverBars = [
-    { x: -20, y: GLASS_Y[0], w: 40, d: 1.2, r: 0, z: [54.5, 56.5] },
-    { x: -20, y: GLASS_Y[0], w: 40, d: 1.2, r: 0, z: [29.5, 31.5] },
-    { x: -20, y: GLASS_Y[0], w: 2.5, d: 1.2, r: 0, z: [31.5, 54.5] },
-    { x: 17.5, y: GLASS_Y[0], w: 2.5, d: 1.2, r: 0, z: [31.5, 54.5] },
-  ].map((bar) => solid(extrude(ringOf(bar, 2), bar.z[0], bar.z[1] - bar.z[0], P, { convex: true }), { crease: false }));
   const sensor = piece(
     "sensor",
     [
-      solid(isFrame, {
-        inner: [
-          cr(planOutline(insetPlan(IS_FRAME, 4.5), IS_Z[1], P, 6)),
+      pane({ ...IS_FRAME, z: IS_Z }, {
+        bevel: 1,
+        inner:
+          cr(planOutline(insetPlan(IS_FRAME, 4.5), IS_Z[1], P, 5)) +
           dots(corners(insetPlan(IS_FRAME, 2.6)).map(([x, y]) => at([x, y, IS_Z[1]])), { radius: 0.8 }),
-        ].join(""),
       }),
       actuators.join(""),
-      solid(mountPlate, {
+      pane({ ...PLATE, z: PLATE_Z }, {
+        bevel: 0.8,
         inner: dots(corners(insetPlan(PLATE, 3)).map(([x, y]) => at([x, y, PLATE_Z[1]])), { radius: 0.8 }),
       }),
-      solid(die, {
+      pane({ ...DIE, z: DIE_Z }, {
         lit: true,
         inner: cr(
           pathOf(
             [
-              at([DIE.x + 1.6, DIE.y + DIE.d, DIE_Z[0] + 1.6]),
-              at([DIE.x + DIE.w - 1.6, DIE.y + DIE.d, DIE_Z[0] + 1.6]),
-              at([DIE.x + DIE.w - 1.6, DIE.y + DIE.d, DIE_Z[1] - 1.6]),
-              at([DIE.x + 1.6, DIE.y + DIE.d, DIE_Z[1] - 1.6]),
+              at([DIE.x + 1.8, DIE.y + DIE.d, DIE_Z[0] + 1.8]),
+              at([DIE.x + DIE.w - 1.8, DIE.y + DIE.d, DIE_Z[0] + 1.8]),
+              at([DIE.x + DIE.w - 1.8, DIE.y + DIE.d, DIE_Z[1] - 1.8]),
+              at([DIE.x + 1.8, DIE.y + DIE.d, DIE_Z[1] - 1.8]),
             ],
             true,
           ),
         ),
       }),
-      coverBars.join(""),
+      COVER.map((bar) => pane({ x: bar.x, y: COVER_Y, w: bar.w, d: 1.2, z: bar.z }, { crease: false })).join(""),
     ].join(""),
-    at([DIE.x + DIE.w, DIE.y + DIE.d + TRAVEL.sensor[1], DIE_Z[1]]),
+    at([DIE.x + DIE.w, DIE.y + DIE.d + TRAVEL.sensor[1], DIE_Z[1] + TRAVEL.sensor[2]]),
   );
 
   /* ------------------------------------------------------------- body shell */
 
-  const mainShell = slabOf(BODY, 0, BODY_H, P, 8, 1.4);
-  const gripShell = slabOf(GRIP, 0, GRIP_H, P, 8, 1.2);
-  const gripPanelPlan = insetPlan(GRIP, 2.6);
-  const gripPanel = slabOf(gripPanelPlan, 5, 58, P, 8, 0.8);
-  const hump = slabOf(HUMP, HUMP_Z, HUMP_H, P, 8, 1.2);
-  const shoe = slabOf(SHOE, HUMP_Z + HUMP_H, 2, P, 6);
-  const shoulder = slabOf(SHOULDER, BODY_H, 1.4, P, 6);
-
+  const gripPanelPlan = insetPlan(GRIP, 2.8);
   // Fine stipple on the inset rubber panel: one dot column per visible facet.
   const panelRing = ringOf(gripPanelPlan, 8);
   const stipple = [];
@@ -471,323 +444,302 @@ export function build(opts = {}) {
     const dx = bx - ax;
     const dy = by - ay;
     const length = Math.hypot(dx, dy) || 1;
-    if ((dy / length) * vx + (-dx / length) * vy <= 0.2) continue;
-    for (let z = 11; z <= 55; z += 7.5) stipple.push(at([ax + dx * 0.5, ay + dy * 0.5, z]));
+    if ((dy / length) * vx + (-dx / length) * vy <= 0.25) continue;
+    for (let z = PANEL_Z[0] + 5; z <= PANEL_Z[1] - 5; z += 8) stipple.push(at([ax + dx * 0.5, ay + dy * 0.5, z]));
   }
 
-  const shutter = cylinder(52, -8, 7, GRIP_H, 3.2, P, 24, 0.7);
-  const frontDial = cylinder(50, -6, 9.5, GRIP_H - 3.4, 3.4, P, 24);
-  const topDial = cylinder(14, -30, 9, BODY_H, 3.4, P, 24, 0.6);
-  const buttons = [
-    [31, -26, 3.2],
-    [40, -26, 3.2],
-    [49, -26, 3.2],
-  ].map(([cx, cy, r]) => solid(cylinder(cx, cy, r, BODY_H, 1.6, P, 16), { crease: false }));
-
+  const releaseFrame = frameAlong([-43, 0, 54], [0, 1, 0]);
   const bodyShell = piece(
     "bodyShell",
     [
-      solid(mainShell, {
+      solid(slabOf(BODY, 0, BODY_H, P, 8, 1.4), {
         inner: [
-          // Top-plate seam, baseplate seam, and the card-door seam with its lip.
           cr(sideSeam(BODY, BODY_H - 8, P, 8)),
           cr(sideSeam(BODY, 4.5, P, 8)),
+          // Card-door seam and its thumb lip on the grip-side plate.
           cr(
             pathOf(
               [
                 at([BODY.x + BODY.w + 0.15, -60, 12]),
-                at([BODY.x + BODY.w + 0.15, -24, 12]),
-                at([BODY.x + BODY.w + 0.15, -24, 58]),
+                at([BODY.x + BODY.w + 0.15, -22, 12]),
+                at([BODY.x + BODY.w + 0.15, -22, 58]),
                 at([BODY.x + BODY.w + 0.15, -60, 58]),
               ],
               true,
             ),
           ),
-          cr(segment([BODY.x + BODY.w + 0.15, -27, 20], [BODY.x + BODY.w + 0.15, -27, 50], P)),
+          cr(segment([BODY.x + BODY.w + 0.15, -26, 20], [BODY.x + BODY.w + 0.15, -26, 50], P)),
           dots(
             [
               [-62, 0.25, 7],
               [-62, 0.25, 73],
               [-43, 0.25, 76],
-              [-43, 0.25, 4],
+              [-24, 0.25, 7],
             ].map(([x, y, z]) => at([x, y, z])),
             { radius: 0.85 },
           ),
-          // Port-cluster door on the far shoulder reads as one shallow panel.
-          cr(
-            pathOf(
-              [
-                at([-66, -10, 18]),
-                at([-66, -10, 62]),
-                at([-66, -52, 62]),
-                at([-66, -52, 18]),
-              ],
-              true,
-            ),
-          ),
         ].join(""),
       }),
-      solid(shoulder, { inner: dots(corners(insetPlan(SHOULDER, 3.4)).map(([x, y]) => at([x, y, BODY_H + 1.5])), { radius: 0.8 }) }),
-      buttons.join(""),
-      solid(topDial, { inner: cr(onTop(circleRing(14, -30, 5.5, 28), BODY_H + 3.4, P, true)) }),
-      solid(hump, {
+      solid(disc(0, 3.2, 5.6, releaseFrame, P, { steps: 24 }), { crease: false }),
+      solid(slabOf(SHOULDER, BODY_H, 1.4, P, 6), {
+        inner: dots(corners(insetPlan(SHOULDER, 3.4)).map(([x, y]) => at([x, y, BODY_H + 1.5])), { radius: 0.8 }),
+      }),
+      [
+        [28, -22, 3.2],
+        [37, -22, 3.2],
+        [46, -22, 3.2],
+      ]
+        .map(([cx, cy, r]) => solid(cylinder(cx, cy, r, BODY_H, 1.6, P, 16), { crease: false }))
+        .join(""),
+      solid(slabOf(HUMP, HUMP_Z, HUMP_H, P, 8, 1.2), {
         inner: [
           cr(sideSeam(HUMP, HUMP_Z + 2.5, P, 8)),
-          dots([[-16, -22, HUMP_Z + 12], [16, -22, HUMP_Z + 12]].map(([x, y, z]) => at([x, y, z])), { radius: 0.8 }),
+          dots([[-16, -22, HUMP_Z + 12], [16, -22, HUMP_Z + 12]].map((point) => at(point)), { radius: 0.8 }),
         ].join(""),
       }),
-      solid(shoe, { inner: cr(onTop(ringOf(insetPlan(SHOE, 2.2), 4), HUMP_Z + HUMP_H + 2, P, true)) }),
-      solid(gripShell, {
-        inner: cr(sideSeam(GRIP, GRIP_H - 6, P, 8)),
+      solid(slabOf(SHOE, HUMP_Z + HUMP_H, 2, P, 6), {
+        inner: cr(onTop(ringOf(insetPlan(SHOE, 2.2), 4), HUMP_Z + HUMP_H + 2, P, true)),
       }),
-      solid(gripPanel, {
-        inner: [cr(planOutline(gripPanelPlan, 63, P, 8)), dots(stipple, { radius: 0.55, cls: "t0" })].join(""),
+      solid(slabOf(GRIP, 0, GRIP_H, P, 10, 1.2), { inner: cr(sideSeam(GRIP, GRIP_H - 7, P, 10)) }),
+      solid(slabOf(gripPanelPlan, PANEL_Z[0], PANEL_Z[1] - PANEL_Z[0], P, 10, 0.8), {
+        inner: cr(planOutline(gripPanelPlan, PANEL_Z[1], P, 10)) + dots(stipple, { radius: 0.5 }),
       }),
-      solid(frontDial, { crease: false }),
-      solid(shutter, { inner: cr(onTop(circleRing(52, -8, 3.4, 24), GRIP_H + 3.2, P, true)) }),
+      solid(cylinder(48, -4, 9.5, GRIP_H - 3.6, 3.6, P, 24), { crease: false }),
+      solid(cylinder(50, -6, 7, GRIP_H, 3.2, P, 24, 0.7), {
+        inner: cr(onTop(circleRing(50, -6, 3.4, 24), GRIP_H + 3.2, P, true)),
+      }),
     ].join(""),
   );
 
-  /* -------------------------------------------------------------- mount ring */
+  /* ------------------------------------------------------------- mount ring */
 
-  const mountPaths = lathe(
-    [
-      [MOUNT.s0, MOUNT.rStep],
-      [MOUNT.s0, MOUNT.rOut],
-      [MOUNT.s1, MOUNT.rOut],
-      [MOUNT.s1, MOUNT.rBore],
-      [1.6, MOUNT.rBore],
-      [1.6, MOUNT.rStep],
-    ],
-    F,
-    P,
-    { fill: "mask", steps: 96 },
-  );
   const lugs = [0, 1, 2]
-    .map((index) => {
-      const from = index * (TAU / 3) + 0.3;
-      return sector(F, MOUNT.s1 + 0.02, 23.2, MOUNT.rBore, from, from + 1.28, P, 14);
-    })
+    .map((index) => sector(F, MOUNT.s1 + 0.02, 23.2, MOUNT.rBore, index * (TAU / 3) + 0.3, index * (TAU / 3) + 1.58, P))
     .join("");
-  const contacts = spokesOf(F, MOUNT.s1 + 0.03, 24.4, 26.6, 12, P, { phase: 0.42, from: 0.42, to: 0.42 + 1.1 });
   const mountRing = piece(
     "mountRing",
-    solid(mountPaths, {
-      outline: false,
-      inner: [
-        area("t0", lugs),
-        cr(lugs),
-        cr(contacts),
-        dots(dotsOf(F, MOUNT.s1 + 0.05, 31, 8, P, { all: true, phase: 0.2 }).map(([x, y]) => [x, y]), { radius: 0.9 }),
-      ].join(""),
-      extra: [
-        ln(circleOf(F, MOUNT.s1, MOUNT.rOut, P)),
-        ln(circleOf(F, MOUNT.s1, MOUNT.rBore, P)),
-        ln(silhouetteOf([[MOUNT.s0, MOUNT.rOut], [MOUNT.s1, MOUNT.rOut]], F, P)),
-        cr(circleOf(F, 1.6, MOUNT.rBore, P)),
-      ].join(""),
-    }),
+    solid(
+      lathe(
+        [
+          [MOUNT.s0, MOUNT.rStep],
+          [MOUNT.s0, MOUNT.rOut],
+          [MOUNT.s1, MOUNT.rOut],
+          [MOUNT.s1, MOUNT.rBore],
+          [1.6, MOUNT.rBore],
+          [1.6, MOUNT.rStep],
+        ],
+        F,
+        P,
+        { fill: "mask", steps: 96 },
+      ),
+      {
+        outline: false,
+        inner: [
+          area("t0", lugs),
+          cr(lugs),
+          cr(spokesOf(F, MOUNT.s1 + 0.03, 24.4, 26.6, 12, P, { phase: 2.4, from: 2.4, to: 3.5 })),
+          dots(dotsOf(F, MOUNT.s1 + 0.05, 31, 8, P, { all: true, phase: 0.2 }), { radius: 0.9 }),
+        ].join(""),
+        extra: [
+          ln(circleOf(F, MOUNT.s1, MOUNT.rOut, P)),
+          ln(circleOf(F, MOUNT.s1, MOUNT.rBore, P)),
+          ln(silhouetteOf([[MOUNT.s0, MOUNT.rOut], [MOUNT.s1, MOUNT.rOut]], F, P)),
+          cr(circleOf(F, 1.6, MOUNT.rBore, P)),
+        ].join(""),
+      },
+    ),
     at(pointOf(F, MOUNT.s1 + TRAVEL.mountRing[1], MOUNT.rOut, 1.95)),
   );
 
-  /* --------------------------------------------------------------- rear group */
+  /* -------------------------------------------------------------- rear group */
 
-  // Rear glass: two dished annuli stepping back to a small forward dome.
-  const rearGlass = [
-    { meridian: [[16, 19], [18.6, 23.6, 1], [21, 27, 1], [22, REAR.rBore - 0.5]], rim: [22, REAR.rBore - 0.5] },
-    { meridian: [[13, 8], [14.6, 13, 1], [16, 19]], rim: [16, 19] },
-  ]
-    .map(({ meridian, rim }) =>
-      solid(lathe(meridian, F, P, { fill: "mask", rims: "none" }), {
-        outline: false,
-        extra: cr(circleOf(F, rim[0], rim[1], P)),
-      }),
-    )
-    .join("");
-  const rearDome = solid(lathe([[13, 8], [14.1, 5.6, 1], [14.9, 0, 1]], F, P, { rims: "none" }), {
-    outline: false,
-    extra: cr(circleOf(F, 13, 8, P)),
-  });
-  const rearSleeve = lathe(
+  // Glass meridians run from the rim back toward the axis, so the lathe takes
+  // the concave face — the side turned toward the viewer.
+  const glassStack = (dishes, dome) =>
     [
-      [REAR.s0, REAR.rBore - 0.5],
-      [REAR.s0, REAR.rOut],
-      [REAR.s1, REAR.rOut],
-      [REAR.s1, REAR.rBore],
-      [21.5, REAR.rBore],
-    ],
-    F,
-    P,
-    { fill: "mask", steps: 96 },
-  );
+      solid(lathe(dome.meridian, F, P, { rims: "none" }), { outline: false, extra: cr(circleOf(F, dome.rim[0], dome.rim[1], P)) }),
+      ...dishes.map(({ meridian, rim }) =>
+        solid(lathe(meridian, F, P, { fill: "mask", rims: "none" }), {
+          outline: false,
+          extra: cr(circleOf(F, rim[0], rim[1], P)),
+        }),
+      ),
+    ].join("");
+
   const rearGroup = piece(
     "rearGroup",
     [
-      rearDome,
-      rearGlass,
-      solid(rearSleeve, {
-        outline: false,
-        extra: [
-          ln(circleOf(F, REAR.s1, REAR.rOut, P)),
-          ln(circleOf(F, REAR.s1, REAR.rBore, P)),
-          ln(silhouetteOf([[REAR.s0, REAR.rOut], [REAR.s1, REAR.rOut]], F, P)),
-        ].join(""),
-      }),
+      glassStack(
+        [
+          { meridian: [[16, 19], [14.6, 13, 1], [13, 8]], rim: [16, 19] },
+          { meridian: [[22, REAR.rBore - 0.5], [21, 27, 1], [18.6, 23.6, 1], [16, 19]], rim: [22, REAR.rBore - 0.5] },
+        ],
+        { meridian: [[13, 8], [14.1, 5.6, 1], [14.9, 0, 1]], rim: [13, 8] },
+      ),
+      solid(
+        lathe(
+          [
+            [REAR.s0, REAR.rBore - 0.5],
+            [REAR.s0, REAR.rOut],
+            [REAR.s1, REAR.rOut],
+            [REAR.s1, REAR.rBore],
+            [21.5, REAR.rBore],
+          ],
+          F,
+          P,
+          { fill: "mask", steps: 96 },
+        ),
+        {
+          outline: false,
+          extra: [
+            ln(circleOf(F, REAR.s1, REAR.rOut, P)),
+            ln(circleOf(F, REAR.s1, REAR.rBore, P)),
+            ln(silhouetteOf([[REAR.s0, REAR.rOut], [REAR.s1, REAR.rOut]], F, P)),
+          ].join(""),
+        },
+      ),
     ].join(""),
   );
 
-  /* -------------------------------------------------------------------- barrel */
+  /* ------------------------------------------------------------------ barrel */
 
-  const barrelPaths = lathe(
-    [
-      [BARREL.s0, 0],
-      [BARREL.s0, 41.5],
-      [27.6, BARREL.rCollar],
-      [40, BARREL.rCollar],
-      [40, BARREL.rFocus],
-      [ZOOM.s0, BARREL.rFocus],
-      [ZOOM.s0, BARREL.rInner],
-      [ZOOM.s1 + 2, BARREL.rInner],
-      [86, BARREL.rInner],
-      [86, BARREL.rFront],
-      [BARREL.s1, BARREL.rFront],
-      [BARREL.s1, 0],
-    ],
-    F,
-    P,
-    { steps: 128, bevel: 0 },
-  );
-  // Knurling: broad rubber ribs on the focus ring, fine ribs on the control ring.
-  const focusKnurl = faded(ribsOf(F, 41.6, 54.4, BARREL.rFocus, 76, P, { fade: [0.1, 0.55] }));
-  const controlKnurl = faded(ribsOf(F, 92.4, 100.6, BARREL.rFront, 104, P, { fade: [0.12, 0.6] }));
-  const barrelRings = [
-    arcOf(F, 41.6, BARREL.rFocus, P, { slope: 0 }),
-    arcOf(F, 54.4, BARREL.rFocus, P, { slope: 0 }),
-    arcOf(F, 88.6, BARREL.rFront, P, { slope: 0 }),
-    arcOf(F, 91, BARREL.rFront, P, { slope: 0 }),
-    arcOf(F, 92.4, BARREL.rFront, P, { slope: 0 }),
-    arcOf(F, 100.6, BARREL.rFront, P, { slope: 0 }),
-  ].join("");
-  // Switch plate on the fixed collar, raised off the barrel wall.
-  const plateAngle = Math.atan2(dot3(F.v, [0, 0, 1]), dot3(F.u, [0, 0, 1])) + 1.15;
+  // Switch plate on the fixed collar, a curved tab raised off the barrel wall.
+  const plateAngle = Math.atan2(dot3(F.v, [0, 0, 1]), dot3(F.u, [0, 0, 1])) + 1.2;
   const switchPlate = (() => {
     const steps = 12;
-    const spread = 0.3;
+    const spread = 0.32;
     const rows = [0, 1].map((layer) =>
-      Array.from({ length: steps + 1 }, (_, i) => {
-        const angle = plateAngle - spread + ((2 * spread) * i) / steps;
-        return pointOf(F, 29.5 + layer * 9, BARREL.rCollar + 1.5, angle);
-      }),
+      Array.from({ length: steps + 1 }, (_, i) =>
+        pointOf(F, 29.5 + layer * 9.5, BARREL.rCollar + 1.5, plateAngle - spread + ((2 * spread) * i) / steps),
+      ),
     );
-    const ribs = [0, 1, 2].map((index) => {
-      const a0 = plateAngle - spread + 0.09 + index * 0.17;
-      return pathOf([
-        iso(pointOf(F, 30.6, BARREL.rCollar + 1.6, a0), P),
-        iso(pointOf(F, 37.4, BARREL.rCollar + 1.6, a0), P),
-      ]);
-    });
     const outline = pathOf([...rows[0].map((p) => iso(p, P)), ...[...rows[1]].reverse().map((p) => iso(p, P))], true);
-    return area("t2", outline) + cr(ribs.join("")) + ln(outline);
+    const ribs = [0, 1, 2]
+      .map((index) => {
+        const angle = plateAngle - spread + 0.1 + index * 0.18;
+        return pathOf([iso(pointOf(F, 30.8, BARREL.rCollar + 1.6, angle), P), iso(pointOf(F, 37.8, BARREL.rCollar + 1.6, angle), P)]);
+      })
+      .join("");
+    return area("t2", outline) + cr(ribs) + ln(outline);
   })();
 
   const barrel = piece(
     "barrel",
-    solid(barrelPaths, {
-      inner: [cr(barrelRings), focusKnurl, controlKnurl, switchPlate].join(""),
-    }),
+    solid(
+      lathe(
+        [
+          [BARREL.s0, 0],
+          [BARREL.s0, 41.5],
+          [27.6, BARREL.rCollar],
+          [40, BARREL.rCollar],
+          [40, BARREL.rFocus],
+          [ZOOM.s0, BARREL.rFocus],
+          [ZOOM.s0, BARREL.rInner],
+          [BARREL.s1, BARREL.rInner],
+          [BARREL.s1, 0],
+        ],
+        F,
+        P,
+        { steps: 128 },
+      ),
+      {
+        inner: [
+          cr(arcOf(F, 41.6, BARREL.rFocus, P, { slope: 0 }) + arcOf(F, 54.4, BARREL.rFocus, P, { slope: 0 })),
+          faded(ribsOf(F, 41.6, 54.4, BARREL.rFocus, 76, P, { fade: [0.1, 0.55] })),
+          switchPlate,
+        ].join(""),
+      },
+    ),
   );
 
-  /* ------------------------------------------------------------------ zoom ring */
+  /* --------------------------------------------------------------- zoom ring */
 
-  const zoomPaths = lathe(
-    [
-      [ZOOM.s0, ZOOM.rIn],
-      [ZOOM.s0, 42.4],
-      [ZOOM.s0 + 2.2, ZOOM.rOut],
-      [ZOOM.s1 - 2.2, ZOOM.rOut],
-      [ZOOM.s1, 42.4],
-      [ZOOM.s1, ZOOM.rIn],
-    ],
-    F,
-    P,
-    { fill: "mask", steps: 128 },
-  );
-  const zoomKnurl = faded(ribsOf(F, ZOOM.s0 + 3.4, ZOOM.s1 - 3.4, ZOOM.rOut, 96, P, { fade: [0.08, 0.5] }));
   const zoomRing = piece(
     "zoomRing",
-    solid(zoomPaths, {
-      outline: false,
-      inner: [
-        zoomKnurl,
-        cr(arcOf(F, ZOOM.s0 + 3.4, ZOOM.rOut, P, { slope: 0 })),
-        cr(arcOf(F, ZOOM.s1 - 3.4, ZOOM.rOut, P, { slope: 0 })),
-      ].join(""),
-      extra: [
-        ln(silhouetteOf([[ZOOM.s0, 42.4], [ZOOM.s0 + 2.2, ZOOM.rOut], [ZOOM.s1 - 2.2, ZOOM.rOut], [ZOOM.s1, 42.4]], F, P)),
-        ln(circleOf(F, ZOOM.s1, 42.4, P)),
-        ln(circleOf(F, ZOOM.s1, ZOOM.rIn, P)),
-        cr(arcOf(F, ZOOM.s0, 42.4, P, { slope: 0 })),
-      ].join(""),
-    }),
-  );
-
-  /* ----------------------------------------------------------------- front group */
-
-  const frontGlass = [
-    { meridian: [[113.5, 24], [116, 31, 1], [118, 36, 1], [119, FRONT.rBore]], rim: [119, FRONT.rBore] },
-    { meridian: [[110, 11], [111.6, 17.4, 1], [113.5, 24]], rim: [113.5, 24] },
-  ]
-    .map(({ meridian, rim }) =>
-      solid(lathe(meridian, F, P, { fill: "mask", rims: "none" }), {
+    solid(
+      lathe(
+        [
+          [ZOOM.s0, ZOOM.rIn],
+          [ZOOM.s0, 42.4],
+          [ZOOM.s0 + 2.2, ZOOM.rOut],
+          [ZOOM.s1 - 2.2, ZOOM.rOut],
+          [ZOOM.s1, 42.4],
+          [ZOOM.s1, ZOOM.rIn],
+        ],
+        F,
+        P,
+        { fill: "mask", steps: 128 },
+      ),
+      {
         outline: false,
-        extra: cr(circleOf(F, rim[0], rim[1], P)),
-      }),
-    )
-    .join("");
-  const frontDome = solid(lathe([[110, 11], [111.4, 7.6, 1], [112.6, 0, 1]], F, P, { rims: "none" }), {
-    outline: false,
-    extra: cr(circleOf(F, 110, 11, P)),
-  });
-  const threadBarrel = lathe(
-    [
-      [FRONT.s0, FRONT.rBore],
-      [FRONT.s0, FRONT.rOut],
-      [119.4, FRONT.rOut],
-      [119.4, FRONT.rThread],
-      [FRONT.s1, FRONT.rThread],
-      [FRONT.s1, FRONT.rBore],
-      [118.6, FRONT.rBore],
-    ],
-    F,
-    P,
-    { fill: "mask", steps: 128 },
+        inner: [
+          faded(ribsOf(F, ZOOM.s0 + 3.4, ZOOM.s1 - 3.4, ZOOM.rOut, 96, P, { fade: [0.08, 0.5] })),
+          cr(arcOf(F, ZOOM.s0 + 3.4, ZOOM.rOut, P, { slope: 0 }) + arcOf(F, ZOOM.s1 - 3.4, ZOOM.rOut, P, { slope: 0 })),
+        ].join(""),
+        extra: [
+          ln(silhouetteOf([[ZOOM.s0, 42.4], [ZOOM.s0 + 2.2, ZOOM.rOut], [ZOOM.s1 - 2.2, ZOOM.rOut], [ZOOM.s1, 42.4]], F, P)),
+          ln(circleOf(F, ZOOM.s1, 42.4, P)),
+          ln(circleOf(F, ZOOM.s1, ZOOM.rIn, P)),
+          cr(arcOf(F, ZOOM.s0, 42.4, P, { slope: 0 })),
+        ].join(""),
+      },
+    ),
   );
-  const threads = [121, 122.4, 123.8, 125.2]
-    .map((s) => arcOf(F, s, FRONT.rThread, P, { slope: 0 }))
-    .join("");
+
+  /* ------------------------------------------------------------- front group */
+
   const frontGroup = piece(
     "frontGroup",
     [
-      frontDome,
-      frontGlass,
-      solid(threadBarrel, {
-        outline: false,
-        inner: cr(threads),
-        extra: [
-          ln(circleOf(F, FRONT.s1, FRONT.rThread, P)),
-          ln(circleOf(F, FRONT.s1, FRONT.rBore, P)),
-          ln(silhouetteOf([[FRONT.s0, FRONT.rOut], [119.4, FRONT.rOut]], F, P)),
-          ln(silhouetteOf([[119.4, FRONT.rThread], [FRONT.s1, FRONT.rThread]], F, P)),
-          cr(arcOf(F, 119.4, FRONT.rOut, P, { slope: 0 })),
-        ].join(""),
-      }),
+      glassStack(
+        [
+          { meridian: [[113.5, 24], [111.6, 17.4, 1], [110, 11]], rim: [113.5, 24] },
+          { meridian: [[119, FRONT.rBore], [118, 36, 1], [116, 31, 1], [113.5, 24]], rim: [119, FRONT.rBore] },
+        ],
+        { meridian: [[110, 11], [111.4, 7.6, 1], [112.6, 0, 1]], rim: [110, 11] },
+      ),
+      solid(
+        lathe(
+          [
+            [FRONT.s0, FRONT.rBore],
+            [FRONT.s0, FRONT.rOut],
+            [FRONT.step, FRONT.rOut],
+            [FRONT.step, FRONT.rThread],
+            [FRONT.s1, FRONT.rThread],
+            [FRONT.s1, FRONT.rBore],
+            [118.4, FRONT.rBore],
+          ],
+          F,
+          P,
+          { fill: "mask", steps: 128 },
+        ),
+        {
+          outline: false,
+          inner: [
+            // Control ring knurl, its end grooves, and the filter thread.
+            faded(ribsOf(F, 92.4, 100.6, FRONT.rOut, 104, P, { fade: [0.12, 0.6] })),
+            cr(
+              [88.6, 91, 92.4, 100.6]
+                .map((s) => arcOf(F, s, FRONT.rOut, P, { slope: 0 }))
+                .join("") + [121, 122.4, 123.8, 125.2].map((s) => arcOf(F, s, FRONT.rThread, P, { slope: 0 })).join(""),
+            ),
+          ].join(""),
+          extra: [
+            ln(circleOf(F, FRONT.s1, FRONT.rThread, P)),
+            ln(circleOf(F, FRONT.s1, FRONT.rBore, P)),
+            ln(silhouetteOf([[FRONT.s0, FRONT.rOut], [FRONT.step, FRONT.rOut]], F, P)),
+            ln(silhouetteOf([[FRONT.step, FRONT.rThread], [FRONT.s1, FRONT.rThread]], F, P)),
+            cr(arcOf(F, FRONT.step, FRONT.rOut, P, { slope: 0 })),
+          ].join(""),
+        },
+      ),
     ].join(""),
     at(pointOf(F, 119 + TRAVEL.frontGroup[1], FRONT.rBore, 1.7)),
   );
 
-  /* ------------------------------------------------------------------------ hood */
+  /* -------------------------------------------------------------------- hood */
 
-  const hoodSteps = 108;
+  const hoodSteps = 120;
   const angles = Array.from({ length: hoodSteps }, (_, index) => (index / hoodSteps) * TAU);
   const lipRing = (inset) =>
     angles.map((angle) => {
@@ -795,35 +747,35 @@ export function build(opts = {}) {
       return pointOf(F, s, hoodRadius(s) - inset, angle);
     });
   const baseRing = (inset) => angles.map((angle) => pointOf(F, HOOD.sFlare, HOOD.rCollar - inset, angle));
-  const radialRef = (_, j) => radialOf(F, angles[j]);
-  const inwardRef = (_, j) => mul3(radialOf(F, angles[j]), -1);
-  const outerFlare = shellBands([baseRing(0), lipRing(0)], P, radialRef);
-  const innerFlare = shellBands([lipRing(HOOD.wall), baseRing(HOOD.wall)], P, inwardRef);
+  const outerFlare = shellBands([baseRing(0), lipRing(0)], P, (_, j) => radialOf(F, angles[j]));
+  const innerFlare = shellBands([lipRing(HOOD.wall), baseRing(HOOD.wall)], P, (_, j) => mul3(radialOf(F, angles[j]), -1));
   const lipFace = shellBands([lipRing(0), lipRing(HOOD.wall)], P, () => F.a);
-  const hoodCollar = lathe(
-    [
-      [HOOD.s0, HOOD.rBore],
-      [HOOD.s0, 45.4],
-      [HOOD.sFlare, HOOD.rCollar],
-      [HOOD.sFlare, HOOD.rCollar - HOOD.wall],
-      [HOOD.s0 + 1.5, HOOD.rBore],
-    ],
-    F,
-    P,
-    { fill: "mask", steps: 128 },
-  );
   const hood = piece(
     "hood",
     [
-      solid(hoodCollar, {
-        outline: false,
-        inner: cr(arcOf(F, HOOD.s0 + 4, 45.6, P, { slope: 0 })),
-        extra: [
-          ln(silhouetteOf([[HOOD.s0, 45.4], [HOOD.sFlare, HOOD.rCollar]], F, P)),
-          ln(circleOf(F, HOOD.s0, HOOD.rBore, P)),
-          cr(arcOf(F, HOOD.s0, 45.4, P, { slope: 0 })),
-        ].join(""),
-      }),
+      solid(
+        lathe(
+          [
+            [HOOD.s0, HOOD.rBore],
+            [HOOD.s0, 45.2],
+            [HOOD.sFlare, HOOD.rCollar],
+            [HOOD.sFlare, HOOD.rCollar - HOOD.wall],
+            [HOOD.s0 + 1.6, HOOD.rBore],
+          ],
+          F,
+          P,
+          { fill: "mask", steps: 128 },
+        ),
+        {
+          outline: false,
+          inner: cr(arcOf(F, HOOD.s0 + 4.5, 45.5, P, { slope: 0 })),
+          extra: [
+            ln(silhouetteOf([[HOOD.s0, 45.2], [HOOD.sFlare, HOOD.rCollar]], F, P)),
+            ln(circleOf(F, HOOD.s0, HOOD.rBore, P)),
+            cr(arcOf(F, HOOD.s0, 45.2, P, { slope: 0 })),
+          ].join(""),
+        },
+      ),
       solid(outerFlare, { outline: false }),
       solid(innerFlare, { outline: false }),
       solid(lipFace, { outline: false }),
@@ -834,35 +786,25 @@ export function build(opts = {}) {
     ].join(""),
   );
 
-  /* ------------------------------------------------------------------ assembly */
+  /* ---------------------------------------------------------------- assembly */
 
-  // Painter's order: farthest first. Depth rises with x + y, so the body-side
-  // parts (which travel on -Y) go down before the shell, and the lens train
-  // follows from the mount outward.
-  const svg = [
-    battery,
-    cardDoor,
-    sensor,
-    bodyShell,
-    mountRing,
-    rearGroup,
-    barrel,
-    zoomRing,
-    frontGroup,
-    hood,
-  ].join("");
+  // Painter's order, farthest first. Depth rises with x + y, so the body-side
+  // internals (which travel back on -Y) are laid down before the shell, and
+  // the lens train follows from the mount outward.
+  const svg = [battery, cardDoor, sensor, bodyShell, mountRing, rearGroup, barrel, zoomRing, frontGroup, hood].join("");
 
   const anchor = (point) => {
     const [x, y] = at(point);
     return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
   };
+  const shift = (point, id) => point.map((value, index) => value + TRAVEL[id][index]);
 
   const legend = [
-    { id: "sensor", labelKey: "kit.fig1.legend.sensor", ...anchor([DIE.x + DIE.w, DIE.y + DIE.d + TRAVEL.sensor[1], DIE_Z[1] + 1]) },
-    { id: "ibis", labelKey: "kit.fig1.legend.ibis", ...anchor([IS_FRAME.x + 4, IS_FRAME.y + TRAVEL.sensor[1], IS_Z[0] + 2]) },
-    { id: "cards", labelKey: "kit.fig1.legend.cards", ...anchor([CFE.x + 6 + TRAVEL.cardDoor[0], CFE.y + CFE.d + TRAVEL.cardDoor[1], CFE_Z[1]]) },
+    { id: "sensor", labelKey: "kit.fig1.legend.sensor", ...anchor(shift([DIE.x + DIE.w, DIE.y + DIE.d, DIE_Z[1]], "sensor")) },
+    { id: "ibis", labelKey: "kit.fig1.legend.ibis", ...anchor(shift([IS_FRAME.x + 6, IS_FRAME.y, IS_Z[0] + 3], "sensor")) },
+    { id: "cards", labelKey: "kit.fig1.legend.cards", ...anchor(shift([CFE.x + 6, CFE.y + CFE.d, CFE_Z[1]], "cardDoor")) },
     { id: "mount", labelKey: "kit.fig1.legend.mount", ...anchor(pointOf(F, MOUNT.s1 + TRAVEL.mountRing[1], MOUNT.rOut, 1.95)) },
-    { id: "glass", labelKey: "kit.fig1.legend.glass", ...anchor(pointOf(F, 116 + TRAVEL.frontGroup[1], 30, 1.55)) },
+    { id: "glass", labelKey: "kit.fig1.legend.glass", ...anchor(pointOf(F, 116 + TRAVEL.frontGroup[1], 30, 1.5)) },
   ];
 
   // `projection` is additive to the contract: the runtime needs it to turn a

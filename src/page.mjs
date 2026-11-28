@@ -84,6 +84,7 @@ export function render({ content, shared, locale, lang, manifest, figures, altLo
 try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.dataset.motion=m}catch(e){}</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
 <a class="skip" href="#main">${t("a11y.skip_to_content")}</a>
 
 <header class="masthead">
@@ -103,27 +104,24 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 
 <main id="main">
 
-<!-- 1. COVER -->
+<!-- 1. COVER — Jake, not the portfolio. The first image on the page is the photographer
+     himself: the work has the whole rest of the page, and leading with a client's
+     photograph would say the studio is a gallery rather than a person. -->
 <section class="section cover" id="top">
-  <div class="grid">
+  <div class="grid cover__grid">
     <div class="cover__text" style="grid-column:1/span 7">
-      <p class="u-label">${t("hero.eyebrow")}</p>
+      <p class="u-label" data-rise>${t("hero.eyebrow")}</p>
       <h1 class="cover-h" data-split>${t("hero.headline")}</h1>
-      <p class="lede" style="margin-block-start:var(--s-6)">${t("hero.sub")}</p>
+      <p class="lede cover__sub" data-rise>${t("hero.sub")}</p>
     </div>
-    <figure class="cover__plate" style="grid-column:8/span 5">
-      ${photo(pick("graduation", "7n1a8230"), { base: B, sizes: "(max-width:899px) 100vw, 40vw", priority: true, className: "develop", alt: t("a11y.photo_of") })}
-      <figcaption class="caption">Pl. 1 · 85mm</figcaption>
-    </figure>
+    <div class="cover__figure" style="grid-column:8/span 5" data-parallax="0.12">
+      <div class="jake-figure jake-figure--hero" role="img" aria-label="${t("hero.photographer_caption")}"></div>
+    </div>
   </div>
-  <div class="grid" style="margin-block-start:var(--s-8)">
+  <div class="grid cover__foot">
     <hr class="rule" style="grid-column:1/-1" data-draw>
-  </div>
-  <div class="grid">
-    <div class="cover__figure" style="grid-column:1/span 3">
-      <div class="jake-figure" role="img" aria-label="${t("hero.photographer_caption")}"></div>
-      <p class="u-label">${t("hero.photographer_caption")}</p>
-    </div>
+    <p class="u-label" style="grid-column:1/span 4">${t("hero.photographer_caption")}</p>
+    <p class="u-label cover__hint" style="grid-column:11/span 2">${t("hero.scroll_hint")}</p>
   </div>
 </section>
 
@@ -131,7 +129,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 <section class="section proof" id="proof">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("transformation.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8">${t("transformation.headline")}</h2>
+    <h2 style="grid-column:3/span 8" data-rise>${t("transformation.headline")}</h2>
     <p class="body" style="grid-column:3/span 6;margin-block-start:var(--s-6)">${t("transformation.body")}</p>
   </div>
   <div class="grid proof__pair" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
@@ -158,7 +156,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 <section class="section services" id="services">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("services.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8">${t("services.headline")}</h2>
+    <h2 style="grid-column:3/span 8" data-rise>${t("services.headline")}</h2>
   </div>
   <div class="grid" style="margin-block-start:var(--s-8)">
     <div style="grid-column:3/span 8">
@@ -178,7 +176,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 <section class="section plates" id="plates">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("portfolio.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8">${t("portfolio.headline")}</h2>
+    <h2 style="grid-column:3/span 8" data-rise>${t("portfolio.headline")}</h2>
   </div>
   ${["graduation", "wedding", "family"].map((cat) => `
   <div class="grid plates__chapter" data-chapter="${cat}" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
@@ -194,7 +192,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 <section class="section kit" id="kit">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("studio.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8">${t("studio.headline")}</h2>
+    <h2 style="grid-column:3/span 8" data-rise>${t("studio.headline")}</h2>
     <p class="body" style="grid-column:3/span 6;margin-block-start:var(--s-6)">${t("studio.body")}</p>
   </div>
   <div class="grid" style="margin-block-start:var(--s-9)">
@@ -215,7 +213,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 <section class="section light" id="light" data-stock="ink" style="background:var(--paper);color:var(--ink)">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("setting.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8">${t("setting.headline")}</h2>
+    <h2 style="grid-column:3/span 8" data-rise>${t("setting.headline")}</h2>
   </div>
   <div class="grid light__stage" style="margin-block-start:var(--s-8)">
     <div class="plate" style="grid-column:1/span 8">

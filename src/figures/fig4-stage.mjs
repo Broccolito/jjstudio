@@ -22,15 +22,15 @@ const UP = [0, 0, 1];
 
 const MARK = [-3, -3];                      // the sitter's mark, on the floor
 const AIM = [MARK[0], MARK[1], 1.2 * M];    // every light points at chest height
-const CAMERA = [16.1, 16.1];                // on the camera axis, 2.7 m from the mark
-const JAKE = [21, 12];                      // standing at the camera, to its side
-const BAG = [22, 9];                        // open bag at Jake's feet
-const SUN = [-57.5, 16.8, 2.4 * M];         // behind camera-right, above the horizon
+const CAMERA = [15.6, 16.6];                // on the camera axis, 2.7 m from the mark
+const JAKE = [20.0, 13.0];                  // standing at the camera, to its side
+const BAG = [21.5, 16.0];                   // open bag at Jake's feet
+const SUN_AT = 160;                         // degrees round the mark: behind camera-right
 
 const UNITS = [
   { role: "key", at: [19, -3], h: 18.5, slide: [16, 0, 0] },
   { role: "fill", at: [-3, 22], h: 17.5, slide: [0, 16, 0] },
-  { role: "rim", at: [-22, -3], h: 19.5, slide: [-14, 0, 0] },
+  { role: "rim", at: [-19, -3], h: 17.5, slide: [-14, 0, 0] },
 ];
 
 /* ------------------------------------------------------------------ geometry */
@@ -246,6 +246,15 @@ function cableOf(at, route, P) {
   return pathOf(points.map((p) => iso(p, P)));
 }
 
+// where a cable meets the plate edge, a plug: the line ends on something
+function plugOf(end, P) {
+  const plan = Array.from({ length: 14 }, (_, step) => {
+    const angle = (step / 14) * Math.PI * 2;
+    return [end[0] + 0.85 * Math.cos(angle), end[1] + 0.85 * Math.sin(angle)];
+  });
+  return tone(3, onTop(plan, 0.2, P, true)) + LN(onTop(plan, 0.2, P, true));
+}
+
 // the plan footprint a studio unit leaves behind
 function ghostOf(unit, P) {
   const origin = [unit.at[0], unit.at[1], unit.h];
@@ -310,8 +319,8 @@ function markOf(P) {
   const strip = (angle) => {
     const c = Math.cos(angle);
     const s = Math.sin(angle);
-    const long = 3.9;
-    const wide = 0.42;
+    const long = 3.4;
+    const wide = 0.4;
     return [
       [MARK[0] + c * long - s * wide, MARK[1] + s * long + c * wide],
       [MARK[0] + c * long + s * wide, MARK[1] + s * long - c * wide],
@@ -321,10 +330,10 @@ function markOf(P) {
   };
   const ring = Array.from({ length: 36 }, (_, step) => {
     const angle = (step / 36) * Math.PI * 2;
-    return [MARK[0] + 4.6 * Math.cos(angle), MARK[1] + 4.6 * Math.sin(angle)];
+    return [MARK[0] + 4.2 * Math.cos(angle), MARK[1] + 4.2 * Math.sin(angle)];
   });
   let out = "";
-  for (const angle of [Math.PI / 4, -Math.PI / 4]) {
+  for (const angle of [0, Math.PI / 2]) {
     const plan = strip(angle);
     out += tone(2, onTop(plan, 0, P, true)) + LN(onTop(plan, 0, P, true));
   }
@@ -439,7 +448,14 @@ function scene(P) {
   /* sky, field only --------------------------------------------------------- */
   const horizonY = round1(iso([PLATE.x0, PLATE.y0, 0], P)[1]);
   const horizon = `M14 ${horizonY}L${WIDTH - 14} ${horizonY}`;
-  const sunCentre = iso(SUN, P);
+  // the sun is the one thing with no place on the floor: its bearing is honest
+  // (160 deg round the mark, behind camera-right) and it is lifted into the band
+  // of sky the horizon opens up, which an axonometric cannot give it by height.
+  const bearing = (SUN_AT * Math.PI) / 180;
+  const sunCentre = [
+    iso([MARK[0] + 35 * Math.cos(bearing), MARK[1] + 35 * Math.sin(bearing), 0], P)[0],
+    horizonY - 44,
+  ];
   const sunRadius = 15;
   const disc = pathOf(
     Array.from({ length: 48 }, (_, step) => {
@@ -479,6 +495,9 @@ function scene(P) {
       "data-role": unit.role, opacity: "0.1",
     }));
     add(2, depthOf(lift(unit.at, 0), P) + 0.1, "studio", piece(`cable-${unit.role}`, "studio", LN(cableOf(unit.at, routes[unit.role], P)), {
+      "data-role": unit.role,
+    }));
+    add(2, depthOf(lift(unit.at, 0), P) + 0.2, "studio", piece(`plug-${unit.role}`, "studio", plugOf(routes[unit.role].at(-1), P), {
       "data-role": unit.role,
     }));
   }
@@ -554,9 +573,9 @@ export function build() {
     ],
     parts: [
       "floor", "mark", "camera", "jake",
-      "unit-key", "face-key", "cable-key", "fan-key",
-      "unit-fill", "face-fill", "cable-fill", "fan-fill",
-      "unit-rim", "face-rim", "cable-rim", "fan-rim",
+      "unit-key", "face-key", "cable-key", "plug-key", "fan-key",
+      "unit-fill", "face-fill", "cable-fill", "plug-fill", "fan-fill",
+      "unit-rim", "face-rim", "cable-rim", "plug-rim", "fan-rim",
       "ghost-key", "ghost-fill", "ghost-rim",
       "horizon", "sun", "sun-ray",
       "speedlight-key", "head-key", "fan-key-field",

@@ -218,3 +218,63 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
   text-underline-offset: .2em; text-decoration-color: var(--accent); }
 .contact-list a:hover { text-decoration: underline; }
 @media (max-width: 599px) { .contact-list li { grid-template-columns: 1fr; gap: var(--s-2); } }
+
+/* ---- cover -------------------------------------------------------------
+   The photographer, not the portfolio. Nothing from the client galleries appears
+   above the fold: the work gets the rest of the page. */
+.cover { padding-block: clamp(48px, 10svh, 120px) 0;
+  min-block-size: calc(100svh - var(--masthead-h));
+  display: flex; flex-direction: column; }
+/* .grid carries `margin-inline: auto`, and an auto inline margin on a flex item makes it
+   size to its content instead of stretching — which collapsed every grid column to 0.
+   Stretching it explicitly restores the twelve columns. */
+.cover > .grid { inline-size: 100%; }
+.cover__grid { flex: 1; align-items: end; }
+.cover__text { container-type: inline-size; padding-block-end: clamp(16px, 4svh, 56px); }
+.cover__sub { margin-block-start: var(--s-6); max-inline-size: 34ch; }
+.cover__figure { display: flex; justify-content: flex-end; align-items: flex-end; }
+.jake-figure--hero {
+  --jake-h: clamp(220px, 46svh, 520px);
+  margin-inline-start: 0; margin-block-start: 0;
+  transform: scaleX(-1) translateZ(0);
+}
+.cover__foot { padding-block: var(--s-5) var(--s-7); align-items: baseline; }
+.cover__hint { text-align: end; }
+@media (max-width: 899px) {
+  .cover__grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .cover__text { grid-column: 1/-1 !important; }
+  .cover__figure { grid-column: 1/-1 !important; justify-content: flex-start; }
+  .jake-figure--hero { --jake-h: clamp(180px, 30svh, 300px); }
+  .cover__hint { display: none; }
+}
+
+/* ---- scroll progress ---------------------------------------------------
+   One hairline at the very top. The only piece of chrome on the page, and the only
+   thing that tells you where you are. */
+.progress { position: fixed; inset-block-start: 0; inset-inline: 0; block-size: 2px;
+  z-index: 60; pointer-events: none; }
+.progress i { display: block; block-size: 100%; inline-size: 100%; background: var(--accent);
+  transform: scaleX(0); transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+html[data-motion="reduce"] .progress { display: none; }
+
+/* ---- reveal on enter ---------------------------------------------------
+   Gated on .js so nothing is ever hidden when JS does not run. Transform and opacity
+   only, so it stays on the compositor. */
+.js [data-rise] { opacity: 0; transform: translate3d(0, 18px, 0);
+  transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+.js [data-rise].is-in { opacity: 1; transform: none; }
+.js [data-split] .ln-mask { display: block; overflow: hidden; }
+.js [data-split] .ln-inner { display: block; transform: translate3d(0,110%,0);
+  transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.js [data-split].is-in .ln-inner { transform: none; }
+.js [data-draw] { transform: scaleX(0); transform-origin: left center;
+  transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.js [data-draw].is-in { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-rise], .js [data-draw] { opacity: 1 !important; transform: none !important; }
+  .js [data-split] .ln-inner { transform: none !important; }
+}
+html[data-motion="reduce"] .js [data-rise],
+html[data-motion="reduce"] .js [data-draw] { opacity: 1 !important; transform: none !important; }
+html[data-motion="reduce"] .js [data-split] .ln-inner { transform: none !important; }
