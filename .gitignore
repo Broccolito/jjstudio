@@ -8,3 +8,8 @@ assets/photos/
 
 # Build output — regenerate with `node src/build.mjs`
 dist/
+
+# Upstream variable fonts, 26 MB of which 25 MB is Noto Serif SC's full CJK set.
+# Re-download with `python3 tools/build-fonts.py`; the subset woff2 files it emits
+# alongside are committed instead, the same trade as assets/photos/.
+assets/fonts/source/

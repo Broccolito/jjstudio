@@ -68,13 +68,16 @@ This second rule is worth more than the price itself. Retouching counts are wher
 photographers routinely overpromise, and a studio that publishes a number it can actually
 hit is making a quiet claim about its professionalism.
 
-### Bridal portraits (婚纱摄影) — PROPOSED, not yet decided
+### Bridal portraits (婚纱摄影) — APPROVED 2026-11-28
 
-> **This tier is my recommendation, not Jake's decision.** The owner confirmed that bridal
-> portraits and wedding-day coverage are two separate services, that the $999 covers the day
-> coverage only, and asked me to propose a pricing strategy for bridal. Everything in this
-> subsection needs Jake's approval before it is treated as settled. It is live on the site as
-> a "from" price, so it can be changed in one line of `content/*.json`.
+> **Settled.** The owner confirmed that bridal portraits and wedding-day coverage are two
+> separate services, that the $999 covers the day coverage only, and asked me to propose a
+> pricing strategy for bridal. The proposal below — **$599, two looks, 20 retouched** — was
+> approved on 2026-11-28 and is now a decided figure, not a recommendation.
+>
+> The reasoning is kept because it is the argument for the number, and whoever changes the
+> price later needs to know what it was balanced against. Two smaller questions inside this
+> tier are still open; they are at the foot of the subsection.
 
 | | |
 |---|---|
@@ -105,8 +108,8 @@ products. None of those are in the studio inventory, and a bridal package that i
 would be misread. This is photography only, and the price reflects that — which is also why
 it can undercut a traditional 婚纱照 studio.
 
-**Three things to decide:** whether $599 is right; whether a third look should be bundled
-rather than quoted; and whether location sessions carry a travel charge.
+**Still open inside this tier:** whether a third look should be bundled rather than quoted,
+and whether location sessions carry a travel charge. The $599 itself is decided.
 
 ## Rules that apply across all three
 
