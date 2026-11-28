@@ -197,7 +197,6 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
   margin-inline-start: calc(var(--jake-h) * -0.22);
   margin-block-start: calc(var(--s-6) * -1);
 }
-.cover__figure { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
 
 /* ---- the light scene ---------------------------------------------------
    Tall enough to scrub the studio-to-field build, capped so the scroll is never trapped. */
@@ -232,19 +231,26 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
 .cover__grid { flex: 1; align-items: end; }
 .cover__text { container-type: inline-size; padding-block-end: clamp(16px, 4svh, 56px); }
 .cover__sub { margin-block-start: var(--s-6); max-inline-size: 34ch; }
-.cover__figure { display: flex; justify-content: flex-end; align-items: flex-end; }
+.cover__figure { display: flex; flex-direction: row; justify-content: flex-end; align-items: flex-end; }
 .jake-figure--hero {
   --jake-h: clamp(220px, 46svh, 520px);
   margin-inline-start: 0; margin-block-start: 0;
   transform: scaleX(-1) translateZ(0);
 }
-.cover__foot { padding-block: var(--s-5) var(--s-7); align-items: baseline; }
+.cover__foot { padding-block: 0 var(--s-7); align-items: baseline; }
+.cover__foot .rule { margin-block-end: var(--s-5); }
 .cover__hint { text-align: end; }
 @media (max-width: 899px) {
   .cover__grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
   .cover__text { grid-column: 1/-1 !important; }
   .cover__figure { grid-column: 1/-1 !important; justify-content: flex-start; }
-  .jake-figure--hero { --jake-h: clamp(180px, 30svh, 300px); }
+  /* The source frame cut off his back, leaving a flat vertical edge. On desktop the figure
+     is wide enough to run past the layout edge and hide it; on a phone it is not, so pull
+     it out through the page margin instead. An exposed straight cut reads as a mistake. */
+  .jake-figure--hero {
+    --jake-h: clamp(200px, 32svh, 320px);
+    margin-inline-start: calc(var(--margin) * -1 - 4vw);
+  }
   .cover__hint { display: none; }
 }
 
