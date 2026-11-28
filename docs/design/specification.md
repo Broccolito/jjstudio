@@ -8,7 +8,7 @@
 
 ## Chosen direction
 
-**The Proof Book — "The Proof Sheet" rebuilt as a working photographer's proof book: Paper stock, one serif family, real plates from Jake's existing 38 frames, first-person marginalia, and one Ink passage where light is built. The "Volume One" monograph framing is dropped.**
+**The Proof Book — "The Proof Sheet" rebuilt as a working photographer's proof book: Ink stock, one serif family, real plates from Jake's existing 38 frames, first-person marginalia, and light-toned type throughout. The "Volume One" monograph framing is dropped.**
 
 ## Rationale
 
@@ -145,28 +145,28 @@ Do not use: 'capture', 'moments', 'passion', 'storytelling', 'timeless', 'bespok
 
 # JJ Studio design system — The Proof Book
 
-All values are final. Tokens live in `src/styles/tokens.css`. Nothing here consults `prefers-color-scheme`: the page is a light design in every scheme (`<meta name="color-scheme" content="light">`, `:root { color-scheme: light; }`). "Dark" means the Ink stock, which is applied per section with `data-stock="ink"`.
+The owner has since requested a dark palette site-wide. Tokens live in `src/styles/tokens.css`; the page does not consult `prefers-color-scheme`, so it remains consistently dark in every system appearance. The Ink passage remains the dedicated equipment/light-build section, while all other sections use the same dark ground and light type.
 
 ## 1. Colour
 
-### Paper stock (default, `:root`)
+### Night stock (default, `:root`)
 | Token | Hex | Use |
 |---|---|---|
-| `--paper` | `#F3EFE7` | Page background |
-| `--paper-deep` | `#E9E4D9` | Mats, proof-sheet ground, image placeholders (LQIP sits on this) |
-| `--ink` | `#16140F` | Text, figure strokes |
-| `--ink-soft` | `#57524A` | Secondary text, legends |
-| `--ink-faint` | `#6F695F` | Captions, folios, labels (min 4.5:1 on paper) |
-| `--rule` | `rgba(22,20,15,0.16)` | Hairlines, plate marks, ground rule |
-| `--rule-strong` | `rgba(22,20,15,0.38)` | Crop ticks' rest state, focus-adjacent rules |
-| `--accent` | `#BF4A2A` | China red. Lines and small solids only: the circle, crop ticks, the lit part, link underline, active legend numeral |
-| `--accent-lo` | `#A83F22` | Lit part, side face |
-| `--accent-hi` | `#D56B4C` | Lit part, top face |
-| `--tone-0` | `#CFC8BA` | Figure face away from light |
-| `--tone-1` | `#DAD4C7` | Figure second shade |
-| `--tone-2` | `#E4DED2` | Figure third shade |
-| `--tone-3` | `#EEE9DE` | Figure face toward light |
-| `--focus` | `#16140F` | Focus ring: 2px solid, offset 3px |
+| `--paper` | `#14120E` | Page background |
+| `--paper-deep` | `#1D1A15` | Mats, proof-sheet ground, image placeholders (LQIP sits on this) |
+| `--ink` | `#F1ECE1` | Text, figure strokes |
+| `--ink-soft` | `#C4BBAA` | Secondary text, legends |
+| `--ink-faint` | `#A69D8D` | Captions, folios, labels |
+| `--rule` | `rgba(241,236,225,0.16)` | Hairlines, plate marks, ground rule |
+| `--rule-strong` | `rgba(241,236,225,0.40)` | Crop ticks' rest state, focus-adjacent rules |
+| `--accent` | `#C39A72` | Warm walnut accent: lines, crop ticks, lit part, link underline, active legend numeral |
+| `--accent-lo` | `#A77B55` | Lit part, side face |
+| `--accent-hi` | `#D4AD85` | Lit part, top face |
+| `--tone-0` | `#2B2620` | Figure face away from light |
+| `--tone-1` | `#363029` | Figure second shade |
+| `--tone-2` | `#423B32` | Figure third shade |
+| `--tone-3` | `#4E463B` | Figure face toward light |
+| `--focus` | `#F1ECE1` | Focus ring: 2px solid, offset 3px |
 
 ### Ink stock (`[data-stock="ink"]`, the Light passage only)
 | Token | Hex | Use |

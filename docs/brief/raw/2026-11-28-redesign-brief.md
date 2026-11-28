@@ -1,5 +1,9 @@
 # Owner brief — 2026-11-28, on the live site
 
+## Follow-up — dark site palette
+
+> 你看看这个网页是怎么做hosting的， 现在我想要吧背景改成深色（黑夜模式的颜色）并且字体用浅色的
+
 Recorded verbatim, as `CLAUDE.md` requires. The owner was looking at the deployed site at
 `https://broccolito.github.io/jjstudio/` and sent four screenshots: the Chinese cover, the
 portfolio section, the equipment section (Fig. 1 and Fig. 3), and the studio/field section.

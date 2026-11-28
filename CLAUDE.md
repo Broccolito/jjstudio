@@ -199,6 +199,11 @@ bilingual reader and the attorney.
 Push to `main`. `.github/workflows/pages.yml` builds and deploys to GitHub Pages, usually
 inside a minute. There is no manual step.
 
+**Owner preference (2026-11-28): publish website changes directly after making them.** Do not
+stop at a local-only change or ask for a separate publish approval; build/check the change,
+then commit and push it to `main` so GitHub Pages can deploy it. This applies to future site
+changes as well.
+
 - Live: <https://broccolito.github.io/jjstudio/>
 - Repo: `Broccolito/jjstudio` (public)
 

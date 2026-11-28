@@ -1,29 +1,23 @@
-/* JJ Studio design tokens. Generated from docs/design/specification.md — change there first.
-   The page is a light design in every colour scheme: "dark" here means the Ink stock, which
-   is applied per section with [data-stock="ink"], not by user preference. */
-:root { color-scheme: light; }
+/* JJ Studio design tokens. The owner requested a dark, night-mode palette site-wide. */
+:root { color-scheme: dark; }
 
 :root {
-  /* Paper stock — the default.
-     Natural materials only: paper, raw linen, walnut. The accent is a wood tone rather
-     than a signal colour, because the page sits behind photographs and a saturated accent
-     would compete with skin and fabric. Nothing here is more saturated than a material
-     you could actually hold. */
-  --paper:        #F4F0E7;   /* warm paper */
-  --paper-deep:   #E7E0D3;   /* raw linen — mats, placeholders, figure ground */
-  --ink:          #1C1915;   /* dark walnut, not black */
-  --ink-soft:     #5A5349;
-  --ink-faint:    #736B5F;
-  --rule:         rgba(28,25,21,0.14);
-  --rule-strong:  rgba(28,25,21,0.34);
-  --accent:       #9C6F49;   /* walnut */
-  --accent-lo:    #865E3C;   /* walnut, shadowed face */
-  --accent-hi:    #BE9068;   /* walnut, lit face */
-  --tone-0:       #CFC6B6;   /* figure tones: four warm neutrals, darkest face first */
-  --tone-1:       #DBD3C3;
-  --tone-2:       #E5DED0;
-  --tone-3:       #EFEADF;
-  --focus:        #1C1915;
+  /* Near-black ground with warm, readable type and a walnut accent. */
+  --paper:        #14120E;
+  --paper-deep:   #1D1A15;
+  --ink:          #F1ECE1;
+  --ink-soft:     #C4BBAA;
+  --ink-faint:    #A69D8D;
+  --rule:         rgba(241,236,225,0.16);
+  --rule-strong:  rgba(241,236,225,0.40);
+  --accent:       #C39A72;
+  --accent-lo:    #A77B55;
+  --accent-hi:    #D4AD85;
+  --tone-0:       #2B2620;
+  --tone-1:       #363029;
+  --tone-2:       #423B32;
+  --tone-3:       #4E463B;
+  --focus:        #F1ECE1;
   --sun:          #E0B176;   /* honey — the one warm light source in the field figure */
 
   /* Type. Newsreader, Noto Serif SC and Inter are self-hosted — see src/styles/fonts.css
