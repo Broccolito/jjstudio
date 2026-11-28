@@ -162,14 +162,34 @@ are committed. Same trade for `assets/fonts/source/`.
 
 ### Fonts
 
-Self-hosted, no third-party requests: Newsreader (roman + italic, variable `wght`+`opsz`),
-Noto Serif SC, Inter. Built by `tools/build-fonts.py`.
+Self-hosted, no third-party requests: **Plus Jakarta Sans** (roman + italic, variable
+`wght` 200-800) for Latin and **Noto Sans SC** (variable `wght` 100-900) for Chinese. Built
+by `tools/build-fonts.py`. 224.8 KiB in all, where the retired Newsreader + Noto Serif SC +
+Inter were 689.2 KiB.
 
-Noto Serif SC is subset to **exactly the codepoints used in the content files**, which is
-the only way a CJK serif is affordable. The risk that creates — someone adds a character
-later and it silently falls back to Songti — is closed by a coverage check in `src/build.mjs`
-that fails the build on a content codepoint missing from the subset. **If you add Chinese
-text, re-run `tools/build-fonts.py`.** The build will tell you if you forgot.
+**There is no serif on this site, and the token is `--font-sans`.** The owner asked for
+National Geographic's typography; that face is Geograph (Klim), which is licensed, is not
+ours, and must never be downloaded or shipped. 21 open faces were measured against it —
+metrics read off the live site with canvas `TextMetrics`, never from a Geograph file — and
+Plus Jakarta Sans won on set width, bowl geometry and letterform, while being one of the
+few candidates with real tabular figures. The specimen is
+[`docs/design/type-specimen.html`](docs/design/type-specimen.html) and recomputes every
+number in your browser; the decision is
+[`docs/design/dark-and-type.md`](docs/design/dark-and-type.md). **DM Sans is closed** —
+two earlier passes chose it, and it has neither `tnum` nor `pnum`, so it cannot set the
+price column. Do not reopen it.
+
+Neither shipped face has an `opsz` axis, so there is no `font-variation-settings` anywhere
+in the stylesheets. One family does display, text, labels and the pull-quote, separated by
+size, case, tracking, weight and — for the voice, in English only — a true italic.
+
+Noto Sans SC is subset to **exactly the codepoints used in the content files**, which is
+the only way a CJK face is affordable. The risk that creates — someone adds a character
+later and it silently falls back to PingFang — is closed by a coverage check in
+`src/build.mjs` that fails the build on a content codepoint missing from the subset. **If
+you add Chinese text, re-run `tools/build-fonts.py`.** The build will tell you if you
+forgot. `assets/fonts/README.md` has the provenance, the pinned commits and what each face
+does and does not carry.
 
 ---
 
@@ -282,6 +302,11 @@ Each of these cost real time. They are written down so they cost it once.
     had never done anything** — none of the vendored faces has either feature. A CSS
     declaration that names a missing OpenType feature fails silently. `tools/build-fonts.py`
     prints the features each face actually carries; check there before adding one.
+    The same trap has an axis form, found on 2026-11-28: six
+    `font-variation-settings: "opsz" …` declarations were valid for Newsreader and Inter
+    and became no-ops the moment the faces changed, because neither replacement has that
+    axis. A dead declaration is worse than a missing one — it reads like a decision. When
+    you swap a face, grep the stylesheets for every axis and feature the old one carried.
 
 12. **Two agents reviewing each other's half of one document found more than either found
     alone**, and the most important finding was the one they reported independently. When
@@ -297,7 +322,21 @@ Each of these cost real time. They are written down so they cost it once.
     while a subagent is working in the same tree** — and prefer `git commit <paths>`, which
     commits only those paths, over `git add <paths> && git commit`.
 
-14. **A loader that returns empty when its input is missing will ship.** `loadFigures()`
+14. **Two Chinese characters pulled a 147 KiB font onto the English page.** The language
+    switch is labelled 中文 on `/en/`. It is the only Han there, and in the normal label
+    stack — vendored Chinese face ahead of the system ones — those two glyphs made the
+    whole CJK subset eligible, so every English visit downloaded it. Nothing looked wrong
+    on screen. This one was introduced by the Plus Jakarta Sans switch, which collapsed
+    every stack onto one `--font-sans` with the vendored Chinese face second; the previous
+    serif system happened to escape it because `--font-label` listed only Inter and the
+    system CJK faces, and a clean-tab network check confirmed the English page never
+    fetched the 212 KiB serif subset. `unicode-range`
+    decides *eligibility*, and one character inside the range is enough to fetch the file.
+    Fixed with `--font-switch` in `tokens.css`, which puts the system Chinese faces first
+    for that one link. If you add a Han character to an English string, check the network
+    panel, not the page.
+
+15. **A loader that returns empty when its input is missing will ship.** `loadFigures()`
     swallowing an absent directory is what let the above reach production. If something is
     required to render, make its absence fail the build — the i18n lint and the font
     coverage gate are the pattern to copy.
@@ -374,4 +413,5 @@ overstating what was actually verified. If you checked something, say so. If you
 say that instead.
 
 *Last substantive update: 2026-11-28 — single-source bilingual contract, self-hosted fonts,
-GitHub Pages enabled and deploying.*
+GitHub Pages enabled and deploying; typography moved from the Newsreader / Noto Serif SC /
+Inter serif system to Plus Jakarta Sans + Noto Sans SC.*

@@ -48,10 +48,10 @@ function i18nLint(all) {
   console.log(`  i18n lint passed: ${Object.keys(maps[a]).length} keys, both locales`);
 }
 
-/* Noto Serif SC is cut to exactly the characters the content uses — the full face is 25 MB
-   per weight and could never be served. The cost of that is a trap: add one Chinese
-   character to content/zh.json and it has no glyph in the served font, so the browser walks
-   on to Songti SC and the page shows a single character in a different typeface. Nobody
+/* Noto Sans SC is cut to exactly the characters the content uses — the full face is 18 MB
+   and could never be served. The cost of that is a trap: add one Chinese character to
+   content/zh.json and it has no glyph in the served font, so the browser walks on to
+   PingFang SC and the page shows a single character in a different typeface. Nobody
    catches that in review.
 
    tools/build-fonts.py writes what it actually cut, intersected with the unicode-range each

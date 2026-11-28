@@ -20,18 +20,58 @@
   --focus:        #F1ECE1;
   --sun:          #E0B176;   /* honey — the one warm light source in the field figure */
 
-  /* Type. Newsreader, Noto Serif SC and Inter are self-hosted — see src/styles/fonts.css
-     and assets/fonts/README.md. Everything after them is a system face and stays in the
-     stack on purpose: a character the subsets miss has to degrade to Songti, not to tofu.
-     Newsreader leads every serif stack because its @font-face declares no CJK range, so
+  /* Type. Plus Jakarta Sans and Noto Sans SC are self-hosted — see src/styles/fonts.css,
+     assets/fonts/README.md, and the decision and its measurements in
+     docs/design/dark-and-type.md. There is no serif on this site any more, which is why
+     the token below is --font-sans and not --font-serif: the owner asked for National
+     Geographic's typography, which is one geometric sans doing every job, and of 21 open
+     faces measured against Geograph, Plus Jakarta Sans came closest while still carrying
+     real tabular figures.
+
+     One family now does what three faces used to. The three tokens are still three,
+     because base.css asks for type by JOB — text, voice, label — and a future face for any
+     one of those jobs has to be droppable in here without touching base.css. Two of them
+     resolve to the same stack today, and that is the honest state of the design rather
+     than an oversight.
+
+     Plus Jakarta Sans leads every stack because its @font-face declares no CJK range, so
      Han never matches it and falls straight through to the Chinese face — which is how
-     Latin inside a Chinese sentence ends up set in Newsreader, as the spec wants.
-     The kai faces in --font-voice are macOS-only and not vendored; Noto Serif SC is the
-     last resort before the browser default so a Windows visitor gets the page's own serif
-     for a pull-quote rather than whatever `serif` happens to mean there. */
-  --font-serif: "Newsreader","Noto Serif SC","Songti SC","STSong",serif;
-  --font-voice: "Newsreader","LXGW WenKai","Kaiti SC","STKaiti","Noto Serif SC",serif;
-  --font-label: "Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+     Latin inside a Chinese sentence ends up set in Plus Jakarta Sans, as the design wants.
+
+     Everything after the two vendored faces is a system face and stays in the stack on
+     purpose: a character the subsets miss has to degrade to a real face, not to tofu. The
+     CJK fallbacks are PingFang SC (macOS, iOS), Hiragino Sans GB and Microsoft YaHei
+     (Windows) — all sans, where this stack used to end in Songti. A missed glyph should
+     differ from its neighbours in subset, not in genre. */
+  --font-sans:  "Plus Jakarta Sans","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+
+  /* The pull-quote, Jake's own voice. It used to be a second family: Newsreader italic in
+     English, a kai face in Chinese. With the serif gone it is the same family, and the
+     voice is carried by the only italic on the page in English, and in Chinese by size,
+     measure and full-strength --ink against the --ink-soft of body copy — :lang(zh-Hans)
+     .voice turns italic off, because Han has no true italic and a synthesised slant on Han
+     is a defect, not emphasis.
+     The kai faces that used to sit here (LXGW WenKai, Kaiti SC, STKaiti) are gone on
+     purpose, not by omission: they are macOS-only, so the Chinese pull-quote was a
+     different design on a Mac than on anything else, and a brush face carries nothing like
+     the ink weight that the Latin-to-Han pairing was measured against. */
+  --font-voice: var(--font-sans);
+
+  /* Labels, captions, prices, the masthead. The same family at --fs-label, where uppercase,
+     0.12em tracking and "tnum" do the separating that a second face used to do. */
+  --font-label: var(--font-sans);
+
+  /* The language switch, and nothing else. Its English label is 中文 — the only Han on the
+     English page, two characters in a 12px masthead link. In --font-label they make the
+     whole 147 KiB Chinese subset eligible, so every English visit downloaded it for them;
+     the old build did the same for its 212 KiB serif. Here the vendored Chinese face is LAST
+     instead of first, behind the system Chinese sans of every platform that has one, so
+     those two glyphs cost nothing on macOS, iOS, Windows and Android. Plus Jakarta Sans
+     still leads, so the Chinese page's own "EN" label stays in the page's Latin face
+     rather than picking up PingFang's. A machine with no CJK font at all falls through to
+     the vendored face and downloads it — a real face and a slow switch, never tofu. */
+  --font-switch: "Plus Jakarta Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",
+                 "Noto Sans CJK SC","Source Han Sans SC","Noto Sans SC",sans-serif;
 
   --fs-label:   clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);
   --fs-body:    clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -80,7 +120,14 @@
   --tr-h2: 0; --tr-cover: 0; --tr-chapter: 0;
 
   --measure: 30em;  --measure-voice: 16em;
-  --wght-display: 600; --wght-text: 400; --wght-lede: 400;
+  /* 600 while the Chinese face was Noto SERIF SC: a serif Han at display size needed the
+     weight to hold against Newsreader's high-contrast display cut. Noto Sans SC is
+     monoline, so 600 now reads a full step bolder than the English cover rather than
+     level with it. Measured on the built pages: the English cover (Plus Jakarta Sans 300
+     at 126px) has a 9px median stem; Noto Sans SC at 120px measures 6px at 300, 10px at
+     400, 13px at 500 and 14px at 600. 400 is the match, and it also restores the English
+     page's relationship — display no heavier than text, size doing the work. */
+  --wght-display: 400; --wght-text: 400; --wght-lede: 400;
 }
 
 /* The Ink stock used to be one dark passage in a light document, and this block is what

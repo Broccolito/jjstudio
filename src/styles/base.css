@@ -11,14 +11,22 @@ h1,h2,h3,p,figure,blockquote { margin: 0; }
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: var(--wght-text);
-  font-variation-settings: "opsz" 16;
-  /* Not "onum": none of the vendored faces has an oldstyle figure set, so it was a
-     no-op dressed up as a decision. tools/build-fonts.py prints the features each
-     face actually carries — check there before adding one back. */
+  /* There is no `font-variation-settings` anywhere in this file, and that is the point.
+     Newsreader and Inter carried an "opsz" axis and six rules here drove it at
+     16/28/36/60/72. Plus Jakarta Sans and Noto Sans SC vary on "wght" alone — which
+     `font-weight` already drives — so those six declarations left with the faces. No
+     version of this change could have kept them: of the 21 candidates measured in
+     docs/design/type-specimen.html, DM Sans is the only one with an "opsz" axis, and it
+     was rejected for having neither "tnum" nor "pnum", so prices and the EXIF line could
+     never have aligned. A declaration that names an axis or a feature the face does not
+     have fails silently and reads like a decision for years — trap 11 in CLAUDE.md.
+     tools/build-fonts.py prints the axes and the features each file really carries.
+     Still not "onum", for the same reason as before: Plus Jakarta Sans has no oldstyle
+     figure set. "pnum" it does have, and body copy asks for it. */
   font-feature-settings: "pnum";
   text-wrap: pretty;
   overflow-x: hidden;
@@ -52,7 +60,10 @@ body {
   line-height: var(--lh-label);
   letter-spacing: var(--tr-label);
   font-weight: 500;
-  font-feature-settings: "tnum","cv11";
+  /* "cv11" was Inter's single-storey "a" and went with Inter — Plus Jakarta Sans has no
+     character variants at all. "tnum" it has, and a label carrying a plate number or a
+     focal length needs its figures to line up. */
+  font-feature-settings: "tnum";
   color: var(--ink-faint);
   text-transform: uppercase;
 }
@@ -61,23 +72,23 @@ body {
 .cover-h {
   font-size: var(--fs-cover); line-height: var(--lh-cover);
   letter-spacing: var(--tr-cover); font-weight: var(--wght-display);
-  font-variation-settings: "opsz" 72; text-wrap: balance;
+  text-wrap: balance;
 }
 h2, .h2 {
   font-size: var(--fs-h2); line-height: var(--lh-h2);
   letter-spacing: var(--tr-h2); font-weight: 350;
-  font-variation-settings: "opsz" 60; text-wrap: balance;
+  text-wrap: balance;
 }
 .lede {
   font-size: var(--fs-lede); line-height: var(--lh-lede);
   letter-spacing: var(--tr-lede); font-weight: var(--wght-lede);
-  font-variation-settings: "opsz" 36; max-inline-size: var(--measure);
+  max-inline-size: var(--measure);
 }
 .body { max-inline-size: var(--measure); color: var(--ink-soft); }
 .voice {
   font-family: var(--font-voice); font-style: italic;
   font-size: var(--fs-voice); line-height: var(--lh-voice);
-  font-variation-settings: "opsz" 28; max-inline-size: var(--measure-voice);
+  max-inline-size: var(--measure-voice);
   color: var(--ink);
 }
 :lang(zh-Hans) .voice { font-style: normal; }
@@ -102,6 +113,10 @@ h2, .h2 {
   text-decoration: none; }
 .masthead__nav a:hover { color: var(--ink); text-decoration: underline;
   text-underline-offset: .35em; text-decoration-color: var(--accent); }
+/* Why this one link has its own stack: see --font-switch in tokens.css. Short version —
+   its English label is the only Han on the English page, and in the normal stack those two
+   characters pull the entire Chinese subset down with them. */
+.masthead__nav a[data-lang-switch] { font-family: var(--font-switch); }
 @media (max-width: 899px) { .masthead__nav .is-wide { display: none; } }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -130,7 +145,7 @@ h2, .h2 {
 /* ---- services ---------------------------------------------------------- */
 .svc { border-block-start: 1px solid var(--rule); padding-block: var(--s-7); }
 .svc__title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 350;
-  font-variation-settings: "opsz" 60; letter-spacing: var(--tr-h2); }
+  letter-spacing: var(--tr-h2); }
 .svc__price { font-family: var(--font-label); font-size: var(--fs-body);
   font-feature-settings: "tnum"; color: var(--ink); letter-spacing: .01em; }
 .svc__incl { color: var(--ink-faint); font-size: var(--fs-label);

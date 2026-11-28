@@ -1,59 +1,78 @@
 #!/usr/bin/env python3
 """
-Subset the three self-hosted typefaces into web faces, and record what they cover.
+Subset the self-hosted typefaces into web faces, and record what they cover.
 
-The design spec asks for Newsreader (roman and italic), Noto Serif SC and Inter. Nothing
-is loaded from a third party at runtime — no Google Fonts link — so the faces are vendored
-here. Sources are the variable TTFs from google/fonts, pinned to a commit so a re-run
-produces the same bytes; they are downloaded into assets/fonts/source/ (git-ignored, 27 MB)
-and only the subsets are committed.
+The site sets Plus Jakarta Sans for Latin (roman and italic) and Noto Sans SC for Chinese.
+Nothing is loaded from a third party at runtime — no Google Fonts link — so the faces are
+vendored here. Sources are the variable TTFs from google/fonts, pinned to a commit so a
+re-run produces the same bytes; they are downloaded into assets/fonts/source/ (git-ignored,
+18 MB) and only the subsets are committed.
+
+Why these two faces: docs/design/dark-and-type.md records the decision, and
+docs/design/type-specimen.html is the measured specimen behind it. In short — the
+commissioner asked for the typography of nationalgeographic.com, which sets Geograph (Kris
+Sowersby / Klim). Geograph is licensed, is not ours, and must never be downloaded or
+shipped; its metrics were read off the live site with canvas TextMetrics instead. Of 21
+open faces measured against it, Plus Jakarta Sans is the closest that also clears the hard
+requirements (set width +0.5%, O circularity 0.970 against 0.981, and real `tnum`/`pnum`),
+and Noto Sans SC is the Chinese companion whose measured ink density it matches.
 
 Quality decisions:
 
-  * Variable, not instanced. base.css drives "opsz" at 16/28/36/60/72 and weights from 300
-    to 600 off one file each. Pinning an axis would snap the whole display scale to a
-    single optical size, which is invisible in a diff and obvious on the page, so after
-    subsetting the script checks each required axis twice: that it is still named in
-    `fvar`, and that `gvar` still carries a non-zero delta along it. The second check is
-    the one that matters — an `fvar` entry whose deltas were pruned is a dead axis that
-    still reports itself as present.
+  * Variable, not instanced. base.css drives weights from 300 to 600 off one file per
+    style. Pinning the axis would snap the whole scale to one weight, which is invisible
+    in a diff and obvious on the page, so after subsetting the script checks each required
+    axis twice: that it is still named in `fvar`, and that `gvar` still carries a non-zero
+    delta along it. The second check is the one that matters — an `fvar` entry whose deltas
+    were pruned is a dead axis that still reports itself as present.
 
-  * Newsreader and Inter keep the default fontTools feature set PLUS the figure-set
-    features base.css asks for: "onum","pnum" in body copy, "lnum","tnum" in labels,
-    captions and prices, "cv11" in .u-label. The default set does not include any of
-    those, so a plain subset leaves `font-feature-settings` with nothing to switch to and
-    the figures silently revert. Replacing the default set instead of adding to it is the
-    other half of the trap: that drops `kern` and `liga`, which is far worse.
-    (Upstream Newsreader and Inter have no "onum" or "lnum" at all — the script says so
-    when it runs. Their digits are whatever the designer set as default.)
+  * Neither face has an `opsz` axis, and of the 21 candidates measured only DM Sans did —
+    which failed the figure-set requirement. That is why base.css no longer carries a
+    single `font-variation-settings` declaration: six of them asked for "opsz" on faces
+    that have never had one. Trap 11 in CLAUDE.md is the same mistake with features.
 
-  * Noto Serif SC keeps only the DEFAULT feature set. "*" would retain `trad`, `smpl`,
-    `jp78`, `hojo` and friends, and glyph closure over those pulls in a traditional or
-    JIS variant of every Han character we kept — several times the file for substitutions
-    this site never requests.
+  * Plus Jakarta Sans keeps the default fontTools feature set PLUS the figure-set features
+    base.css asks for: "pnum" in body copy, "tnum" in labels, captions and prices. The
+    default set includes neither, so a plain subset leaves `font-feature-settings` with
+    nothing to switch to and the figures silently revert. Replacing the default set instead
+    of adding to it is the other half of the trap: that drops `kern` and `liga`, which is
+    far worse. (Plus Jakarta Sans has no "onum", "lnum" or "cv11" at all, so nothing in
+    base.css asks for them. It does carry "case", "frac" and ss01-ss03, which nothing asks
+    for either — adding one would be a design decision, not a fix.)
+
+  * Noto Sans SC keeps only the DEFAULT feature set, which for this face is `ccmp`, `kern`,
+    `liga`, `locl`, `palt`, `halt` and the vertical-writing tables. "*" would add `aalt`,
+    `dlig`, `hist`, `ruby`, `fwid`, `hwid` and `vkrn`, and glyph closure over those pulls in
+    a historical, ruby or width variant of every Han character we kept — several times the
+    file for substitutions this site never requests.
 
   * The CJK repertoire is exactly the characters content/*.json uses, plus CJK punctuation,
     the fullwidth and vertical forms, and ASCII digits and punctuation so a mixed run
-    (a price, a focal length) does not drop out of the face mid-line. 363 Han characters
-    instead of 30,928: the full face is 25 MB and could never be served.
+    (a price, a focal length) does not drop out of the face mid-line. The content uses 316
+    Han characters; the face carries 20,976 of them in a 18 MB file that could never be
+    served. (Both numbers are printed on every run — do not trust this comment over them.)
 
   * Hinting is kept (`prep`, `gasp`, `cvt`). macOS and iOS ignore it, but Windows GDI
     ClearType does not, and the tables are a few hundred bytes next to the outlines.
 
-  * Latin is one face per style rather than Google's latin / latin-ext split. Google serves
-    Newsreader as latin 128 KB + latin-ext 84 KB; one file covering both is 174 KB, so the
-    split would cost a request to save nothing. Latin Extended-A is worth its ~46 KB here
-    because pinyin with macrons (ā ē ī ō ū) and European client names live in it.
+  * Latin is one face per style rather than Google's latin / latin-ext split. The whole
+    repertoire is 37 KiB roman and 40 KiB italic, so splitting it would cost a second
+    request per style to save a few KB on an English page. Latin Extended-A is carried
+    because pinyin with macrons (ā ē ī ō ū) and European client names live in it; Plus
+    Jakarta Sans covers 126 of its 128 codepoints, lacking only U+0149 and U+017F, a
+    deprecated letter and a long s.
 
-  * Measured and rejected: clipping Newsreader's "opsz" to the 16-72 the stylesheet
-    actually uses saves 9 KB and silently clamps any future value below 16; pinning
-    Inter's "opsz" at 16 saves 28 KB and removes an axis a reader would expect to find;
-    narrowing Noto Serif SC's "wght" to 300-700 makes the file BIGGER (263 KB), because
-    instancing a sub-range has to synthesise new intermediate deltas.
+  * Measured and rejected: clipping "wght" to the 300-600 the stylesheet actually uses.
+    On Plus Jakarta Sans it saves 2.4 KB roman and 3.0 KB italic (37.1 -> 34.7 and
+    40.3 -> 37.3 KiB) and silently clamps anything outside the clip, so the first person to
+    try a 700 masthead gets a synthesised bold and no warning. On Noto Sans SC the same
+    clip makes the file BIGGER — 179.7 KiB against 147.4 — because instancing a sub-range
+    has to synthesise new intermediate deltas. The retired Noto Serif SC behaved the same
+    way, so it is a property of the CJK deltas, not of this release.
 
 The manifest, assets/fonts/fonts.json, is the contract with the build: src/build.mjs reads
 the covered codepoints out of it and fails if a content file uses a character no vendored
-face carries, because such a character falls back to a system serif and shows up as one
+face carries, because such a character falls back to a system face and shows up as one
 glyph in the wrong typeface. Re-run this script whenever content/*.json gains a character.
 
 Needs fontTools and brotli (woff2 compression). The system python3 has no brotli, so:
@@ -66,15 +85,19 @@ Run: python3 tools/build-fonts.py
 import json
 import os
 import sys
+import unicodedata
 import urllib.request
 
 SRC = "assets/fonts/source"
 OUT = "assets/fonts"
 CONTENT = "content"
 
-# google/fonts commits. Newsreader and Noto Serif SC last moved in the same push.
-GF_COMMIT = "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5"
-INTER_COMMIT = "0b58fb370093f9a9f4ff785d94405710b79de67c"
+# google/fonts commits. Pinned per family to the commit that last touched that family's
+# directory, not to `main`: `main` moves under us and a re-run would then produce different
+# bytes from the ones committed here. Checked with
+#   curl -s "https://api.github.com/repos/google/fonts/commits?path=ofl/<family>&per_page=1"
+PJS_COMMIT = "25a276f3bd3151971e8af3d56f43c9f9a168ee07"        # 2026-11-14
+NOTOSANSSC_COMMIT = "a85815a42757630ce188fdad368c2dfc444d4773"  # 2026-03-25
 RAW = "https://raw.githubusercontent.com/google/fonts"
 
 # Latin repertoire: Basic Latin and Latin-1, Latin Extended-A for European names, the
@@ -144,13 +167,13 @@ CJK_EXTRA = [
 ]
 
 # What src/styles/fonts.css declares as the CJK face's `unicode-range`. DELIBERATELY wider
-# than the 363 characters actually cut: the rule has to make Noto Serif SC eligible for any
+# than the 363 characters actually cut: the rule has to make Noto Sans SC eligible for any
 # Han character, including one someone adds tomorrow, or the browser would never even look
 # at it. Where the range is eligible and the glyph is absent the browser falls through to
-# Songti SC — one character in the wrong typeface, which is what the coverage gate in
-# src/build.mjs exists to catch. Latin is excluded on purpose: Newsreader and Inter come
-# first in every stack in tokens.css and cover it, so an English page never requests the
-# 213 KB CJK file. The ASCII and punctuation glyphs stay IN the file for a mixed run that
+# PingFang SC — one character in the wrong typeface, which is what the coverage gate in
+# src/build.mjs exists to catch. Latin is excluded on purpose: Plus Jakarta Sans comes
+# first in every stack in tokens.css and covers it, so an English page never requests the
+# CJK file at all. The ASCII and punctuation glyphs stay IN the file for a mixed run that
 # somehow selects it, they are simply not what makes it eligible.
 CJK_CSS = [
     (0x2E80, 0x2EFF),  # CJK Radicals Supplement
@@ -166,8 +189,12 @@ CJK_CSS = [
 ]
 
 # The figure-set features base.css switches on, kept IN ADDITION to the fontTools default
-# set. Some of them do not exist upstream; build() reports that rather than guessing.
-FIGURES = ["onum", "pnum", "lnum", "tnum", "cv11"]
+# set. This list and the `font-feature-settings` declarations in base.css are one decision
+# in two files: a feature named here that nothing asks for is dead weight, and a feature
+# asked for there that is missing here fails silently (trap 11). Plus Jakarta Sans has no
+# "onum", "lnum" or "cv11", so neither list mentions them; build() reports any that are
+# absent upstream rather than guessing.
+FIGURES = ["pnum", "tnum"]
 
 # Each face: output name, source file, the axes that must survive, the features to retain
 # on top of the defaults, the repertoire to cut, and the `unicode-range` fonts.css declares
@@ -175,53 +202,50 @@ FIGURES = ["onum", "pnum", "lnum", "tnum", "cv11"]
 # intersected with the written cmap is what the build's coverage gate trusts.
 FACES = [
     {
-        "out": "newsreader-latin-roman.woff2",
-        "src": "Newsreader[opsz,wght].ttf",
-        "url": f"{RAW}/{GF_COMMIT}/ofl/newsreader/Newsreader%5Bopsz%2Cwght%5D.ttf",
-        "family": "Newsreader",
+        "out": "plus-jakarta-sans-latin-roman.woff2",
+        "src": "PlusJakartaSans[wght].ttf",
+        "url": f"{RAW}/{PJS_COMMIT}/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf",
+        "family": "Plus Jakarta Sans",
         "style": "normal",
-        "axes": ["wght", "opsz"],
+        "axes": ["wght"],
         "extra_features": FIGURES,
         "ranges": LATIN,
         "css_range": LATIN,
-        "license": ("OFL-Newsreader.txt", f"{RAW}/{GF_COMMIT}/ofl/newsreader/OFL.txt"),
+        "license": (
+            "OFL-PlusJakartaSans.txt",
+            f"{RAW}/{PJS_COMMIT}/ofl/plusjakartasans/OFL.txt",
+        ),
     },
     {
-        "out": "newsreader-latin-italic.woff2",
-        "src": "Newsreader-Italic[opsz,wght].ttf",
-        "url": f"{RAW}/{GF_COMMIT}/ofl/newsreader/Newsreader-Italic%5Bopsz%2Cwght%5D.ttf",
-        "family": "Newsreader",
+        "out": "plus-jakarta-sans-latin-italic.woff2",
+        "src": "PlusJakartaSans-Italic[wght].ttf",
+        "url": f"{RAW}/{PJS_COMMIT}/ofl/plusjakartasans/PlusJakartaSans-Italic%5Bwght%5D.ttf",
+        "family": "Plus Jakarta Sans",
         "style": "italic",
-        "axes": ["wght", "opsz"],
+        "axes": ["wght"],
         "extra_features": FIGURES,
         "ranges": LATIN,
         "css_range": LATIN,
-        "license": ("OFL-Newsreader.txt", f"{RAW}/{GF_COMMIT}/ofl/newsreader/OFL.txt"),
+        "license": (
+            "OFL-PlusJakartaSans.txt",
+            f"{RAW}/{PJS_COMMIT}/ofl/plusjakartasans/OFL.txt",
+        ),
     },
     {
-        "out": "inter-latin.woff2",
-        "src": "Inter[opsz,wght].ttf",
-        "url": f"{RAW}/{INTER_COMMIT}/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
-        "family": "Inter",
-        "style": "normal",
-        "axes": ["wght", "opsz"],
-        "extra_features": FIGURES,
-        "ranges": LATIN,
-        "css_range": LATIN,
-        "license": ("OFL-Inter.txt", f"{RAW}/{INTER_COMMIT}/ofl/inter/OFL.txt"),
-    },
-    {
-        "out": "noto-serif-sc-subset.woff2",
-        "src": "NotoSerifSC[wght].ttf",
-        "url": f"{RAW}/{GF_COMMIT}/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
-        "family": "Noto Serif SC",
+        "out": "noto-sans-sc-subset.woff2",
+        "src": "NotoSansSC[wght].ttf",
+        "url": f"{RAW}/{NOTOSANSSC_COMMIT}/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+        "family": "Noto Sans SC",
         "style": "normal",
         "axes": ["wght"],
         "extra_features": [],  # fontTools defaults only; see the docstring
         "ranges": CJK_EXTRA,
         "css_range": CJK_CSS,
         "from_content": True,
-        "license": ("OFL-NotoSerifSC.txt", f"{RAW}/{GF_COMMIT}/ofl/notoserifsc/OFL.txt"),
+        "license": (
+            "OFL-NotoSansSC.txt",
+            f"{RAW}/{NOTOSANSSC_COMMIT}/ofl/notosanssc/OFL.txt",
+        ),
     },
 ]
 
@@ -389,7 +413,26 @@ def build(face, extra_cps):
     want = expand(face["ranges"])
     if face.get("from_content"):
         want |= extra_cps
-    want &= cmap_of(src)  # a codepoint the source never had is the build's problem, not ours
+    src_cmap = cmap_of(src)
+    # A codepoint the source never had is the build's problem, not ours — but it is worth
+    # SAYING, because this is the one gap the coverage gate in src/build.mjs cannot see: it
+    # only tests the characters the content uses TODAY. A face missing part of Latin
+    # Extended-A looks perfect in a specimen and drops a pinyin macron into a system
+    # fallback the day someone writes one. Letters and marks are named, since those are the
+    # ones a line of copy can hit; the rest is counted, because the declared repertoire
+    # deliberately asks for whole blocks (General Punctuation, Currency) that no Latin text
+    # face carries in full and listing 100 reversed primes buries the signal.
+    missing = sorted(c for c in want if c not in src_cmap)
+    letters = [c for c in missing if unicodedata.category(chr(c))[0] in ("L", "M")]
+    if letters:
+        print(f"  note: {face['src']} has no glyph for "
+              + ", ".join(f"U+{c:04X} {chr(c)}" for c in letters)
+              + f"  ({len(missing) - len(letters)} requested punctuation/symbol/format "
+                "codepoints are absent too)")
+    elif missing:
+        print(f"  note: {face['src']} covers every requested letter; "
+              f"{len(missing)} requested punctuation/symbol/format codepoints are absent")
+    want &= src_cmap
 
     opts = subset.Options()
     opts.flavor = "woff2"
@@ -417,7 +460,8 @@ def build(face, extra_cps):
     font.close()
 
     # The axes have to be in the OUTPUT, and they have to still do something. A subset that
-    # quietly lost "opsz" still renders — at one optical size for every heading on the page.
+    # quietly lost "wght" still renders — at one weight for every heading on the page, with
+    # the browser free to synthesise a fake bold for the rest.
     out_axes = axes_of(dst)
     if out_axes is None:
         sys.exit(f"{face['out']} lost its fvar table during subsetting")

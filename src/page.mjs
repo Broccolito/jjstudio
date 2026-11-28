@@ -33,17 +33,22 @@ export function photo(img, { sizes, priority = false, className = "", alt = "", 
    left to normal discovery: a preload that the first paint does not need competes with the
    hero image for bandwidth, and over-preloading is the usual way this goes wrong.
 
-   en — the cover headline is .cover-h, Latin, var(--font-serif) → Newsreader roman. The
-        eyebrow, the "Jake Yang" caption and the whole masthead are .u-label →
-        var(--font-label) → Inter. The italic is not here on purpose: it is only used by
-        .voice, whose first instance is the pull-quote in section 2, below the fold.
-   zh — the cover headline and lede are Han → Noto Serif SC. "JJ Studio" and "Jake Yang"
-        are still .u-label → Inter. Newsreader roman is NOT preloaded: above the fold the
-        Chinese page sets no Latin in the serif face at all, it first needs it for the
-        equipment names much further down. */
+   One Latin family now sets the headline, the lede, the masthead and the labels, so the
+   English list is one file where it used to be two.
+
+   en — the cover headline (.cover-h), its lede, the masthead and every .u-label all resolve
+        to Plus Jakarta Sans roman through var(--font-sans) and var(--font-label). That is
+        the whole first screen in one file. The italic is NOT here: it is only set by
+        .voice, whose first instance is the pull-quote in section 2, below the fold. The
+        CJK file is not here either — no Han character appears on the English page, and its
+        @font-face carries no Latin, so nothing can even make it eligible.
+   zh — the cover headline, the lede and the Chinese nav are Han → Noto Sans SC. "JJ Studio"
+        in the masthead is Latin, above the fold, and resolves to Plus Jakarta Sans roman,
+        so both files are genuinely first-screen here. The italic is left out for the same
+        reason as in English. */
 const PRELOAD_FONTS = {
-  en: ["newsreader-latin-roman.woff2", "inter-latin.woff2"],
-  zh: ["noto-serif-sc-subset.woff2", "inter-latin.woff2"],
+  en: ["plus-jakarta-sans-latin-roman.woff2"],
+  zh: ["noto-sans-sc-subset.woff2", "plus-jakarta-sans-latin-roman.woff2"],
 };
 
 export function render({ content, shared, locale, lang, manifest, altLocale, groundColour }) {

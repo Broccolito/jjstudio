@@ -194,21 +194,41 @@ The owner has since requested a dark palette site-wide. Tokens live in `src/styl
 - No pure black, no pure white anywhere.
 
 ## 2. Typefaces (all OFL, self-hosted, woff2)
+
+**Superseded 2026-11-28. This section as originally written specified Newsreader, Noto
+Serif SC, Inter and LXGW WenKai. The owner then asked for National Geographic's typography
+"instead of the current serif fonts"; the faces below are what shipped, and the measured
+reasoning is in [`dark-and-type.md`](dark-and-type.md) and the specimen
+[`type-specimen.html`](type-specimen.html). There is no serif on the site any more.**
+
 | Role | Latin | Chinese |
 |---|---|---|
-| Display and text | Newsreader variable (opsz 6-72, wght 200-800), roman | Noto Serif SC, static 400 and 600, subset from zh content |
-| Jake's voice | Newsreader variable italic | LXGW WenKai Regular, subset to Jake-voice strings only, hard budget 60 KB; over budget, fall back to Noto Serif SC 400 in `--ink-soft` |
-| Labels | Inter variable, wght 500 | System gothic, no webfont: `"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif`, weight 500 |
+| Display and text | Plus Jakarta Sans variable (wght 200-800), roman | Noto Sans SC variable (wght 100-900), subset from zh content |
+| Jake's voice | Plus Jakarta Sans variable italic | Noto Sans SC upright; the voice is carried by size, measure and `--ink` instead of by a second face |
+| Labels | Plus Jakarta Sans, wght 500 | Noto Sans SC, wght 500, then the system gothic stack |
 
-Stacks:
+Stacks (`src/styles/tokens.css`):
 ```css
---font-serif: "Newsreader","Noto Serif SC","Songti SC","STSong",serif;
---font-voice: "Newsreader","LXGW WenKai","Kaiti SC","STKaiti",serif; /* italic in en, upright in zh */
---font-label: "Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+--font-sans:  "Plus Jakarta Sans","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+--font-voice: var(--font-sans);   /* italic in en, upright in zh */
+--font-label: var(--font-sans);
+--font-switch: "Plus Jakarta Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",
+               "Noto Sans CJK SC","Source Han Sans SC","Noto Sans SC",sans-serif;
 ```
-Latin is first in every stack, so digits and Latin names inside Chinese take Newsreader or Inter.
+Latin is first in every stack, so digits and Latin names inside Chinese take Plus Jakarta
+Sans. `--font-switch` is the one exception and applies to the language switch alone: its
+English label 中文 is the only Han on the English page, and with the vendored Chinese face
+first those two characters pulled the whole 147 KiB subset down with them.
 
-Font budget (build fails over it): en total 260 KB; zh adds at most 220 KB. Preload only Newsreader roman. Everything else `font-display: swap` with metric-override fallback faces (`size-adjust`, `ascent-override`, `descent-override`) measured per family. Never preload CJK.
+Weight: the shipped faces vary on `wght` only. Neither has an `opsz` axis and no candidate
+that could set a price column did, so there is no `font-variation-settings` in the
+stylesheets at all.
+
+Font budget: en 77.3 KiB of font, zh 184.5 KiB, 224.8 KiB vendored in all — against 689.2
+KiB before. There is no automated budget check; the coverage gate in `src/build.mjs` is the
+check that exists. Preload only Plus Jakarta Sans roman on en, and the CJK subset plus the
+roman on zh — both are genuinely first-screen there. Everything else `font-display: swap`.
+The metric-override fallback faces this section once specified were never built.
 
 ## 3. Type scale
 ```css
@@ -250,8 +270,14 @@ Font budget (build fails over it): en total 260 KB; zh adds at most 220 KB. Prel
 }
 ```
 - `cqi` is measured against the headline's own container (`container-type: inline-size` on the cover text cell and on the chapter-word cell). This is what guarantees the six-glyph Chinese cover line and the four-glyph chapter word never wrap at any width; the divisors are glyph counts plus slack and are verified by the build check, not trusted.
-- Newsreader axes: cover and chapter `font-variation-settings: "opsz" 72`, wght 300; h2 opsz 60 wght 350; lede opsz 36 wght 350; body opsz 16 wght 400; voice italic opsz 28 wght 400. If the 300 weight breaks up on Windows at 1x, raise `--wght-display` to 350 (one token).
-- Features: body `"onum","pnum"`; labels and capture lines `"lnum","tnum"`; Inter `"cv11"`.
+- Weights (superseded 2026-11-28 with the faces): cover wght 300, h2 350, lede 350, body
+  400, voice italic 400, labels 500 — all off one variable file per style, with no `opsz`
+  because no shipped face has that axis. zh `--wght-display` is **400**, not the 600 this
+  spec first set: that figure was for Noto *Serif* SC, and on monoline Noto Sans SC it made
+  the Chinese cover a 14px stem against the English cover's 9px. See `dark-and-type.md`.
+- Features: body `"pnum"`; labels, captions and prices `"tnum"`. Not `"onum"`, `"lnum"` or
+  `"cv11"` — Plus Jakarta Sans has none of them, and a declaration naming a missing feature
+  fails silently (trap 11).
 - Labels are uppercase in Latin only.
 - The scale has a deliberate hole between lede (30px max) and h2 at desktop (60px). Nothing is set in between.
 - `text-wrap: balance` on headings and voice lines, `pretty` on body.
