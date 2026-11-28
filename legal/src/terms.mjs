@@ -89,6 +89,14 @@ export const T = {
   pay: {
     balance_days_before_wedding: 7,
     reversed_payment_grace_days: 3,
+    // Every refund the agreement promises is payable inside this window. The first pass
+    // at the rebuild lost it: the old English draft said "within 14 days" in three
+    // clauses, no term existed to carry it, and both drafters independently wrote
+    // "promptly" instead. That made the new document weaker for the client than the one
+    // it replaced, and an unbounded refund promise is the first thing a §1671(d) reviewer
+    // pulls on — the whole defence of the retainer is that the studio's position is
+    // reasonable and bounded.
+    refund_days: 14,
   },
 
   // ---------------------------------------------------------------------------
@@ -162,6 +170,22 @@ export const T = {
   },
 
   // ---------------------------------------------------------------------------
+  // Portfolio use and disputes.
+  // ---------------------------------------------------------------------------
+  portfolio: {
+    // How long the studio has to take an image down once consent is withdrawn.
+    // Both original drafts had it; the rebuild briefly reduced it to "as quickly as
+    // he can", which is not a term anyone can hold him to or rely on.
+    takedown_days: 14,
+  },
+
+  dispute: {
+    // A cooling-off period before either side files. With no number this reads as a
+    // sentiment rather than a condition precedent, which is close to unenforceable.
+    good_faith_days: 30,
+  },
+
+  // ---------------------------------------------------------------------------
   // Governing language. The blank the Chinese draft left empty. English, because
   // the studio operates in California and the agreement is performed there — and
   // because the whole point of this file is that the Chinese now says the same
@@ -171,6 +195,19 @@ export const T = {
     language: "en",
   },
 };
+
+/**
+ * The governing language's name, written in each locale — "the English version governs"
+ * and "以英文版本为准". `T.governing.language` is a locale code, so something has to turn
+ * it into prose, and that something belongs here rather than in a clause file: the
+ * signature page and clause 25 both name the language, and they must name the same one.
+ */
+const LANGUAGE_NAMES = {
+  en: { en: "English", zh: "英文" },
+  zh: { en: "Chinese", zh: "中文" },
+};
+
+export const GOVERNING = LANGUAGE_NAMES[T.governing.language];
 
 /**
  * Still Jake's call. The document is complete and signable-shaped without these
@@ -190,4 +227,6 @@ export const OWNER_DECISIONS = [
   "Whether Cal. Civ. Code §1632 applies — it requires a translation for some contracts negotiated in Chinese. Both versions now say the same thing, which is what makes compliance possible, but an attorney should confirm the scope.",
   "Whether Cal. Civ. Code §1689.5 (the three-day right to cancel for contracts signed away from the studio's place of business) reaches a booking signed at a client's home or at a venue. If it does, a cancellation notice has to be added.",
   "Whether the studio carries general liability insurance. Wedding venues often require a certificate, and the liability cap is a contract term, not cover.",
+  "Clause 20 lets Jake stop a shoot that has become abusive or unsafe, and routes that to a same-day cancellation under clause 9 — so the client loses the retainer over a guest's behaviour. Both original drafts did this and no parity finding touched it, but it is the one place left where someone pays for what another person did. Worth asking the attorney whether it should be a free reschedule instead.",
+  "Nobody in front of the camera signs anything. The client grants the portfolio consent in clause 18, but a wedding guest or a family member has given no release of their likeness, and clause 16 now promises every original frame with no exception. Ask the attorney whether a short release on the booking page is needed, particularly for the portfolio and awards uses.",
 ];

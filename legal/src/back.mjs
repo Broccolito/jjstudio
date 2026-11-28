@@ -22,8 +22,7 @@
  * not a clause and has no number of its own.
  */
 
-import { T } from "./terms.mjs";
-import { GOVERNING } from "./clauses-14-25.mjs";
+import { T, GOVERNING } from "./terms.mjs";
 
 export default {
   en: `SIGNATURES
@@ -42,7 +41,7 @@ Portfolio and promotional use ({{ref:18}}) — tick every use you agree to. Leav
 
 Images you would rather Jake did not use, if any: ______________________________________
 
-Photographs of anyone under ${T.minors.permission_required_under} ({{ref:18}} and {{ref:19}}) — fill this in only if a child is being photographed:
+Photographs of anyone under ${T.minors.permission_required_under} — see {{ref:18}} and {{ref:19}} — fill this in only if a child is being photographed:
  ☐ Yes, portfolio use of photographs of my child is permitted.
  ☐ No.
  Parent or guardian initials: ____________

@@ -52,7 +52,12 @@ const han = (n) => {
   return HAN[n];
 };
 
-const clauseLabel = (n, locale) => (locale === "zh" ? `第${han(n)}条` : `clause ${n}`);
+// English clause references are lowercase mid-sentence and capitalised at the start of
+// one. Chinese has no such distinction, so 第N条 is the same either way. Without the
+// capitalised form a drafter has to reword every sentence that would naturally open with
+// a reference, which is the renderer dictating prose.
+const clauseLabel = (n, locale, caps = false) =>
+  locale === "zh" ? `第${han(n)}条` : `${caps ? "C" : "c"}lause ${n}`;
 const clauseHeading = (n, locale, title) =>
   locale === "zh" ? `## 第${han(n)}条　${title}` : `## ${n}. ${title}`;
 
@@ -65,13 +70,13 @@ function resolveRefs(text, locale, selfNumber, errs, where) {
       if (!selfNumber) { errs.push(`${where}: {{self}} used outside a clause`); return "this clause"; }
       return clauseLabel(selfNumber, locale);
     })
-    .replace(/\{\{ref:(\d+)\}\}/g, (_m, d) => {
+    .replace(/\{\{(r|R)ef:(\d+)\}\}/g, (_m, r, d) => {
       const n = Number(d);
       if (n < 1 || n > clauses.length) {
-        errs.push(`${where}: {{ref:${n}}} points at a clause that does not exist (there are ${clauses.length})`);
+        errs.push(`${where}: {{${r}ef:${n}}} points at a clause that does not exist (there are ${clauses.length})`);
         return `clause ${n}`;
       }
-      return clauseLabel(n, locale);
+      return clauseLabel(n, locale, r === "R");
     })
     .replace(/\{\{(\w+[^}]*)\}\}/g, (m) => {
       errs.push(`${where}: unresolved placeholder ${m}`);

@@ -413,7 +413,7 @@ What happens to the retainer depends on when you tell him.
 
 If Jake re-books your date at a comparable price after you cancel, he does not keep money for a loss he did not have. He returns the part of the retainer the new booking covers, or turns it into a credit on the same terms if you would rather have that.
 
-In every case, anything you have already paid above the retainer comes back to you in full, promptly, however late you cancel.
+In every case, anything you have already paid above the retainer comes back to you in full within ${T.pay.refund_days} days, however late you cancel.
 
 The retainer is the only amount you owe if you cancel. Jake will not ask you for the balance, and he will not charge a separate cancellation fee on top.
 
@@ -435,7 +435,7 @@ Client initials, confirming you have read this clause: ____________`,
 
 3. 甲方取消后，乙方如将原档期以相近价格重新订出，则乙方不就并未发生的损失收取款项：乙方按新订单覆盖的部分退还相应的预订金，甲方愿意的话也可以按同样条件转为抵用额度。
 
-4. 甲方已支付的、超出预订金的部分，无论取消时间早晚，均全额及时退还。
+4. 甲方已支付的、超出预订金的部分，无论取消时间早晚，均在 ${T.pay.refund_days} 天内全额退还。
 
 5. 取消时甲方应付的款项以预订金为限。乙方不会要求甲方支付余款，也不会另收取消费。
 
@@ -461,7 +461,7 @@ Client initials, confirming you have read this clause: ____________`,
  • He will wait ${T.day.free_wait_minutes} minutes past the start time at no charge, and still deliver the full retouched count.
  • The session still ends at the booked finish time. Lost time is not added on at the end, because Jake may have another booking after yours. He will deliver the best frames he got, and the retouched count may come out lower than the number on the first page if there was not enough time to shoot it.
  • If you have not arrived ${T.day.no_show_after_minutes} minutes after the start time and Jake cannot reach you, that counts as a no-show and he may leave. Before he treats it as one he will make at least ${T.day.contact_attempts} attempts to reach you, by different means — a call, a text message, WeChat.
- • A no-show is treated as a cancellation on the day under {{ref:9}}, so Jake keeps the retainer and nothing further is owed. If you had already paid the full price, he keeps the retainer and returns the rest to you promptly.
+ • A no-show is treated as a cancellation on the day under {{ref:9}}, so Jake keeps the retainer and nothing further is owed. If you had already paid the full price, he keeps the retainer and returns the rest to you within ${T.pay.refund_days} days.
 
 Wedding day coverage works differently. Jake arrives at the agreed time and stays for the coverage booked. The running order of the day is yours or the venue's, and he works to it. If the day itself runs long, {{ref:4}} applies.`,
     },
@@ -475,7 +475,7 @@ Wedding day coverage works differently. Jake arrives at the agreed time and stay
 
 4. 甲方迟到超过 ${T.day.no_show_after_minutes} 分钟且乙方无法与其取得联系的，视为当日不到场，乙方可以离场。认定不到场之前，乙方会以不同方式（电话、短信、微信）至少尝试联系甲方 ${T.day.contact_attempts} 次。
 
-5. 当日不到场按{{ref:9}}的当日取消处理：乙方保留预订金，甲方无需再支付其他款项。甲方已付全款的，乙方保留预订金，其余部分及时退还。
+5. 当日不到场按{{ref:9}}的当日取消处理：乙方保留预订金，甲方无需再支付其他款项。甲方已付全款的，乙方保留预订金，其余部分在 ${T.pay.refund_days} 天内退还。
 
 6. 婚礼跟拍另按下列方式处理：乙方按约定时间到场，并完成约定的覆盖时段；当日行程以甲方或场地方的安排为准，乙方配合执行。当日需要延长拍摄的，适用{{ref:4}}。`,
     },
@@ -500,7 +500,7 @@ If that happens:
 
  • He tells you as soon as he possibly can.
  • For a session, he offers you the earliest dates he has free and the retainer moves across. No charge, and it does not use up the late-notice exception in {{ref:8}}.
- • For wedding day coverage or a bridal session on a fixed date, he will also try to find another photographer of comparable standard, at no extra cost to you. You do not have to accept them. If you say no, or if he cannot find anyone, he returns everything you have paid, retainer included, promptly.
+ • For wedding day coverage or a bridal session on a fixed date, he will also try to find another photographer of comparable standard, at no extra cost to you. You do not have to accept them. If you say no, or if he cannot find anyone, he returns everything you have paid, retainer included, within ${T.pay.refund_days} days.
  • Where another photographer covers the day, Jake remains responsible for delivering the photographs under {{ref:15}}, and your licence under {{ref:17}} is unchanged.
 
 A refund of everything you have paid is the most Jake owes you in this situation, and the limit is explained in {{ref:22}}.`,
@@ -511,7 +511,7 @@ A refund of everything you have paid is the most Jake owes you in this situation
 
 2. 毕业照、全家福、形象照等拍摄：乙方向甲方提供最近的空档日期供甲方选择，预订金全额顺延，不加收任何费用，且不占用{{ref:8}}的迟通知例外。
 
-3. 婚礼跟拍、婚纱摄影等日期固定的拍摄：乙方另会尽力安排一位水平相当的摄影师代为拍摄，不向甲方加收费用。是否接受由甲方决定；甲方不接受，或乙方未能安排到合适人员的，乙方将甲方已支付的全部款项（含预订金）及时全额退还。
+3. 婚礼跟拍、婚纱摄影等日期固定的拍摄：乙方另会尽力安排一位水平相当的摄影师代为拍摄，不向甲方加收费用。是否接受由甲方决定；甲方不接受，或乙方未能安排到合适人员的，乙方将甲方已支付的全部款项（含预订金）在 ${T.pay.refund_days} 天内全额退还。
 
 4. 由他人代为拍摄的，乙方仍按{{ref:15}}对成片交付负责，甲方依{{ref:17}}取得的使用许可不受影响。
 
@@ -581,7 +581,7 @@ Light rain and grey skies are not grounds to call it off. They often photograph 
 
 A wedding day goes ahead whatever the weather. Jake will be there, and he will work with whatever the day gives him.
 
-Getting into the location is your side of it — permits, permission, entry. If the venue or the authority refuses access, closes on the day, or asks for a fee nobody agreed to, neither of us has broken this agreement: you move the date under {{ref:8}} at no charge and the retainer carries over in full. Access and safety on the day are covered in {{ref:20}}.`,
+Getting into the location is your side of it — permits, permission, entry. If a venue or an authority turns the shoot away, neither of us has broken this agreement and it is not a cancellation: {{ref:20}} sets out what happens, and the move itself is a free one under {{ref:8}}.`,
     },
     zh: {
       title: "天气与外景",
@@ -593,7 +593,7 @@ Getting into the location is your side of it — permits, permission, entry. If 
 
 4. 婚礼跟拍当日无论天气如何都照常进行。乙方会到场，并在当日条件下尽力拍摄。
 
-5. 拍摄场地的进入许可由甲方负责取得。因场地方或主管部门拒绝进入、当日临时关闭，或要求双方未曾约定的额外费用而无法按计划拍摄的，任何一方均不构成违约：双方按{{ref:8}}免费改期，预订金全额顺延。现场配合与安全另见{{ref:20}}。`,
+5. 拍摄场地的进入许可由甲方负责取得。因场地方或主管部门拒绝进入而无法按计划拍摄的，任何一方均不构成违约，也不按取消处理：具体处理见{{ref:20}}，改期本身按{{ref:8}}免费办理。`,
     },
   },
 ];

@@ -227,7 +227,7 @@ What happens to the retainer depends on when you tell him.
 
 If Jake re-books your date at a comparable price after you cancel, he does not keep money for a loss he did not have. He returns the part of the retainer the new booking covers, or turns it into a credit on the same terms if you would rather have that.
 
-In every case, anything you have already paid above the retainer comes back to you in full, promptly, however late you cancel.
+In every case, anything you have already paid above the retainer comes back to you in full within 14 days, however late you cancel.
 
 The retainer is the only amount you owe if you cancel. Jake will not ask you for the balance, and he will not charge a separate cancellation fee on top.
 
@@ -242,7 +242,7 @@ Jake waits. If you are running late, tell him and he will make the most of the t
  • He will wait 30 minutes past the start time at no charge, and still deliver the full retouched count.
  • The session still ends at the booked finish time. Lost time is not added on at the end, because Jake may have another booking after yours. He will deliver the best frames he got, and the retouched count may come out lower than the number on the first page if there was not enough time to shoot it.
  • If you have not arrived 60 minutes after the start time and Jake cannot reach you, that counts as a no-show and he may leave. Before he treats it as one he will make at least 2 attempts to reach you, by different means — a call, a text message, WeChat.
- • A no-show is treated as a cancellation on the day under clause 9, so Jake keeps the retainer and nothing further is owed. If you had already paid the full price, he keeps the retainer and returns the rest to you promptly.
+ • A no-show is treated as a cancellation on the day under clause 9, so Jake keeps the retainer and nothing further is owed. If you had already paid the full price, he keeps the retainer and returns the rest to you within 14 days.
 
 Wedding day coverage works differently. Jake arrives at the agreed time and stays for the coverage booked. The running order of the day is yours or the venue's, and he works to it. If the day itself runs long, clause 4 applies.
 
@@ -254,7 +254,7 @@ If that happens:
 
  • He tells you as soon as he possibly can.
  • For a session, he offers you the earliest dates he has free and the retainer moves across. No charge, and it does not use up the late-notice exception in clause 8.
- • For wedding day coverage or a bridal session on a fixed date, he will also try to find another photographer of comparable standard, at no extra cost to you. You do not have to accept them. If you say no, or if he cannot find anyone, he returns everything you have paid, retainer included, promptly.
+ • For wedding day coverage or a bridal session on a fixed date, he will also try to find another photographer of comparable standard, at no extra cost to you. You do not have to accept them. If you say no, or if he cannot find anyone, he returns everything you have paid, retainer included, within 14 days.
  • Where another photographer covers the day, Jake remains responsible for delivering the photographs under clause 15, and your licence under clause 17 is unchanged.
 
 A refund of everything you have paid is the most Jake owes you in this situation, and the limit is explained in clause 22.
@@ -282,15 +282,15 @@ Light rain and grey skies are not grounds to call it off. They often photograph 
 
 A wedding day goes ahead whatever the weather. Jake will be there, and he will work with whatever the day gives him.
 
-Getting into the location is your side of it — permits, permission, entry. If the venue or the authority refuses access, closes on the day, or asks for a fee nobody agreed to, neither of us has broken this agreement: you move the date under clause 8 at no charge and the retainer carries over in full. Access and safety on the day are covered in clause 20.
+Getting into the location is your side of it — permits, permission, entry. If a venue or an authority turns the shoot away, neither of us has broken this agreement and it is not a cancellation: clause 20 sets out what happens, and the move itself is a free one under clause 8.
 
 ## 14. Things neither of us can control
 
 Neither of us is at fault for something genuinely outside our control: a public emergency, a serious outbreak of illness, a wildfire or an earthquake, severe weather, a venue closing, a power cut, a road closure, an evacuation order, or a government restriction on gatherings.
 
-If one of those stops the shoot, the first move is always to reschedule. The retainer and anything else you have paid move to the new date, and the move does not use up your free reschedule under clause 8.
+If one of those stops the shoot, the first move is always to reschedule. The retainer and anything else you have paid move to the new date, and the move is free, as every reschedule under clause 8 is.
 
-If no new date works for both of us within 12 months, Jake returns everything you have paid except the retainer, and holds the retainer as a studio credit for a further 12 months. Nothing is deducted for costs he has already spent on the booking. Neither of us owes the other anything beyond that.
+If no new date works for both of us within 12 months, Jake returns everything you have paid except the retainer within 14 days, and holds the retainer as a studio credit for a further 12 months. Nothing is deducted for costs he has already spent on the booking. Neither of us owes the other anything beyond that.
 
 ## 15. Delivery
 
@@ -306,15 +306,15 @@ These run from the day of the shoot, or from the day the balance is paid if that
 
 If something slips — illness, a heavy month, a technical problem — Jake may extend the window once, by up to 14 days. He has to tell you before the original window runs out, and he has to give you the new date when he does. Once, not again.
 
-If he goes more than 30 days past the window without telling you why, you can ask for 25% of the package price back, and he will pay it without waiting to be asked twice. You still get the photographs either way.
+If he goes more than 30 days past the window without telling you why, you can ask for 25% of the package price back, and he will pay it within 14 days, without waiting to be asked twice. You still get the photographs either way.
 
 If you need the images sooner than the window above, ask before the shoot. Rush delivery is sometimes possible for an amount agreed in advance.
 
 You can also ask for the files on a USB drive, or for physical prints. Either costs extra, agreed before Jake orders anything, and clause 5 covers sales tax on anything physical.
 
-The gallery stays open for at least 60 days. Download everything while it is open and keep your own copy. clause 21 covers how long Jake keeps the files after that.
+The gallery stays open for at least 60 days. Download everything while it is open and keep your own copy. How long Jake keeps the files after that is in clause 21.
 
-If the balance has not been paid, Jake may hold delivery until it is — see clause 7. He keeps everything he shot in the meantime. Nothing is deleted.
+If the balance has not been paid, Jake may hold delivery until it is — see clause 5. He keeps everything he shot in the meantime. Nothing is deleted.
 
 ## 16. The original files
 
@@ -322,9 +322,7 @@ Every original file from the shoot is included, at no extra cost and with no lim
 
 Original files are unedited camera files. They are not colour-corrected and not retouched, and they are not meant to be the finished work — the retouched frames are. Jake is not answerable for the colour or the tone of a file he has not edited.
 
-Retouching means Jake's ordinary work on the frames that get retouched: colour, tone, exposure, skin, and obvious blemishes. It does not include reshaping anybody's body or features, and it does not include changing what is in the picture. If that is the work you want, ask — it can be agreed separately, for an amount agreed in advance.
-
-Once you have been through the originals you can tell Jake which frames you would like retouched, and he gives those priority, within the number of retouched frames on the first page.
+What retouching does and does not cover is set out in clause 3, along with the number of retouched frames each booking includes and the rule that frames you name get priority.
 
 Jake asks one thing in return. If you share an original publicly, please don't present it as the studio's finished photography, and please don't run it through a heavy filter and credit the result to JJ Studio.
 
@@ -366,7 +364,7 @@ If you say no, nothing changes. The price is the same, the deliverables are the 
 
 If you say yes:
 
- • You can change your mind at any time. Tell Jake and he will take the photographs down from anything he controls as quickly as he can. He cannot pull back something already printed, already published by somebody else, or already shared onwards by a third party.
+ • You can change your mind at any time. Tell Jake and he will take the photographs down from anything he controls within 14 days. He cannot pull back something already printed, already published by somebody else, or already shared onwards by a third party.
  • If there are particular images you would rather he did not use, name them and he will leave them out. You do not have to give a reason.
  • Photographs of anyone under 18 are shown only with a parent or guardian's separate yes on the signature page. No tick there means no portfolio use, whatever else has been ticked.
 
@@ -387,7 +385,7 @@ Portfolio use of a photograph of anyone under 18 needs a parent or guardian's se
 Jake needs to be able to do the work, which means a few things are yours to arrange.
 
  • Access. Tell Jake where to be, how to get in, where to park, and the name of somebody to ask for. It is on the first page — please fill it in, and tell him as soon as you know if any of it changes.
- • Permits and venue fees. Some campuses, parks and venues charge a fee or require a permit for photography. Jake will tell you if he knows a location needs one, but checking and paying for it is yours to do. If a permit does not come through, or a venue turns the shoot away on the day, that is not a cancellation. You move to the next date you both have free, the retainer carries over in full, Jake charges nothing for the move, and it does not use up the free reschedule under clause 8. A venue's refusal is usually nobody's fault, and least of all yours.
+ • Permits and venue fees. Some campuses, parks and venues charge a fee or require a permit for photography. Jake will tell you if he knows a location needs one, but checking and paying for it is yours to do. If a permit does not come through, or a venue turns the shoot away on the day, that is not a cancellation. You move to the next date you both have free, the retainer carries over in full, and Jake charges nothing for the move, as with any reschedule under clause 8. A venue's refusal is usually nobody's fault, and least of all yours.
  • Your guests. You are responsible for the behaviour of your family, your guests and anyone else who comes with you, and for helping Jake get the cooperation he needs. At a wedding or a family session, please ask people to leave him room to work and to stay clear of his lights and stands. Guests taking their own photographs is completely normal; standing in his frame is not.
  • Safety. Nobody takes a risk for a photograph. Jake will not ask anyone to climb, lean out, stand in traffic or go anywhere unsafe, and he will say no if he is asked to. Saying no to an unsafe request is not a breach of this agreement by him.
  • Equipment. If you or one of your guests damages Jake's equipment deliberately or through serious carelessness, you cover the reasonable cost of repairing or replacing it. Ordinary wear, and an accident that is nobody's fault, are his own problem and not yours.
@@ -418,7 +416,7 @@ This limit is part of the reason the price is what it is.
 
 If you are unhappy, talk to Jake first. Email him or call him. Most problems turn out to be a misunderstanding about a date, a file or a frame count, and ten minutes usually settles it.
 
-If a conversation does not settle it, both of us agree to give the other a fair chance to put it right, and to keep trying in good faith, before anybody files anything.
+If a conversation does not settle it, both of us agree to give the other a fair chance to put it right, and to keep trying in good faith for at least 30 days, before anybody files anything.
 
 After that, either of us can go to court. California law governs this agreement and it is interpreted under California law. The law of the People's Republic of China does not apply to it. A court in the county where the shoot took place, or in the county where the studio is based, is where it would be heard. Small claims court is open to both of us, and for a disagreement about a photography booking it is usually the sensible place.
 
@@ -442,7 +440,9 @@ Your booking is confirmed when both of these have happened: this agreement is si
 
 ## 25. The small print
 
-• This document, together with the booking details on the first page and anything the two of us later agree in writing, is the whole agreement. An earlier email, message or conversation saying something different does not override it. If something was agreed before signing, write it onto the first page or onto a signed attachment.
+A few things that apply to the whole agreement.
+
+ • This document, together with the booking details on the first page and anything the two of us later agree in writing, is the whole agreement. An earlier email, message or conversation saying something different does not override it. If something was agreed before signing, write it onto the first page or onto a signed attachment.
  • Changes have to be in writing and agreed by both of us. Writing means an email, a text message or a WeChat message — any of the three counts, and they count equally.
  • Notice to either of us is valid if it is sent by email, by text message or on WeChat to the contact details on the first page. The date of a notice can decide how much money changes hands, so the channel is not allowed to decide anything.
  • If a court finds part of this agreement unenforceable, the rest of it still stands, and the unenforceable part is read as narrowly as it needs to be.
@@ -471,7 +471,7 @@ Portfolio and promotional use (clause 18) — tick every use you agree to. Leavi
 
 Images you would rather Jake did not use, if any: ______________________________________
 
-Photographs of anyone under 18 (clause 18 and clause 19) — fill this in only if a child is being photographed:
+Photographs of anyone under 18 — see clause 18 and clause 19 — fill this in only if a child is being photographed:
  ☐ Yes, portfolio use of photographs of my child is permitted.
  ☐ No.
  Parent or guardian initials: ____________
@@ -532,11 +532,11 @@ THIS IS NOT LEGAL ADVICE, AND THIS DOCUMENT HAS NOT BEEN REVIEWED BY A LAWYER.
 
 This agreement was drafted by a non-lawyer — assembled by an AI assistant from general research and from JJ Studio's own pricing decisions. No attorney has read it. Parts of it may be unenforceable in California. Have a licensed California attorney read it before using it with a client.
 
-One clause needs a lawyer's eye in particular. The booking retainer in clause 6 depends on California Civil Code §1671(d), which applies a strict standard to consumer contracts for services bought for personal, family or household use — which is what a wedding, a graduation or a family portrait is. Under that standard a kept deposit can be void if it operates as a penalty rather than as a fair estimate of the studio's actual loss. clause 6 is drafted to meet that standard, but whether it does is a question for a licensed California attorney, not for this document.
+One clause needs a lawyer's eye in particular. The booking retainer in clause 6 depends on California Civil Code §1671(d), which applies a strict standard to consumer contracts for services bought for personal, family or household use — which is what a wedding, a graduation or a family portrait is. Under that standard a kept deposit can be void if it operates as a penalty rather than as a fair estimate of the studio's actual loss. It is drafted to meet that standard, but whether it does is a question for a licensed California attorney, not for this document.
 
 About the two versions. Both are generated from one source. Every amount, percentage and period in this agreement is defined once and rendered into both languages, and the build refuses to produce either version if a clause is missing from one of them, if a number has been typed into the prose, or if a cross-reference points at a clause that does not exist. That is what guarantees the two documents cannot promise different money on the same facts — which an earlier pair of drafts did, in forty-five places.
 
-It guarantees nothing about the words. No automated check can show that the Chinese prose says what the English prose says, and none of the checks in this build tried. That needs a bilingual reader — ideally an attorney who practises in California and reads both languages, or a professional legal translator working alongside one. clause 25 names the English version as governing if a difference is ever found, which settles how the agreement is read; it does not make the difference acceptable, and it is not a substitute for having the translation checked.
+It guarantees nothing about the words. No automated check can show that the Chinese prose says what the English prose says, and none of the checks in this build tried. That needs a bilingual reader — ideally an attorney who practises in California and reads both languages, or a professional legal translator working alongside one. The English version governs under clause 25 if a difference is ever found, which settles how the agreement is read; it does not make the difference acceptable, and it is not a substitute for having the translation checked.
 
 Do not treat the research behind this draft as settled law. Several points could not be verified from a primary source, including the retainer percentages working photographers typically charge, the business-use rules of individual payment apps, and whether California sales tax applies to delivered digital photographs. Those are open questions, not answers.
 

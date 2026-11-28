@@ -24,23 +24,7 @@
  *     would have put the studio's professional client in breach of their own contract.
  */
 
-import { T } from "./terms.mjs";
-
-/**
- * The governing language, rendered. `T.governing.language` is a locale code, not prose, so
- * the clause with id "small-print" names it through this table rather than hard-coding a
- * word that could end up saying English in one version and Chinese in the other — which
- * is the blank the Chinese draft left empty.
- *
- * Exported because the signature page in ./back.mjs states the same thing, and stating it
- * twice from two tables is how the drafts came apart the first time. It lives here rather
- * than in ./terms.mjs because this is where the clause that uses it lives; move it there if
- * terms.mjs ever grows a prose section.
- */
-export const GOVERNING = {
-  en: { en: "English", zh: "英文" },
-  zh: { en: "Chinese", zh: "中文" },
-}[T.governing.language];
+import { T, GOVERNING } from "./terms.mjs";
 
 export default [
   // 14 ------------------------------------------------------------------------
@@ -55,17 +39,17 @@ export default [
       title: "Things neither of us can control",
       body: `Neither of us is at fault for something genuinely outside our control: a public emergency, a serious outbreak of illness, a wildfire or an earthquake, severe weather, a venue closing, a power cut, a road closure, an evacuation order, or a government restriction on gatherings.
 
-If one of those stops the shoot, the first move is always to reschedule. The retainer and anything else you have paid move to the new date, and the move does not use up your free reschedule under {{ref:8}}.
+If one of those stops the shoot, the first move is always to reschedule. The retainer and anything else you have paid move to the new date, and the move is free, as every reschedule under {{ref:8}} is.
 
-If no new date works for both of us within ${T.force_majeure.find_date_within_months} months, Jake returns everything you have paid except the retainer, and holds the retainer as a studio credit for a further ${T.force_majeure.retainer_credit_months} months. Nothing is deducted for costs he has already spent on the booking. Neither of us owes the other anything beyond that.`,
+If no new date works for both of us within ${T.force_majeure.find_date_within_months} months, Jake returns everything you have paid except the retainer within ${T.pay.refund_days} days, and holds the retainer as a studio credit for a further ${T.force_majeure.retainer_credit_months} months. Nothing is deducted for costs he has already spent on the booking. Neither of us owes the other anything beyond that.`,
     },
     zh: {
       title: "不可抗力",
       body: `1. 任何一方因自身无法控制的事件无法履行本合同的，双方互不承担违约责任。这类事件包括公共紧急状态、传染病流行、重大疾病、山火、地震、恶劣天气、场地被关闭、停电、交通管制、疏散命令，以及政府对聚集活动的限制。
 
-2. 出现上述情况时，双方优先按{{ref:8}}改期。预订金与甲方已支付的其他款项全额顺延至新日期，且该次改期不占用甲方的免费改期次数。
+2. 出现上述情况时，双方优先按{{ref:8}}改期。预订金与甲方已支付的其他款项全额顺延至新日期，且与{{ref:8}}项下的其他改期一样不收费用。
 
-3. 如双方在 ${T.force_majeure.find_date_within_months} 个月内仍无法确定都可行的新日期，乙方退还甲方已支付的全部款项（预订金除外），预订金转为自该日起 ${T.force_majeure.retainer_credit_months} 个月内有效的抵用额度。乙方不从中扣除为本次拍摄已经发生的任何支出。除此之外，双方互不负担其他责任。`,
+3. 如双方在 ${T.force_majeure.find_date_within_months} 个月内仍无法确定都可行的新日期，乙方在 ${T.pay.refund_days} 天内退还甲方已支付的全部款项（预订金除外），预订金转为自该日起 ${T.force_majeure.retainer_credit_months} 个月内有效的抵用额度。乙方不从中扣除为本次拍摄已经发生的任何支出。除此之外，双方互不负担其他责任。`,
     },
   },
 
@@ -92,7 +76,7 @@ These run from the day of the shoot, or from the day the balance is paid if that
 
 If something slips — illness, a heavy month, a technical problem — Jake may extend the window once, by up to ${T.deliver.studio_extension_days} days. He has to tell you before the original window runs out, and he has to give you the new date when he does. Once, not again.
 
-If he goes more than ${T.deliver.late_remedy_after_days} days past the window without telling you why, you can ask for ${T.deliver.late_remedy_pct}% of the package price back, and he will pay it without waiting to be asked twice. You still get the photographs either way.
+If he goes more than ${T.deliver.late_remedy_after_days} days past the window without telling you why, you can ask for ${T.deliver.late_remedy_pct}% of the package price back, and he will pay it within ${T.pay.refund_days} days, without waiting to be asked twice. You still get the photographs either way.
 
 If you need the images sooner than the window above, ask before the shoot. Rush delivery is sometimes possible for an amount agreed in advance.
 
@@ -100,7 +84,7 @@ You can also ask for the files on a USB drive, or for physical prints. Either co
 
 The gallery stays open for at least ${T.deliver.gallery_open_days} days. Download everything while it is open and keep your own copy. How long Jake keeps the files after that is in {{ref:21}}.
 
-If the balance has not been paid, Jake may hold delivery until it is — see {{ref:7}}. He keeps everything he shot in the meantime. Nothing is deleted.`,
+If the balance has not been paid, Jake may hold delivery until it is — see {{ref:5}}. He keeps everything he shot in the meantime. Nothing is deleted.`,
     },
     zh: {
       title: "成片交付",
@@ -115,7 +99,7 @@ If the balance has not been paid, Jake may hold delivery until it is — see {{r
 
 4. 如遇生病、旺季或技术故障等情况确需延期，乙方可以延长一次，最长 ${T.deliver.studio_extension_days} 天。乙方须在原期限届满之前告知甲方，并同时告知新的交付日期。延期以一次为限。
 
-5. 乙方逾期超过 ${T.deliver.late_remedy_after_days} 天且未向甲方作任何说明的，甲方可以要求乙方退还套餐价款的 ${T.deliver.late_remedy_pct}%，乙方应主动及时支付，不以甲方再次催告为前提。无论是否退款，成片与原始文件仍应照常交付。
+5. 乙方逾期超过 ${T.deliver.late_remedy_after_days} 天且未向甲方作任何说明的，甲方可以要求乙方退还套餐价款的 ${T.deliver.late_remedy_pct}%，乙方应在 ${T.pay.refund_days} 天内主动支付，不以甲方再次催告为前提。无论是否退款，成片与原始文件仍应照常交付。
 
 6. 甲方需要早于上述期限取得成片的，请在拍摄之前提出。乙方在可行时提供加急交付，费用事先商定。
 
@@ -123,7 +107,7 @@ If the balance has not been paid, Jake may hold delivery until it is — see {{r
 
 8. 在线相册自发出日起至少有效 ${T.deliver.gallery_open_days} 天。请甲方在有效期内下载全部文件并自行备份；交付之后的文件保存期限见{{ref:21}}。
 
-9. 余款未付清的，乙方可以按{{ref:7}}暂缓交付。暂缓期间乙方照常保存已拍摄的全部文件，不会删除。`,
+9. 余款未付清的，乙方可以按{{ref:5}}暂缓交付。暂缓期间乙方照常保存已拍摄的全部文件，不会删除。`,
     },
   },
 
@@ -147,9 +131,7 @@ If the balance has not been paid, Jake may hold delivery until it is — see {{r
 
 Original files are unedited camera files. They are not colour-corrected and not retouched, and they are not meant to be the finished work — the retouched frames are. Jake is not answerable for the colour or the tone of a file he has not edited.
 
-Retouching means Jake's ordinary work on the frames that get retouched: colour, tone, exposure, skin, and obvious blemishes. It does not include reshaping anybody's body or features, and it does not include changing what is in the picture. If that is the work you want, ask — it can be agreed separately, for an amount agreed in advance.
-
-Once you have been through the originals you can tell Jake which frames you would like retouched, and he gives those priority, within the number of retouched frames on the first page.
+What retouching does and does not cover is set out in {{ref:3}}, along with the number of retouched frames each booking includes and the rule that frames you name get priority.
 
 Jake asks one thing in return. If you share an original publicly, please don't present it as the studio's finished photography, and please don't run it through a heavy filter and credit the result to JJ Studio.`,
     },
@@ -159,11 +141,9 @@ Jake asks one thing in return. If you share an original publicly, please don't p
 
 2. 原始文件是未经处理的相机原片，未调色、未精修，不是本次拍摄的成品；成品是精修成片。乙方不对未经精修的文件的成色负责。
 
-3. "精修"指乙方对所选画面做色彩、影调、曝光、皮肤和明显瑕疵的常规处理。改变体型、五官或画面内容的大幅修改不在精修范围内；甲方确有此类需要的，可以另行商定，费用事先约定。
+3. "精修"的范围、各项目所含的精修张数，以及甲方指定画面优先采用的规则，均见{{ref:3}}。
 
-4. 甲方看过原始文件后，可以指出希望精修的画面，乙方在"本次预订信息"栏约定的精修张数内优先采用。
-
-5. 乙方只有一个请求：甲方公开发布原始文件时，请不要将其作为本工作室的成品摄影呈现，也请不要在加重度滤镜等大幅修改之后，将结果标注为 JJ Studio 的作品。`,
+4. 乙方只有一个请求：甲方公开发布原始文件时，请不要将其作为本工作室的成品摄影呈现，也请不要在加重度滤镜等大幅修改之后，将结果标注为 JJ Studio 的作品。`,
     },
   },
 
@@ -245,7 +225,7 @@ If you say no, nothing changes. The price is the same, the deliverables are the 
 
 If you say yes:
 
- • You can change your mind at any time. Tell Jake and he will take the photographs down from anything he controls as quickly as he can. He cannot pull back something already printed, already published by somebody else, or already shared onwards by a third party.
+ • You can change your mind at any time. Tell Jake and he will take the photographs down from anything he controls within ${T.portfolio.takedown_days} days. He cannot pull back something already printed, already published by somebody else, or already shared onwards by a third party.
  • If there are particular images you would rather he did not use, name them and he will leave them out. You do not have to give a reason.
  • Photographs of anyone under ${T.minors.permission_required_under} are shown only with a parent or guardian's separate yes on the signature page. No tick there means no portfolio use, whatever else has been ticked.
 
@@ -268,7 +248,7 @@ Saying yes does not let Jake sell your photographs to a stock library or license
 4. 甲方不同意的，价格、交付内容和服务标准均不受影响，乙方也不会再次询问。
 
 5. 甲方同意的，适用下列约定：
-　（a）甲方在此后任何时间都可以撤回授权。乙方在收到通知后，尽快从自己控制的网站、帐号和材料中撤下相关照片。已经印刷的实体样片、第三方已经发布或已经转发的内容，乙方无法收回。
+　（a）甲方在此后任何时间都可以撤回授权。乙方在收到通知后 ${T.portfolio.takedown_days} 天内，从自己控制的网站、帐号和材料中撤下相关照片。已经印刷的实体样片、第三方已经发布或已经转发的内容，乙方无法收回。
 　（b）甲方可以指明不希望展示的具体照片，乙方予以排除，甲方无需说明理由。
 　（c）照片中出现未满 ${T.minors.permission_required_under} 周岁者的，须由其父母或法定监护人在签署页单独勾选同意；未单独勾选的，无论其他各项如何勾选，乙方都不作任何展示。
 
@@ -324,7 +304,7 @@ Portfolio use of a photograph of anyone under ${T.minors.permission_required_und
       body: `Jake needs to be able to do the work, which means a few things are yours to arrange.
 
  • Access. Tell Jake where to be, how to get in, where to park, and the name of somebody to ask for. It is on the first page — please fill it in, and tell him as soon as you know if any of it changes.
- • Permits and venue fees. Some campuses, parks and venues charge a fee or require a permit for photography. Jake will tell you if he knows a location needs one, but checking and paying for it is yours to do. If a permit does not come through, or a venue turns the shoot away on the day, that is not a cancellation. You move to the next date you both have free, the retainer carries over in full, Jake charges nothing for the move, and it does not use up the free reschedule under {{ref:8}}. A venue's refusal is usually nobody's fault, and least of all yours.
+ • Permits and venue fees. Some campuses, parks and venues charge a fee or require a permit for photography. Jake will tell you if he knows a location needs one, but checking and paying for it is yours to do. If a permit does not come through, or a venue turns the shoot away on the day, that is not a cancellation. You move to the next date you both have free, the retainer carries over in full, and Jake charges nothing for the move, as with any reschedule under {{ref:8}}. A venue's refusal is usually nobody's fault, and least of all yours.
  • Your guests. You are responsible for the behaviour of your family, your guests and anyone else who comes with you, and for helping Jake get the cooperation he needs. At a wedding or a family session, please ask people to leave him room to work and to stay clear of his lights and stands. Guests taking their own photographs is completely normal; standing in his frame is not.
  • Safety. Nobody takes a risk for a photograph. Jake will not ask anyone to climb, lean out, stand in traffic or go anywhere unsafe, and he will say no if he is asked to. Saying no to an unsafe request is not a breach of this agreement by him.
  • Equipment. If you or one of your guests damages Jake's equipment deliberately or through serious carelessness, you cover the reasonable cost of repairing or replacing it. Ordinary wear, and an accident that is nobody's fault, are his own problem and not yours.
@@ -426,7 +406,7 @@ This limit is part of the reason the price is what it is.`,
       title: "If something goes wrong between us",
       body: `If you are unhappy, talk to Jake first. Email him or call him. Most problems turn out to be a misunderstanding about a date, a file or a frame count, and ten minutes usually settles it.
 
-If a conversation does not settle it, both of us agree to give the other a fair chance to put it right, and to keep trying in good faith, before anybody files anything.
+If a conversation does not settle it, both of us agree to give the other a fair chance to put it right, and to keep trying in good faith for at least ${T.dispute.good_faith_days} days, before anybody files anything.
 
 After that, either of us can go to court. California law governs this agreement and it is interpreted under California law. The law of the People's Republic of China does not apply to it. A court in the county where the shoot took place, or in the county where the studio is based, is where it would be heard. Small claims court is open to both of us, and for a disagreement about a photography booking it is usually the sensible place.
 
@@ -442,7 +422,7 @@ If a court decides Jake owes you something, {{ref:22}} still caps the amount.`,
       title: "争议解决",
       body: `1. 甲方如有不满，请先与乙方沟通，邮件或电话均可。多数问题其实是对日期、文件或张数的误解，十分钟通常就能解决。
 
-2. 沟通未能解决的，双方同意先给对方改正的合理机会，并善意继续协商，此后任何一方才向法院提起诉讼。
+2. 沟通未能解决的，双方同意先给对方改正的合理机会，并善意协商至少 ${T.dispute.good_faith_days} 天，此后任何一方才向法院提起诉讼。
 
 3. 本合同受美国加利福尼亚州法律管辖，并按加州法律解释。中华人民共和国法律不适用于本合同。
 
@@ -502,7 +482,9 @@ Your booking is confirmed when both of these have happened: this agreement is si
     initials: false,
     en: {
       title: "The small print",
-      body: ` • This document, together with the booking details on the first page and anything the two of us later agree in writing, is the whole agreement. An earlier email, message or conversation saying something different does not override it. If something was agreed before signing, write it onto the first page or onto a signed attachment.
+      body: `A few things that apply to the whole agreement.
+
+ • This document, together with the booking details on the first page and anything the two of us later agree in writing, is the whole agreement. An earlier email, message or conversation saying something different does not override it. If something was agreed before signing, write it onto the first page or onto a signed attachment.
  • Changes have to be in writing and agreed by both of us. Writing means an email, a text message or a WeChat message — any of the three counts, and they count equally.
  • Notice to either of us is valid if it is sent by email, by text message or on WeChat to the contact details on the first page. The date of a notice can decide how much money changes hands, so the channel is not allowed to decide anything.
  • If a court finds part of this agreement unenforceable, the rest of it still stands, and the unenforceable part is read as narrowly as it needs to be.
@@ -515,7 +497,9 @@ Your booking is confirmed when both of these have happened: this agreement is si
     },
     zh: {
       title: "其他约定",
-      body: `1. 本合同连同"本次预订信息"栏，以及双方此后以书面方式另行达成的约定，构成双方的全部约定。此前的邮件、消息或口头沟通如与本合同不一致，不具有优先效力。签约之前谈定的内容，请写入"本次预订信息"栏或双方签署的书面附页。
+      body: `以下各款适用于本合同整体。
+
+1. 本合同连同"本次预订信息"栏，以及双方此后以书面方式另行达成的约定，构成双方的全部约定。此前的邮件、消息或口头沟通如与本合同不一致，不具有优先效力。签约之前谈定的内容，请写入"本次预订信息"栏或双方签署的书面附页。
 
 2. 对本合同的任何修改都须经双方书面确认。书面包括邮件、短信和微信消息，三者效力相同。
 
