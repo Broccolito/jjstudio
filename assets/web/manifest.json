@@ -1,0 +1,2930 @@
+{
+ "generated_by": "tools/build-images.py",
+ "settings": {
+  "widths": [
+   400,
+   800,
+   1200,
+   1600,
+   2400
+  ],
+  "avif_quality_by_width": {
+   "400": 72,
+   "800": 68,
+   "1200": 64,
+   "1600": 60,
+   "2400": 56
+  },
+  "webp_quality_by_width": {
+   "400": 86,
+   "800": 84,
+   "1200": 82,
+   "1600": 79,
+   "2400": 75
+  },
+  "resample": "LANCZOS",
+  "unsharp": "radius 0.8, percent 20-80 by downscale ratio",
+  "icc": "stripped (all originals already sRGB)",
+  "exif": "stripped"
+ },
+ "totals": {
+  "images": 38,
+  "source_bytes": 215364419,
+  "derivative_bytes": 57765837,
+  "avif_bytes": 26757365
+ },
+ "categories": {
+  "family": [
+   "20250101-11",
+   "20250101-24",
+   "20250101-38",
+   "20250101-50",
+   "20250101-6",
+   "20250101-7",
+   "7n1a0722",
+   "7n1a0737",
+   "7n1a6857",
+   "7n1a7444",
+   "7n1a7903",
+   "7n1a7915",
+   "7n1a7987",
+   "7n1a8230",
+   "7n1a8284",
+   "7n1a8296",
+   "7n1a8355",
+   "7n1a8558"
+  ],
+  "graduation": [
+   "7n1a7717",
+   "7n1a8052",
+   "7n1a8092",
+   "7n1a8230",
+   "7n1a8789",
+   "7n1a8850"
+  ],
+  "jake-silhouette": [
+   "pexels-photo-35270215"
+  ],
+  "wedding": [
+   "7n1a1744",
+   "7n1a1764",
+   "7n1a1909",
+   "7n1a2345",
+   "7n1a2352",
+   "dsc04125",
+   "dsc04171",
+   "dsc04309",
+   "lu-joe24",
+   "lu-joe32",
+   "lu-joe57",
+   "lu-joe83",
+   "lu-joe84"
+  ]
+ },
+ "images": [
+  {
+   "slug": "20250101-11",
+   "category": "family",
+   "source": "assets/photos/family/20250101-11.jpg",
+   "orig": {
+    "w": 8192,
+    "h": 5464,
+    "bytes": 6186922
+   },
+   "aspect": 1.49927,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/20250101-11-400.avif",
+     "webp": "web/family/20250101-11-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/20250101-11-800.avif",
+     "webp": "web/family/20250101-11-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/20250101-11-1200.avif",
+     "webp": "web/family/20250101-11-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/20250101-11-1600.avif",
+     "webp": "web/family/20250101-11-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/20250101-11-2400.avif",
+     "webp": "web/family/20250101-11-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 20101,
+     "webp": 20716
+    },
+    "800": {
+     "avif": 41711,
+     "webp": 44388
+    },
+    "1200": {
+     "avif": 62953,
+     "webp": 68262
+    },
+    "1600": {
+     "avif": 97648,
+     "webp": 102362
+    },
+    "2400": {
+     "avif": 247554,
+     "webp": 263912
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCdMoABX4hDUicPD2AA/h/I5BzJIk9EH6/0s/0qGcT2sz9uLX7shR/lWR82tCrf0R8++u+KUNyhzKvbYg9TY6TvWaPx4eQ2Dq3yfPg/GotUAAA=",
+   "lqip_bytes": 128,
+   "dominant": "#8f766c"
+  },
+  {
+   "slug": "20250101-24",
+   "category": "family",
+   "source": "assets/photos/family/20250101-24.jpg",
+   "orig": {
+    "w": 4479,
+    "h": 6715,
+    "bytes": 7355947
+   },
+   "aspect": 0.66701,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/20250101-24-400.avif",
+     "webp": "web/family/20250101-24-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/20250101-24-800.avif",
+     "webp": "web/family/20250101-24-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/family/20250101-24-1200.avif",
+     "webp": "web/family/20250101-24-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/20250101-24-1600.avif",
+     "webp": "web/family/20250101-24-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/20250101-24-2400.avif",
+     "webp": "web/family/20250101-24-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 33738,
+     "webp": 36842
+    },
+    "800": {
+     "avif": 70799,
+     "webp": 78730
+    },
+    "1200": {
+     "avif": 102253,
+     "webp": 122094
+    },
+    "1600": {
+     "avif": 139271,
+     "webp": 161086
+    },
+    "2400": {
+     "avif": 286710,
+     "webp": 305488
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBACdASoUAB4APu1kqU2ppaQiMAgBMB2JZAC7ABOcnKcQWujrE50PtE9xYztwAAD32VX373mL0gJuA4pcaixEEyBlNawRq79Smf02JHRAYeW6fMLZlmdBHoTMnDkBeqalXyLvULXU95yh8T58PXgmh1sZRSHi2Ic9dRd+XKMXpnGaNpayKo3PR9/GrrutD2/rCDuz6WWid6KaptUcRZ+uY/DcOOUsy80sUt3v3bGmT8+AAAA=",
+   "lqip_bytes": 200,
+   "dominant": "#848e83"
+  },
+  {
+   "slug": "20250101-38",
+   "category": "family",
+   "source": "assets/photos/family/20250101-38.jpg",
+   "orig": {
+    "w": 7755,
+    "h": 5173,
+    "bytes": 5810224
+   },
+   "aspect": 1.49913,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/20250101-38-400.avif",
+     "webp": "web/family/20250101-38-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/20250101-38-800.avif",
+     "webp": "web/family/20250101-38-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/20250101-38-1200.avif",
+     "webp": "web/family/20250101-38-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/20250101-38-1600.avif",
+     "webp": "web/family/20250101-38-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/20250101-38-2400.avif",
+     "webp": "web/family/20250101-38-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 16961,
+     "webp": 15946
+    },
+    "800": {
+     "avif": 39138,
+     "webp": 38792
+    },
+    "1200": {
+     "avif": 59604,
+     "webp": 65304
+    },
+    "1600": {
+     "avif": 81363,
+     "webp": 88438
+    },
+    "2400": {
+     "avif": 125754,
+     "webp": 132180
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBYdhBtqHl4aJ7Dq4AD+F/EV9SPSwNpeH8CEMjC/08PHAl9rqZ83l/NpkoZkKn5782JIZGQuyPqfn871fSur+1m9+S9d8xdtWKAAAAA=",
+   "lqip_bytes": 122,
+   "dominant": "#ac8f80"
+  },
+  {
+   "slug": "20250101-50",
+   "category": "family",
+   "source": "assets/photos/family/20250101-50.jpg",
+   "orig": {
+    "w": 7280,
+    "h": 4856,
+    "bytes": 6172967
+   },
+   "aspect": 1.49918,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/20250101-50-400.avif",
+     "webp": "web/family/20250101-50-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/20250101-50-800.avif",
+     "webp": "web/family/20250101-50-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/20250101-50-1200.avif",
+     "webp": "web/family/20250101-50-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/20250101-50-1600.avif",
+     "webp": "web/family/20250101-50-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/20250101-50-2400.avif",
+     "webp": "web/family/20250101-50-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 18071,
+     "webp": 18370
+    },
+    "800": {
+     "avif": 40205,
+     "webp": 42358
+    },
+    "1200": {
+     "avif": 64804,
+     "webp": 73586
+    },
+    "1600": {
+     "avif": 114871,
+     "webp": 126222
+    },
+    "2400": {
+     "avif": 295811,
+     "webp": 342102
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JYgCdMoADJ78bnJKvjIPcYADx4N9AJUcyj25CgEjzkW6LlD2KD/Oxmw5Wqe5S/Fq+e/PWx3vViaRepfee5Xtcizv/tNyalurQupy6w+LeR4AA",
+   "lqip_bytes": 126,
+   "dominant": "#a88e82"
+  },
+  {
+   "slug": "20250101-6",
+   "category": "family",
+   "source": "assets/photos/family/20250101-6.jpg",
+   "orig": {
+    "w": 6325,
+    "h": 4219,
+    "bytes": 6384785
+   },
+   "aspect": 1.49917,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/20250101-6-400.avif",
+     "webp": "web/family/20250101-6-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/20250101-6-800.avif",
+     "webp": "web/family/20250101-6-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/20250101-6-1200.avif",
+     "webp": "web/family/20250101-6-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/20250101-6-1600.avif",
+     "webp": "web/family/20250101-6-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/20250101-6-2400.avif",
+     "webp": "web/family/20250101-6-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 30547,
+     "webp": 33496
+    },
+    "800": {
+     "avif": 70086,
+     "webp": 78142
+    },
+    "1200": {
+     "avif": 105385,
+     "webp": 122408
+    },
+    "1600": {
+     "avif": 137054,
+     "webp": 152596
+    },
+    "2400": {
+     "avif": 217959,
+     "webp": 233796
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JYwC/OBj2TNRDiX/RX7VHMAD+hwa0z2RnXNRxN0p0hpyId6dhGpHMaaWBkpXtVmUT/nuAQkBkJoexh4a0IKurU88TZ+X2cs3VR5bmlS7DoqAA",
+   "lqip_bytes": 126,
+   "dominant": "#87837d"
+  },
+  {
+   "slug": "20250101-7",
+   "category": "family",
+   "source": "assets/photos/family/20250101-7.jpg",
+   "orig": {
+    "w": 6845,
+    "h": 4566,
+    "bytes": 6065397
+   },
+   "aspect": 1.49912,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/20250101-7-400.avif",
+     "webp": "web/family/20250101-7-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/20250101-7-800.avif",
+     "webp": "web/family/20250101-7-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/20250101-7-1200.avif",
+     "webp": "web/family/20250101-7-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/20250101-7-1600.avif",
+     "webp": "web/family/20250101-7-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/20250101-7-2400.avif",
+     "webp": "web/family/20250101-7-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 29332,
+     "webp": 30676
+    },
+    "800": {
+     "avif": 81297,
+     "webp": 96568
+    },
+    "1200": {
+     "avif": 136045,
+     "webp": 177082
+    },
+    "1600": {
+     "avif": 208215,
+     "webp": 272364
+    },
+    "2400": {
+     "avif": 423392,
+     "webp": 555346
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JQBOgA6PzD5nM+Ei0AJ763P6zs8m1f8eaJBIT9CSB/rTImRqLKPPYIziZ+DZRebz6hNK2TrGdbDzn3AMCnBYqwAA=",
+   "lqip_bytes": 110,
+   "dominant": "#696156"
+  },
+  {
+   "slug": "7n1a0722",
+   "category": "family",
+   "source": "assets/photos/family/7N1A0722.jpg",
+   "orig": {
+    "w": 3455,
+    "h": 5182,
+    "bytes": 7608153
+   },
+   "aspect": 0.66673,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a0722-400.avif",
+     "webp": "web/family/7n1a0722-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a0722-800.avif",
+     "webp": "web/family/7n1a0722-800.webp",
+     "w": 800,
+     "h": 1200
+    },
+    "1200": {
+     "avif": "web/family/7n1a0722-1200.avif",
+     "webp": "web/family/7n1a0722-1200.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    "1600": {
+     "avif": "web/family/7n1a0722-1600.avif",
+     "webp": "web/family/7n1a0722-1600.webp",
+     "w": 1600,
+     "h": 2400
+    },
+    "2400": {
+     "avif": "web/family/7n1a0722-2400.avif",
+     "webp": "web/family/7n1a0722-2400.webp",
+     "w": 2400,
+     "h": 3600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 39396,
+     "webp": 44642
+    },
+    "800": {
+     "avif": 84756,
+     "webp": 100634
+    },
+    "1200": {
+     "avif": 119682,
+     "webp": 155212
+    },
+    "1600": {
+     "avif": 153717,
+     "webp": 198834
+    },
+    "2400": {
+     "avif": 227167,
+     "webp": 291628
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASoUAB4APu1qqU8ppiOiMBgIATAdiWYArDKDNJJ/wDVl3g8QFOTLha9g1pGhjMgz4oAA/t7+1v5R3qmusHnOWIVqHybOVBlmnyiSAYbPhe5HuTos4DzCGiYm7dYsQoCXKOOwzBFl4rES4CICEcCSVnmjDc3P5DEYmphuoFyT4s8SxiF5LBgQD2MQMMb0+fwzxPx4nmfuSS35j2XiqKLmUDZhnKFrTj7nseeejGozYIDYN+cAAAA=",
+   "lqip_bytes": 206,
+   "dominant": "#a88a6b"
+  },
+  {
+   "slug": "7n1a0737",
+   "category": "family",
+   "source": "assets/photos/family/7N1A0737.jpg",
+   "orig": {
+    "w": 3533,
+    "h": 5300,
+    "bytes": 6553781
+   },
+   "aspect": 0.6666,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a0737-400.avif",
+     "webp": "web/family/7n1a0737-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a0737-800.avif",
+     "webp": "web/family/7n1a0737-800.webp",
+     "w": 800,
+     "h": 1200
+    },
+    "1200": {
+     "avif": "web/family/7n1a0737-1200.avif",
+     "webp": "web/family/7n1a0737-1200.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    "1600": {
+     "avif": "web/family/7n1a0737-1600.avif",
+     "webp": "web/family/7n1a0737-1600.webp",
+     "w": 1600,
+     "h": 2400
+    },
+    "2400": {
+     "avif": "web/family/7n1a0737-2400.avif",
+     "webp": "web/family/7n1a0737-2400.webp",
+     "w": 2400,
+     "h": 3600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 56386,
+     "webp": 67064
+    },
+    "800": {
+     "avif": 146636,
+     "webp": 177026
+    },
+    "1200": {
+     "avif": 228756,
+     "webp": 313202
+    },
+    "1600": {
+     "avif": 321339,
+     "webp": 452584
+    },
+    "2400": {
+     "avif": 510146,
+     "webp": 730274
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADQBQCdASoUAB4APu1qrVCppiQiqAqpMB2JaACdMyYCsQg59EAxjkGKBWYrMNLbNRhXP1Bu9ggAAPsEzpPf5QU0uBqszqRSy5Rf629gwdFRJ1sMuYXaFGKsJ/eGD2v576MqU91vURLxMc7T88EA2Pl5xktOsyCEkIXbkDdOC0sEIR6qhz90wL1/VIvKQgAX17A/cQAUCL+cpBpvUcwiNBtwCj/xgmWbSYfL56Z66XM/YDYiKXRpFRT1NCuTx8Jb7hggy1QlKwAAAA==",
+   "lqip_bytes": 220,
+   "dominant": "#a28163"
+  },
+  {
+   "slug": "7n1a6857",
+   "category": "family",
+   "source": "assets/photos/family/7N1A6857.jpg",
+   "orig": {
+    "w": 4220,
+    "h": 6327,
+    "bytes": 4637503
+   },
+   "aspect": 0.66698,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a6857-400.avif",
+     "webp": "web/family/7n1a6857-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a6857-800.avif",
+     "webp": "web/family/7n1a6857-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/family/7n1a6857-1200.avif",
+     "webp": "web/family/7n1a6857-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/7n1a6857-1600.avif",
+     "webp": "web/family/7n1a6857-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/7n1a6857-2400.avif",
+     "webp": "web/family/7n1a6857-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 28587,
+     "webp": 28316
+    },
+    "800": {
+     "avif": 67015,
+     "webp": 65024
+    },
+    "1200": {
+     "avif": 120665,
+     "webp": 137112
+    },
+    "1600": {
+     "avif": 257430,
+     "webp": 287324
+    },
+    "2400": {
+     "avif": 699020,
+     "webp": 790850
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBACdASoUAB4APu1iqE2ppaOiMAgBMB2JQBYdhCok/6mbjHPqDfEGxkO+PffdsAD+8qQ7JRibhiMl9hahqpXIeSQicqzkoC5+DOQ92sDf7bv+/Mejlfktzg9BhoZFT7F5agaHxtEl0tJoDpNV4xPhdLPn9vtOUPAoenZD+XMuB5xEe7+zNA5zd9ErQtIWg011wU+wcGrsoyf7o+tHCaPxvPQTQAAA",
+   "lqip_bytes": 186,
+   "dominant": "#9e867c"
+  },
+  {
+   "slug": "7n1a7444",
+   "category": "family",
+   "source": "assets/photos/family/7N1A7444.jpg",
+   "orig": {
+    "w": 5020,
+    "h": 7526,
+    "bytes": 7777967
+   },
+   "aspect": 0.66702,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a7444-400.avif",
+     "webp": "web/family/7n1a7444-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a7444-800.avif",
+     "webp": "web/family/7n1a7444-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/family/7n1a7444-1200.avif",
+     "webp": "web/family/7n1a7444-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/7n1a7444-1600.avif",
+     "webp": "web/family/7n1a7444-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/7n1a7444-2400.avif",
+     "webp": "web/family/7n1a7444-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 22741,
+     "webp": 22328
+    },
+    "800": {
+     "avif": 54431,
+     "webp": 55010
+    },
+    "1200": {
+     "avif": 130711,
+     "webp": 155662
+    },
+    "1600": {
+     "avif": 266527,
+     "webp": 308066
+    },
+    "2400": {
+     "avif": 788383,
+     "webp": 985760
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBQCdASoUAB4APulkqk2pJaQiMBgMASAdCWQAnTLfAaoEPuanEI+6VBXrAce83POq9ClvQeIwAAD+5ysaGzyNd4OGck6/IKmaRdJxHPmtEb80ATlq926sykI101opu0jbD0OAswZ8iVyfqtHxi3fsBvfhWkVve4OyUU065ZbKZXKh/d2iHc3t2Z6l55MagnDfqWsRIH05M2PyLaZsnuCH71zbqbxaSakeMzp6N1Sh8cRq0uXLBM8ZGXTSd/h+PJteP/gPpVAAAA==",
+   "lqip_bytes": 220,
+   "dominant": "#a28377"
+  },
+  {
+   "slug": "7n1a7903",
+   "category": "family",
+   "source": "assets/photos/family/7N1A7903.jpg",
+   "orig": {
+    "w": 8192,
+    "h": 5464,
+    "bytes": 7054202
+   },
+   "aspect": 1.49927,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a7903-400.avif",
+     "webp": "web/family/7n1a7903-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/7n1a7903-800.avif",
+     "webp": "web/family/7n1a7903-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/7n1a7903-1200.avif",
+     "webp": "web/family/7n1a7903-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/7n1a7903-1600.avif",
+     "webp": "web/family/7n1a7903-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/7n1a7903-2400.avif",
+     "webp": "web/family/7n1a7903-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 34502,
+     "webp": 37040
+    },
+    "800": {
+     "avif": 97033,
+     "webp": 111840
+    },
+    "1200": {
+     "avif": 159312,
+     "webp": 199474
+    },
+    "1600": {
+     "avif": 226439,
+     "webp": 290400
+    },
+    "2400": {
+     "avif": 370550,
+     "webp": 470880
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYgCdABmj655NB2GWPWAA/uiHiVR0Qx4cQubEszEfl4Xv3PGOBoHq2UMjThkGQKBWLBlSh9Tf0trILPjn792YMnJfx7LaRTRUgAAA",
+   "lqip_bytes": 120,
+   "dominant": "#857f63"
+  },
+  {
+   "slug": "7n1a7915",
+   "category": "family",
+   "source": "assets/photos/family/7N1A7915.jpg",
+   "orig": {
+    "w": 7816,
+    "h": 5213,
+    "bytes": 5369682
+   },
+   "aspect": 1.49933,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a7915-400.avif",
+     "webp": "web/family/7n1a7915-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/7n1a7915-800.avif",
+     "webp": "web/family/7n1a7915-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/7n1a7915-1200.avif",
+     "webp": "web/family/7n1a7915-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/7n1a7915-1600.avif",
+     "webp": "web/family/7n1a7915-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/7n1a7915-2400.avif",
+     "webp": "web/family/7n1a7915-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 24329,
+     "webp": 25472
+    },
+    "800": {
+     "avif": 55882,
+     "webp": 62098
+    },
+    "1200": {
+     "avif": 88565,
+     "webp": 107016
+    },
+    "1600": {
+     "avif": 129131,
+     "webp": 152152
+    },
+    "2400": {
+     "avif": 218716,
+     "webp": 244216
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoUAA0APu1kqU2ppaOiMAgBMB2JZgCdMvIDCnW9GTYRCAeVAAD2ve56j33299ng7I58hgkdKFarVsa+ZS/0yUkjaoqR3qYg07VKCYKJ/hYEFB0NmWjQxSgUPVaqeAI5jmYGwCbQ5ppXAAAA",
+   "lqip_bytes": 132,
+   "dominant": "#9c937f"
+  },
+  {
+   "slug": "7n1a7987",
+   "category": "family",
+   "source": "assets/photos/family/7N1A7987.jpg",
+   "orig": {
+    "w": 5464,
+    "h": 8192,
+    "bytes": 5108083
+   },
+   "aspect": 0.66699,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a7987-400.avif",
+     "webp": "web/family/7n1a7987-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a7987-800.avif",
+     "webp": "web/family/7n1a7987-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/family/7n1a7987-1200.avif",
+     "webp": "web/family/7n1a7987-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/7n1a7987-1600.avif",
+     "webp": "web/family/7n1a7987-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/7n1a7987-2400.avif",
+     "webp": "web/family/7n1a7987-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 41024,
+     "webp": 45546
+    },
+    "800": {
+     "avif": 103382,
+     "webp": 121270
+    },
+    "1200": {
+     "avif": 164777,
+     "webp": 210436
+    },
+    "1600": {
+     "avif": 224931,
+     "webp": 279950
+    },
+    "2400": {
+     "avif": 421793,
+     "webp": 496288
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoUAB4APu1kqk2ppaQiMAgBMB2JQBAAARXCKNZ/aUvR4G+7fyWSS6RAN8AAAP7tkzStNWg8xMBerr0lrtml7/KC4901EdGAPnatHveRsCvz2xL+9BMZCzQ5qpD55yCgOcV7sR6jgVnljVaKwo+obytjVIuXKVpvXtBVL41tIQvZYEhpP07Gm711HVDDNS0HwownFCd9kSnQAA==",
+   "lqip_bytes": 178,
+   "dominant": "#9a937c"
+  },
+  {
+   "slug": "7n1a8230",
+   "category": "family",
+   "source": "assets/photos/family/7N1A8230.jpg",
+   "orig": {
+    "w": 7189,
+    "h": 4795,
+    "bytes": 6078280
+   },
+   "aspect": 1.49927,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a8230-400.avif",
+     "webp": "web/family/7n1a8230-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/7n1a8230-800.avif",
+     "webp": "web/family/7n1a8230-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/7n1a8230-1200.avif",
+     "webp": "web/family/7n1a8230-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/7n1a8230-1600.avif",
+     "webp": "web/family/7n1a8230-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/7n1a8230-2400.avif",
+     "webp": "web/family/7n1a8230-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 32275,
+     "webp": 34322
+    },
+    "800": {
+     "avif": 103967,
+     "webp": 121152
+    },
+    "1200": {
+     "avif": 180110,
+     "webp": 234070
+    },
+    "1600": {
+     "avif": 263179,
+     "webp": 352624
+    },
+    "2400": {
+     "avif": 432093,
+     "webp": 587808
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAA0APu1iqk4ppaQiMAgBMB2JQBdiP/wHmgYRoS0hL4ArAAD94567ij+SOCWzU82JNy8KaKri6GWLFxGwyhn1vNXgPUu8u4MHqVpymNpyllceRRyZqypHAAA=",
+   "lqip_bytes": 116,
+   "dominant": "#7c7d6b"
+  },
+  {
+   "slug": "7n1a8284",
+   "category": "family",
+   "source": "assets/photos/family/7N1A8284.jpg",
+   "orig": {
+    "w": 4800,
+    "h": 7197,
+    "bytes": 3451021
+   },
+   "aspect": 0.66694,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a8284-400.avif",
+     "webp": "web/family/7n1a8284-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a8284-800.avif",
+     "webp": "web/family/7n1a8284-800.webp",
+     "w": 800,
+     "h": 1200
+    },
+    "1200": {
+     "avif": "web/family/7n1a8284-1200.avif",
+     "webp": "web/family/7n1a8284-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/7n1a8284-1600.avif",
+     "webp": "web/family/7n1a8284-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/7n1a8284-2400.avif",
+     "webp": "web/family/7n1a8284-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 22303,
+     "webp": 22942
+    },
+    "800": {
+     "avif": 47870,
+     "webp": 51804
+    },
+    "1200": {
+     "avif": 72447,
+     "webp": 82704
+    },
+    "1600": {
+     "avif": 101899,
+     "webp": 122828
+    },
+    "2400": {
+     "avif": 199107,
+     "webp": 210856
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASoUAB4APu1urlIppiQiqAgBMB2JZQCw7Fa/64YYC8jcW8lwwdnvK3l/PZs8ARAA/sXk9bMIUIw16LNZO6MVHGTwvpFmDqLVZAJX7cbcvEVGvlPt7rCT72QRivHACjEc3m5c2lP3TxaYWlyJ0kaPndCsGjDQjjZ5DHEowPnbOI4wdYmbR3txwJAQVC7ti8f2AAA=",
+   "lqip_bytes": 170,
+   "dominant": "#a3a5a1"
+  },
+  {
+   "slug": "7n1a8296",
+   "category": "family",
+   "source": "assets/photos/family/7N1A8296.jpg",
+   "orig": {
+    "w": 4845,
+    "h": 7263,
+    "bytes": 4221060
+   },
+   "aspect": 0.66708,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a8296-400.avif",
+     "webp": "web/family/7n1a8296-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a8296-800.avif",
+     "webp": "web/family/7n1a8296-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/family/7n1a8296-1200.avif",
+     "webp": "web/family/7n1a8296-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/7n1a8296-1600.avif",
+     "webp": "web/family/7n1a8296-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/7n1a8296-2400.avif",
+     "webp": "web/family/7n1a8296-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 31519,
+     "webp": 33122
+    },
+    "800": {
+     "avif": 69691,
+     "webp": 77738
+    },
+    "1200": {
+     "avif": 103061,
+     "webp": 130390
+    },
+    "1600": {
+     "avif": 142374,
+     "webp": 183764
+    },
+    "2400": {
+     "avif": 356694,
+     "webp": 363158
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUAB4APu1iqE4ppaOiMAgBMB2JYwCdEf/gPGHhkcW+PpkJeLGnX24AAP7nHs1cldbVyysf92dS7kzS5FmhjQKl0sFBkIcfgvHQpGkt61TXWk5fzQS0nvmP1rJ3QZYAHYJz7PuUvna4BOs1qJL4LN8ZcgfBez3PwZ77ziwWQTOZ1PztjYwAAA==",
+   "lqip_bytes": 160,
+   "dominant": "#7b7c6b"
+  },
+  {
+   "slug": "7n1a8355",
+   "category": "family",
+   "source": "assets/photos/family/7N1A8355.jpg",
+   "orig": {
+    "w": 8192,
+    "h": 5464,
+    "bytes": 5994802
+   },
+   "aspect": 1.49927,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a8355-400.avif",
+     "webp": "web/family/7n1a8355-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/family/7n1a8355-800.avif",
+     "webp": "web/family/7n1a8355-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/family/7n1a8355-1200.avif",
+     "webp": "web/family/7n1a8355-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/family/7n1a8355-1600.avif",
+     "webp": "web/family/7n1a8355-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/family/7n1a8355-2400.avif",
+     "webp": "web/family/7n1a8355-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 13602,
+     "webp": 12628
+    },
+    "800": {
+     "avif": 28460,
+     "webp": 31552
+    },
+    "1200": {
+     "avif": 42018,
+     "webp": 50580
+    },
+    "1600": {
+     "avif": 56077,
+     "webp": 66652
+    },
+    "2400": {
+     "avif": 87458,
+     "webp": 96342
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBdmUD6AAG2KdDi8aHBAWgwAAP5hUQ8wyvPs4boslj+kzdip60o7vW8VWKO/+qtTvka6a61GvEA6BzaHfLl2ChzWMMJurLmGE7CZiRWDAn2Fpvfo0nQA",
+   "lqip_bytes": 132,
+   "dominant": "#918978"
+  },
+  {
+   "slug": "7n1a8558",
+   "category": "family",
+   "source": "assets/photos/family/7N1A8558.jpg",
+   "orig": {
+    "w": 5153,
+    "h": 7725,
+    "bytes": 5927693
+   },
+   "aspect": 0.66706,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/family/7n1a8558-400.avif",
+     "webp": "web/family/7n1a8558-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/family/7n1a8558-800.avif",
+     "webp": "web/family/7n1a8558-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/family/7n1a8558-1200.avif",
+     "webp": "web/family/7n1a8558-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/family/7n1a8558-1600.avif",
+     "webp": "web/family/7n1a8558-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/family/7n1a8558-2400.avif",
+     "webp": "web/family/7n1a8558-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 32353,
+     "webp": 33950
+    },
+    "800": {
+     "avif": 67647,
+     "webp": 70704
+    },
+    "1200": {
+     "avif": 102710,
+     "webp": 118432
+    },
+    "1600": {
+     "avif": 143577,
+     "webp": 162316
+    },
+    "2400": {
+     "avif": 433617,
+     "webp": 445430
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBQCdASoUAB4APu1qr1CppaQiqAqpMB2JQBOmbOYOAx1beOXwX54nA9fii6IStxh0Aext6cYAAP7F3ihZyQH06uti5KZpV3Ldv1X3NwCzMfifCIVEaJ5C2xLunr8DF9wtht61TUwdYKIKuXIa6qBLhCCd8QmFztfvFZZH6E5jUed3YdrPMbCb8ZLkbJWzzeC+zNpscOqigAdriddygYRPhVLlu8TuzQRO0KDqYwAAAA==",
+   "lqip_bytes": 196,
+   "dominant": "#756659"
+  },
+  {
+   "slug": "7n1a7717",
+   "category": "graduation",
+   "source": "assets/photos/graduation/7N1A7717.jpg",
+   "orig": {
+    "w": 4846,
+    "h": 7266,
+    "bytes": 17620318
+   },
+   "aspect": 0.66694,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/graduation/7n1a7717-400.avif",
+     "webp": "web/graduation/7n1a7717-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/graduation/7n1a7717-800.avif",
+     "webp": "web/graduation/7n1a7717-800.webp",
+     "w": 800,
+     "h": 1200
+    },
+    "1200": {
+     "avif": "web/graduation/7n1a7717-1200.avif",
+     "webp": "web/graduation/7n1a7717-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/graduation/7n1a7717-1600.avif",
+     "webp": "web/graduation/7n1a7717-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/graduation/7n1a7717-2400.avif",
+     "webp": "web/graduation/7n1a7717-2400.webp",
+     "w": 2400,
+     "h": 3599
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 68397,
+     "webp": 79034
+    },
+    "800": {
+     "avif": 164239,
+     "webp": 192692
+    },
+    "1200": {
+     "avif": 248448,
+     "webp": 307438
+    },
+    "1600": {
+     "avif": 323736,
+     "webp": 381270
+    },
+    "2400": {
+     "avif": 518606,
+     "webp": 582690
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASoUAB4APu1gpk6ppSMiMBgMATAdiWQAnTNVwTbLSjcnR7rPV+yV8Dj1BUCCuAD+v3ZegMHWZH4C0g2PWpV8TgF5HPPCvilpiaekZ2Hx3qWwCm5AFYeK43RQRd4418Cjsdnbb8mNbr4WBWFqUWvwt6ktFc1vD8OBWK9wFCOyDPm5Ski5oZqSqAAA",
+   "lqip_bytes": 162,
+   "dominant": "#7c8d6d"
+  },
+  {
+   "slug": "7n1a8052",
+   "category": "graduation",
+   "source": "assets/photos/graduation/7N1A8052.jpg",
+   "orig": {
+    "w": 5168,
+    "h": 7748,
+    "bytes": 12731922
+   },
+   "aspect": 0.66701,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/graduation/7n1a8052-400.avif",
+     "webp": "web/graduation/7n1a8052-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/graduation/7n1a8052-800.avif",
+     "webp": "web/graduation/7n1a8052-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/graduation/7n1a8052-1200.avif",
+     "webp": "web/graduation/7n1a8052-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/graduation/7n1a8052-1600.avif",
+     "webp": "web/graduation/7n1a8052-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/graduation/7n1a8052-2400.avif",
+     "webp": "web/graduation/7n1a8052-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 24373,
+     "webp": 25466
+    },
+    "800": {
+     "avif": 57201,
+     "webp": 62766
+    },
+    "1200": {
+     "avif": 91012,
+     "webp": 105738
+    },
+    "1600": {
+     "avif": 122088,
+     "webp": 136824
+    },
+    "2400": {
+     "avif": 204658,
+     "webp": 221922
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBQCdASoUAB4APu1kqk+ppSOiMBgIATAdiWYAnTlBVB4hTAAWxUfMw92XLWtdmRyw1zPhJXXgAP39OnKtWv2imNpoiosxqfDmy7M80XgNy4t08DLDl++gxDHK/jEfJDi74UWgpkSRBa+8eCTi+93fWT968aESMjrFPlP34KAnWVzbmFZWHe4TPZDT0wa5Ubu7dMRsLa512VaAuTWsClHnpMifMZozf+RVZtLzeXnEf+yG2qC2twbQP7gAAA==",
+   "lqip_bytes": 208,
+   "dominant": "#806e64"
+  },
+  {
+   "slug": "7n1a8092",
+   "category": "graduation",
+   "source": "assets/photos/graduation/7N1A8092.jpg",
+   "orig": {
+    "w": 5190,
+    "h": 7781,
+    "bytes": 14469744
+   },
+   "aspect": 0.66701,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/graduation/7n1a8092-400.avif",
+     "webp": "web/graduation/7n1a8092-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/graduation/7n1a8092-800.avif",
+     "webp": "web/graduation/7n1a8092-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/graduation/7n1a8092-1200.avif",
+     "webp": "web/graduation/7n1a8092-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/graduation/7n1a8092-1600.avif",
+     "webp": "web/graduation/7n1a8092-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/graduation/7n1a8092-2400.avif",
+     "webp": "web/graduation/7n1a8092-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 22643,
+     "webp": 24064
+    },
+    "800": {
+     "avif": 45329,
+     "webp": 51770
+    },
+    "1200": {
+     "avif": 65893,
+     "webp": 81000
+    },
+    "1600": {
+     "avif": 85169,
+     "webp": 103196
+    },
+    "2400": {
+     "avif": 135903,
+     "webp": 158234
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBQCdASoUAB4APu1srFEppaQiqAqpMB2JYwCCfQQqXfh3aQHj8JCiAbc6repfuccdHitEAP7WzNoST9UgniAXK8ABp9qdQiSeYl9BCdKdgkM+622T0aoheOu207tTBmGoM4yRAFjM851Oz9uF2CWckmM9A39d2VN/uayp5YfEmbZoh8GECKDPiti7eSdmXEdiyDkRMzfNEG7kNRg32Mf8/ajsBNw+2inRVAAA",
+   "lqip_bytes": 192,
+   "dominant": "#b3988e"
+  },
+  {
+   "slug": "7n1a8230",
+   "category": "graduation",
+   "source": "assets/photos/graduation/7N1A8230.jpg",
+   "orig": {
+    "w": 5464,
+    "h": 8192,
+    "bytes": 15837572
+   },
+   "aspect": 0.66699,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/graduation/7n1a8230-400.avif",
+     "webp": "web/graduation/7n1a8230-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/graduation/7n1a8230-800.avif",
+     "webp": "web/graduation/7n1a8230-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/graduation/7n1a8230-1200.avif",
+     "webp": "web/graduation/7n1a8230-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/graduation/7n1a8230-1600.avif",
+     "webp": "web/graduation/7n1a8230-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/graduation/7n1a8230-2400.avif",
+     "webp": "web/graduation/7n1a8230-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 19437,
+     "webp": 21866
+    },
+    "800": {
+     "avif": 38813,
+     "webp": 46804
+    },
+    "1200": {
+     "avif": 55989,
+     "webp": 74374
+    },
+    "1600": {
+     "avif": 71631,
+     "webp": 95130
+    },
+    "2400": {
+     "avif": 114810,
+     "webp": 145576
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoUAB4APu1ur1IppiQiqAgBMB2JYgCdAA6zWOGrZIfgNpIYT6DoJVGcuK2QP5GwAP7qksUMpI7FWX9h0zH/jIN+qtrsJPVSV4twVh83A88GCiSsxEOnaRqslJvolT2xGLFmD7XAHXqDB3Gu2p86azIgqHn/IAapdj4tzDhJLtg4YrNqgyendHvK4eSpXi0GchA7iYC45SM5u3rxQaaAAA==",
+   "lqip_bytes": 184,
+   "dominant": "#9c826c"
+  },
+  {
+   "slug": "7n1a8789",
+   "category": "graduation",
+   "source": "assets/photos/graduation/7N1A8789.jpg",
+   "orig": {
+    "w": 4667,
+    "h": 6997,
+    "bytes": 14084706
+   },
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/graduation/7n1a8789-400.avif",
+     "webp": "web/graduation/7n1a8789-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/graduation/7n1a8789-800.avif",
+     "webp": "web/graduation/7n1a8789-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/graduation/7n1a8789-1200.avif",
+     "webp": "web/graduation/7n1a8789-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/graduation/7n1a8789-1600.avif",
+     "webp": "web/graduation/7n1a8789-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/graduation/7n1a8789-2400.avif",
+     "webp": "web/graduation/7n1a8789-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 33604,
+     "webp": 36184
+    },
+    "800": {
+     "avif": 74715,
+     "webp": 79152
+    },
+    "1200": {
+     "avif": 109282,
+     "webp": 124684
+    },
+    "1600": {
+     "avif": 155854,
+     "webp": 167950
+    },
+    "2400": {
+     "avif": 314882,
+     "webp": 328050
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASoUAB4APu1qrFEppaQiqAqpMB2JZwDL4AlhdFIl7JMUtyA1Hg0Gg6myuQAA/BslpNLjigqJvJqtym91wzjMM8Empbxl2GoOGqp7ommlbDtaASGQLBK1sjNHjFuIBgv+QpgakffGJADr72hFomip4aXMy0E2hcgAAAA=",
+   "lqip_bytes": 146,
+   "dominant": "#a09ca0"
+  },
+  {
+   "slug": "7n1a8850",
+   "category": "graduation",
+   "source": "assets/photos/graduation/7N1A8850.jpg",
+   "orig": {
+    "w": 5464,
+    "h": 8192,
+    "bytes": 20101683
+   },
+   "aspect": 0.66699,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/graduation/7n1a8850-400.avif",
+     "webp": "web/graduation/7n1a8850-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/graduation/7n1a8850-800.avif",
+     "webp": "web/graduation/7n1a8850-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/graduation/7n1a8850-1200.avif",
+     "webp": "web/graduation/7n1a8850-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/graduation/7n1a8850-1600.avif",
+     "webp": "web/graduation/7n1a8850-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/graduation/7n1a8850-2400.avif",
+     "webp": "web/graduation/7n1a8850-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 48813,
+     "webp": 57792
+    },
+    "800": {
+     "avif": 105070,
+     "webp": 123372
+    },
+    "1200": {
+     "avif": 151228,
+     "webp": 184112
+    },
+    "1600": {
+     "avif": 193022,
+     "webp": 230732
+    },
+    "2400": {
+     "avif": 326935,
+     "webp": 360686
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBQCdASoUAB4APu1mq0+ppSOiMBgIATAdiUAVIqbAMbgNzwE65Zeeuf88OSg7nXhwDAAA/txxKrKWkGmGlWo7QRKALTEnExrXOwgHqIrW8UJua4tRNaQpk5nt3YrzZu84RQ8fp4m7tT4ddssMJcUxGa/FRVuxdKBW/eF6L1tVA0TlS0V3pf4U9FWQGWIqG6B8SmrZK0MBAzr5sGo3Z5jZJAVBKHoPR3j8NgAA",
+   "lqip_bytes": 192,
+   "dominant": "#939286"
+  },
+  {
+   "slug": "pexels-photo-35270215",
+   "category": "jake-silhouette",
+   "source": "assets/photos/jake-silhouette/pexels-photo-35270215.avif",
+   "orig": {
+    "w": 500,
+    "h": 750,
+    "bytes": 11923
+   },
+   "aspect": 0.66667,
+   "orientation": "portrait",
+   "widths": [
+    400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/jake-silhouette/pexels-photo-35270215-400.avif",
+     "webp": "web/jake-silhouette/pexels-photo-35270215-400.webp",
+     "w": 400,
+     "h": 600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 8286,
+     "webp": 8892
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASoUAB4APu1kqk2ppaQiMAgBMB2JaQAAW+m/mJccWlg/6dX4cbOXPhaSE9duQAAA/uqRIwNK0t/LOMz3ixDBuUt5VtNDx4c9rd8v5qln4yYTqsrVUYy0mKD8sGmUNapTGD3F9hNXCZbX4QLY8biK4TkBAeuJYI3XgG8xRyt8RiLGRvax8G/pPbrAAAA=",
+   "lqip_bytes": 164,
+   "dominant": "#656565"
+  },
+  {
+   "slug": "7n1a1744",
+   "category": "wedding",
+   "source": "assets/photos/wedding/7N1A1744_副本.jpg",
+   "orig": {
+    "w": 3874,
+    "h": 5808,
+    "bytes": 1044373
+   },
+   "aspect": 0.66701,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/7n1a1744-400.avif",
+     "webp": "web/wedding/7n1a1744-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/wedding/7n1a1744-800.avif",
+     "webp": "web/wedding/7n1a1744-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/wedding/7n1a1744-1200.avif",
+     "webp": "web/wedding/7n1a1744-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/wedding/7n1a1744-1600.avif",
+     "webp": "web/wedding/7n1a1744-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/wedding/7n1a1744-2400.avif",
+     "webp": "web/wedding/7n1a1744-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 43863,
+     "webp": 45374
+    },
+    "800": {
+     "avif": 114193,
+     "webp": 117560
+    },
+    "1200": {
+     "avif": 170649,
+     "webp": 187796
+    },
+    "1600": {
+     "avif": 229001,
+     "webp": 248636
+    },
+    "2400": {
+     "avif": 344891,
+     "webp": 362012
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBQCdASoUAB4APu1qr1CppaQiqAqpMB2JZQC+SBI4zkriTe8t0B8OZWqyB2IG2mfdp093w1ZAAPhCm6Ln9hcPhviO+0HNI+b/pUdWKewvr+Lf4cla1jJ11F8ctADOzRdY2rbJlWs9eYZAxNNuuuZZcr+nSRMYFunPjXI+85ufN/dHPP7p861qwX4xh4ifbhzgAA==",
+   "lqip_bytes": 166,
+   "dominant": "#918984"
+  },
+  {
+   "slug": "7n1a1764",
+   "category": "wedding",
+   "source": "assets/photos/wedding/7N1A1764_副本.jpg",
+   "orig": {
+    "w": 5808,
+    "h": 3874,
+    "bytes": 946098
+   },
+   "aspect": 1.49923,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/7n1a1764-400.avif",
+     "webp": "web/wedding/7n1a1764-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/7n1a1764-800.avif",
+     "webp": "web/wedding/7n1a1764-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/wedding/7n1a1764-1200.avif",
+     "webp": "web/wedding/7n1a1764-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/7n1a1764-1600.avif",
+     "webp": "web/wedding/7n1a1764-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/7n1a1764-2400.avif",
+     "webp": "web/wedding/7n1a1764-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 37585,
+     "webp": 41114
+    },
+    "800": {
+     "avif": 124544,
+     "webp": 141260
+    },
+    "1200": {
+     "avif": 223107,
+     "webp": 276610
+    },
+    "1600": {
+     "avif": 319663,
+     "webp": 391702
+    },
+    "2400": {
+     "avif": 523152,
+     "webp": 644990
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCdEf/gMXLIw0BW8+UY5AD+qfB3/CORAkRkzs5jvNY8mPU2OXda0iwrMXZgjlnALNt8vp+dZlsbknPbvsur1YzUnCwkYU0z0RjklYZpK6qfDv18AdA9xKlBgAAA",
+   "lqip_bytes": 138,
+   "dominant": "#696257"
+  },
+  {
+   "slug": "7n1a1909",
+   "category": "wedding",
+   "source": "assets/photos/wedding/7N1A1909_副本.jpg",
+   "orig": {
+    "w": 3874,
+    "h": 5808,
+    "bytes": 971807
+   },
+   "aspect": 0.66701,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/7n1a1909-400.avif",
+     "webp": "web/wedding/7n1a1909-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/wedding/7n1a1909-800.avif",
+     "webp": "web/wedding/7n1a1909-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/wedding/7n1a1909-1200.avif",
+     "webp": "web/wedding/7n1a1909-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/wedding/7n1a1909-1600.avif",
+     "webp": "web/wedding/7n1a1909-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/wedding/7n1a1909-2400.avif",
+     "webp": "web/wedding/7n1a1909-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 39155,
+     "webp": 43202
+    },
+    "800": {
+     "avif": 106149,
+     "webp": 121076
+    },
+    "1200": {
+     "avif": 174532,
+     "webp": 209996
+    },
+    "1600": {
+     "avif": 261418,
+     "webp": 299176
+    },
+    "2400": {
+     "avif": 468465,
+     "webp": 470742
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoUAB4APu1mqk2ppaQiMAgBMB2JZQC/OBu0nOPKeaUOFqIJNwPYBgOgGbeAAP7QvhRdgfiW/DLA4Kx5YASCcTzH6XzWxrelwybaINMdddn3IJZ8LF7l8it3kkBLBxQSkVMfPxl2P1SI3iBjbuXgkDJJ5fmGHUrDR094aH+8bMeEBC1p/AEAwAAA",
+   "lqip_bytes": 162,
+   "dominant": "#8f7f74"
+  },
+  {
+   "slug": "7n1a2345",
+   "category": "wedding",
+   "source": "assets/photos/wedding/7N1A2345_副本.jpg",
+   "orig": {
+    "w": 5808,
+    "h": 3874,
+    "bytes": 960446
+   },
+   "aspect": 1.49923,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/7n1a2345-400.avif",
+     "webp": "web/wedding/7n1a2345-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/7n1a2345-800.avif",
+     "webp": "web/wedding/7n1a2345-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/wedding/7n1a2345-1200.avif",
+     "webp": "web/wedding/7n1a2345-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/7n1a2345-1600.avif",
+     "webp": "web/wedding/7n1a2345-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/7n1a2345-2400.avif",
+     "webp": "web/wedding/7n1a2345-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 17323,
+     "webp": 16482
+    },
+    "800": {
+     "avif": 45004,
+     "webp": 48246
+    },
+    "1200": {
+     "avif": 75875,
+     "webp": 87880
+    },
+    "1600": {
+     "avif": 110696,
+     "webp": 122124
+    },
+    "2400": {
+     "avif": 203683,
+     "webp": 221594
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAA0APu1kqU2ppaQiMAgBMB2JQBOgBD0IBRe+7FqwlgD+w4IrsmAegH1s7fX+zAk5TKE0xDM0PbqL12EFtzqH1B8hsuVCnIbr23IAAAA=",
+   "lqip_bytes": 104,
+   "dominant": "#9cb5c6"
+  },
+  {
+   "slug": "7n1a2352",
+   "category": "wedding",
+   "source": "assets/photos/wedding/7N1A2352_副本.jpg",
+   "orig": {
+    "w": 3874,
+    "h": 5808,
+    "bytes": 1037396
+   },
+   "aspect": 0.66701,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/7n1a2352-400.avif",
+     "webp": "web/wedding/7n1a2352-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/wedding/7n1a2352-800.avif",
+     "webp": "web/wedding/7n1a2352-800.webp",
+     "w": 800,
+     "h": 1199
+    },
+    "1200": {
+     "avif": "web/wedding/7n1a2352-1200.avif",
+     "webp": "web/wedding/7n1a2352-1200.webp",
+     "w": 1200,
+     "h": 1799
+    },
+    "1600": {
+     "avif": "web/wedding/7n1a2352-1600.avif",
+     "webp": "web/wedding/7n1a2352-1600.webp",
+     "w": 1600,
+     "h": 2399
+    },
+    "2400": {
+     "avif": "web/wedding/7n1a2352-2400.avif",
+     "webp": "web/wedding/7n1a2352-2400.webp",
+     "w": 2400,
+     "h": 3598
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 36186,
+     "webp": 41696
+    },
+    "800": {
+     "avif": 94103,
+     "webp": 103582
+    },
+    "1200": {
+     "avif": 148271,
+     "webp": 166026
+    },
+    "1600": {
+     "avif": 212198,
+     "webp": 227796
+    },
+    "2400": {
+     "avif": 349089,
+     "webp": 337214
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAQBQCdASoUAB4APu1qrlCppaQiqAqpMB2JQBadBp3ov1TOjdnFyotq3BsRO/1J4AIAAP7z+6f8P0m6Sr27qBmTOV+bTNJ57HYvb+NBjWz0Ib/3J+/NpaTjIAnjpBZy3t1fwpLmR2+aonUcdBllurCVUh28hpRNmNJ3PE8JmShWP7T0jMjP7zdpah43bZLcfxPoOIQkG1p1dJ4AP5d7SG98wD+pZPgnBtTQsQQ88dCw41SboukUbFHAAAA=",
+   "lqip_bytes": 206,
+   "dominant": "#a6b9bf"
+  },
+  {
+   "slug": "dsc04125",
+   "category": "wedding",
+   "source": "assets/photos/wedding/DSC04125.jpg",
+   "orig": {
+    "w": 5546,
+    "h": 3697,
+    "bytes": 875908
+   },
+   "aspect": 1.50014,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/dsc04125-400.avif",
+     "webp": "web/wedding/dsc04125-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/dsc04125-800.avif",
+     "webp": "web/wedding/dsc04125-800.webp",
+     "w": 800,
+     "h": 533
+    },
+    "1200": {
+     "avif": "web/wedding/dsc04125-1200.avif",
+     "webp": "web/wedding/dsc04125-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/dsc04125-1600.avif",
+     "webp": "web/wedding/dsc04125-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/dsc04125-2400.avif",
+     "webp": "web/wedding/dsc04125-2400.webp",
+     "w": 2400,
+     "h": 1600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 23344,
+     "webp": 24652
+    },
+    "800": {
+     "avif": 53786,
+     "webp": 58628
+    },
+    "1200": {
+     "avif": 84003,
+     "webp": 93816
+    },
+    "1600": {
+     "avif": 122370,
+     "webp": 130774
+    },
+    "2400": {
+     "avif": 258572,
+     "webp": 255958
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCdACKITHHRgc2137KAAP3jHvkt9IDoRuvP9s5no1Fen2wsGe/1xYJ6KFn1pZX0Fcjgka9Oot7qgE+YULnGW6S5QX9VRtU8UrLX4/fxLNOAbwSQuBM7GgA=",
+   "lqip_bytes": 134,
+   "dominant": "#788082"
+  },
+  {
+   "slug": "dsc04171",
+   "category": "wedding",
+   "source": "assets/photos/wedding/DSC04171.jpg",
+   "orig": {
+    "w": 6000,
+    "h": 4000,
+    "bytes": 912937
+   },
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/dsc04171-400.avif",
+     "webp": "web/wedding/dsc04171-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/dsc04171-800.avif",
+     "webp": "web/wedding/dsc04171-800.webp",
+     "w": 800,
+     "h": 533
+    },
+    "1200": {
+     "avif": "web/wedding/dsc04171-1200.avif",
+     "webp": "web/wedding/dsc04171-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/dsc04171-1600.avif",
+     "webp": "web/wedding/dsc04171-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/dsc04171-2400.avif",
+     "webp": "web/wedding/dsc04171-2400.webp",
+     "w": 2400,
+     "h": 1600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 23330,
+     "webp": 22540
+    },
+    "800": {
+     "avif": 55153,
+     "webp": 55566
+    },
+    "1200": {
+     "avif": 82984,
+     "webp": 90308
+    },
+    "1600": {
+     "avif": 108169,
+     "webp": 113564
+    },
+    "2400": {
+     "avif": 167768,
+     "webp": 171638
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQC7ABe0s/g0Kn5cCjQAANy1Tp+mW/DTn26i7aW3tD0oJsxLanPibpwXvoPhLfTCthsVx6ZJQKY8QCOoOF5w/fSXTCw/0I4661XjsfzeCAAA",
+   "lqip_bytes": 126,
+   "dominant": "#798087"
+  },
+  {
+   "slug": "dsc04309",
+   "category": "wedding",
+   "source": "assets/photos/wedding/DSC04309.jpg",
+   "orig": {
+    "w": 4000,
+    "h": 6000,
+    "bytes": 871307
+   },
+   "aspect": 0.66667,
+   "orientation": "portrait",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/dsc04309-400.avif",
+     "webp": "web/wedding/dsc04309-400.webp",
+     "w": 400,
+     "h": 600
+    },
+    "800": {
+     "avif": "web/wedding/dsc04309-800.avif",
+     "webp": "web/wedding/dsc04309-800.webp",
+     "w": 800,
+     "h": 1200
+    },
+    "1200": {
+     "avif": "web/wedding/dsc04309-1200.avif",
+     "webp": "web/wedding/dsc04309-1200.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    "1600": {
+     "avif": "web/wedding/dsc04309-1600.avif",
+     "webp": "web/wedding/dsc04309-1600.webp",
+     "w": 1600,
+     "h": 2400
+    },
+    "2400": {
+     "avif": "web/wedding/dsc04309-2400.avif",
+     "webp": "web/wedding/dsc04309-2400.webp",
+     "w": 2400,
+     "h": 3600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 40595,
+     "webp": 44122
+    },
+    "800": {
+     "avif": 102689,
+     "webp": 115142
+    },
+    "1200": {
+     "avif": 156249,
+     "webp": 188750
+    },
+    "1600": {
+     "avif": 209314,
+     "webp": 253352
+    },
+    "2400": {
+     "avif": 317783,
+     "webp": 346562
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoUAB4APu1srFEppaQiqAqpMB2JZQCyzBDP7B5PVpVfy1D+BsySScg8wqx4AP7sr8wFussFXa1TLZZOCv4Qr7an2jwU62GDHHqbVC4IXEkfvbKF+ZYECPraLMdmZTzohk0cPzV3a2ZyJoUbVuOBuOtKvvEbDoQKubP4+KLlTx0xzubKQPKwXoQYOgAAAA==",
+   "lqip_bytes": 166,
+   "dominant": "#5b6a6e"
+  },
+  {
+   "slug": "lu-joe24",
+   "category": "wedding",
+   "source": "assets/photos/wedding/ LU&JOE24_副本.jpg",
+   "orig": {
+    "w": 8192,
+    "h": 5464,
+    "bytes": 1191674
+   },
+   "aspect": 1.49927,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/lu-joe24-400.avif",
+     "webp": "web/wedding/lu-joe24-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/lu-joe24-800.avif",
+     "webp": "web/wedding/lu-joe24-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/wedding/lu-joe24-1200.avif",
+     "webp": "web/wedding/lu-joe24-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/lu-joe24-1600.avif",
+     "webp": "web/wedding/lu-joe24-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/lu-joe24-2400.avif",
+     "webp": "web/wedding/lu-joe24-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 33924,
+     "webp": 35582
+    },
+    "800": {
+     "avif": 90434,
+     "webp": 103468
+    },
+    "1200": {
+     "avif": 144780,
+     "webp": 181552
+    },
+    "1600": {
+     "avif": 204257,
+     "webp": 255544
+    },
+    "2400": {
+     "avif": 343549,
+     "webp": 391134
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoUAA0APu1iqk2ppaQiMAgBMB2JYwDE2B6viDbwMNKW5A0EdwAA/uCl6OKzCrnCFcoPQhqtTJRS+eluFpQhkh9b42niBu4ZECcJtZZWAHWNdLFM7/Wdxe5yw4ZgQAAA",
+   "lqip_bytes": 120,
+   "dominant": "#90948e"
+  },
+  {
+   "slug": "lu-joe32",
+   "category": "wedding",
+   "source": "assets/photos/wedding/ LU&JOE32_副本.jpg",
+   "orig": {
+    "w": 8192,
+    "h": 5464,
+    "bytes": 1045440
+   },
+   "aspect": 1.49927,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/lu-joe32-400.avif",
+     "webp": "web/wedding/lu-joe32-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/lu-joe32-800.avif",
+     "webp": "web/wedding/lu-joe32-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/wedding/lu-joe32-1200.avif",
+     "webp": "web/wedding/lu-joe32-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/lu-joe32-1600.avif",
+     "webp": "web/wedding/lu-joe32-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/lu-joe32-2400.avif",
+     "webp": "web/wedding/lu-joe32-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 29999,
+     "webp": 31956
+    },
+    "800": {
+     "avif": 77684,
+     "webp": 88676
+    },
+    "1200": {
+     "avif": 124854,
+     "webp": 154988
+    },
+    "1600": {
+     "avif": 175873,
+     "webp": 212000
+    },
+    "2400": {
+     "avif": 296230,
+     "webp": 325160
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JYwCdABdXon6rl+fJwAD+xXlVvtWJHZQ6enks+ms5njI/Tlmjok+nWzHqEbY8dwGJyvkFy2MYdSHnNNbwqo4vlBxcYeHBkX2AjIHd+JHYA13fzXAAAA==",
+   "lqip_bytes": 130,
+   "dominant": "#7a7c78"
+  },
+  {
+   "slug": "lu-joe57",
+   "category": "wedding",
+   "source": "assets/photos/wedding/ LU&JOE57_副本.jpg",
+   "orig": {
+    "w": 4759,
+    "h": 3173,
+    "bytes": 943133
+   },
+   "aspect": 1.49984,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/lu-joe57-400.avif",
+     "webp": "web/wedding/lu-joe57-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/lu-joe57-800.avif",
+     "webp": "web/wedding/lu-joe57-800.webp",
+     "w": 800,
+     "h": 533
+    },
+    "1200": {
+     "avif": "web/wedding/lu-joe57-1200.avif",
+     "webp": "web/wedding/lu-joe57-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/lu-joe57-1600.avif",
+     "webp": "web/wedding/lu-joe57-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/lu-joe57-2400.avif",
+     "webp": "web/wedding/lu-joe57-2400.webp",
+     "w": 2400,
+     "h": 1600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 14779,
+     "webp": 12692
+    },
+    "800": {
+     "avif": 31075,
+     "webp": 29710
+    },
+    "1200": {
+     "avif": 46242,
+     "webp": 46764
+    },
+    "1600": {
+     "avif": 66805,
+     "webp": 66902
+    },
+    "2400": {
+     "avif": 123651,
+     "webp": 112900
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JYwC7AA7s4ESwW5gAAPoAeU8lY/nQ0LDBOOfK3/evQ/geMH8aMbG93uUiAtTBqegAvzLXqy4YITW5ReQAAA==",
+   "lqip_bytes": 106,
+   "dominant": "#958288"
+  },
+  {
+   "slug": "lu-joe83",
+   "category": "wedding",
+   "source": "assets/photos/wedding/ LU&JOE83_副本.jpg",
+   "orig": {
+    "w": 5551,
+    "h": 3701,
+    "bytes": 900164
+   },
+   "aspect": 1.49986,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/lu-joe83-400.avif",
+     "webp": "web/wedding/lu-joe83-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/lu-joe83-800.avif",
+     "webp": "web/wedding/lu-joe83-800.webp",
+     "w": 800,
+     "h": 533
+    },
+    "1200": {
+     "avif": "web/wedding/lu-joe83-1200.avif",
+     "webp": "web/wedding/lu-joe83-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/lu-joe83-1600.avif",
+     "webp": "web/wedding/lu-joe83-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/lu-joe83-2400.avif",
+     "webp": "web/wedding/lu-joe83-2400.webp",
+     "w": 2400,
+     "h": 1600
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 23539,
+     "webp": 24670
+    },
+    "800": {
+     "avif": 56648,
+     "webp": 62518
+    },
+    "1200": {
+     "avif": 92770,
+     "webp": 109352
+    },
+    "1600": {
+     "avif": 141796,
+     "webp": 162784
+    },
+    "2400": {
+     "avif": 341417,
+     "webp": 334670
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwC7ABbcYpytCq6iI3gA/nye8aUa+xEzs7cPwj42ttDV8F+b1yqjkazRZ3Pcy6IfL+EIniaGVcQiRtw6mY+dMnNgowYE97w3VOsEtpMPGN0hbxukLeLSu2QAAA==",
+   "lqip_bytes": 136,
+   "dominant": "#77786a"
+  },
+  {
+   "slug": "lu-joe84",
+   "category": "wedding",
+   "source": "assets/photos/wedding/ LU&JOE84_副本.jpg",
+   "orig": {
+    "w": 7581,
+    "h": 5056,
+    "bytes": 1047399
+   },
+   "aspect": 1.49941,
+   "orientation": "landscape",
+   "widths": [
+    400,
+    800,
+    1200,
+    1600,
+    2400
+   ],
+   "files": {
+    "400": {
+     "avif": "web/wedding/lu-joe84-400.avif",
+     "webp": "web/wedding/lu-joe84-400.webp",
+     "w": 400,
+     "h": 267
+    },
+    "800": {
+     "avif": "web/wedding/lu-joe84-800.avif",
+     "webp": "web/wedding/lu-joe84-800.webp",
+     "w": 800,
+     "h": 534
+    },
+    "1200": {
+     "avif": "web/wedding/lu-joe84-1200.avif",
+     "webp": "web/wedding/lu-joe84-1200.webp",
+     "w": 1200,
+     "h": 800
+    },
+    "1600": {
+     "avif": "web/wedding/lu-joe84-1600.avif",
+     "webp": "web/wedding/lu-joe84-1600.webp",
+     "w": 1600,
+     "h": 1067
+    },
+    "2400": {
+     "avif": "web/wedding/lu-joe84-2400.avif",
+     "webp": "web/wedding/lu-joe84-2400.webp",
+     "w": 2400,
+     "h": 1601
+    }
+   },
+   "bytes": {
+    "400": {
+     "avif": 27767,
+     "webp": 29614
+    },
+    "800": {
+     "avif": 76203,
+     "webp": 87802
+    },
+    "1200": {
+     "avif": 130863,
+     "webp": 160994
+    },
+    "1600": {
+     "avif": 194352,
+     "webp": 237366
+    },
+    "2400": {
+     "avif": 340307,
+     "webp": 392806
+    }
+   },
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgA79y8uYjxYZq7pOAAP6NN6oggbHXJqSNe8sD6sl+Fj3DDa1PuetxfcgXEy606m3Gp4jDE3HfwZx4wKEMqFdlhB1/2s5gESFcUDD2gzUAAAA=",
+   "lqip_bytes": 128,
+   "dominant": "#77807b"
+  }
+ ]
+}
