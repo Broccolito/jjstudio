@@ -1,0 +1,82 @@
+# Wedding, graduation and portrait photographer sites: structure, pricing/enquiry, personal presentation, galleries, and the East Asian vs Western editorial aesthetic
+
+> Research conducted 2026-11-27 to inform the JJ Studio landing page design.
+> Group: **inspiration**
+
+## Summary
+
+Coverage is partial. The shared web-search budget ran out after four searches, and several named sites could not be fetched (josevilla.com returned 403, one senior-pricing page 404). Treat this as an evidence-backed sketch, not a full survey. Working portrait and headshot studios (Peter Hurley) sell on one clear promise, split services into a few stacked sections, and push every call to action to one transparent rates page. Top-end wedding photographers (German Larkin, Tom Tomeij) go to extremes. Larkin's page is a one-link credentials page with no pricing or form, while Tomeij's is a text-heavy essay with consultation forms, "from EUR 2,000" pricing and awards-led proof. Taiwanese studios sell fixed, itemised tiers (Moon Wedding Plan A-E, NT$30,000-88,000) listing hours, gowns, retouched-photo counts and album, and organise work by named style (Korean, Japanese everyday, literary, American, and so on). JJ Studio should combine Hurley's clarity, Larkin's restraint and credit-the-retoucher honesty, and Taiwanese itemised tiers. It should avoid Tomeij's wall of text, template-looking senior sites, and unverified claims.
+
+## Findings
+
+- Peter Hurley (https://peterhurley.com): homepage headline 'Headshots and portraits that define your brand.' Top nav is Get Pricing, Photography, Videography, About, Contact, Workshops/Coaching. Three stacked service sections (Corporate, Actor, Personal Branding) each have a heading, one or two short paragraphs, a Details link and a Book a Session button. Photos are mostly 3:2 landscape thumbnail grids with name captions. Text is light, and credibility comes from track record and client names (executives, athletes, magazine covers) rather than a personal bio.
+- Hurley pricing (https://peterhurley.com/rates): a flat session fee plus a per-image fee, with retouching and personal licence included. Headshot is $1,500 + $300/image and Portrait is $3,000 + $300/image for Peter. Associate Britney Young is $500 + $150/image for headshots and $1,000 + $150/image for portraits. Women's makeup is an add-on ($450-$600 with Peter, $300-$400 with Britney). Booking requires paying the session fee in full to hold a calendar slot. Corporate groups get a pricing calculator, and large jobs are quoted. Tone is reassuring: 'only pay for the images you want'. One caveat: search snippets showed two different rate figures for the same photographer, so confirm numbers on the live page.
+- German Larkin (https://www.germanlarkin.com): a Milan society and fashion wedding photographer. The whole site is effectively one profile page with a single 'Contact' nav item, an email link and Instagram. It has no contact form, no pricing and no booking flow. Proof is a short bio, Vogue Italia/British Vogue/Vogue US credits, notable weddings, a list of about 17 brand clients, and an explicit credit to his retoucher (Egor Shunto) listed twice. Presentation is by credentials, not personal story. Our fetch returned no description of galleries, so the image layout is unverified.
+- Tom Tomeij (https://www.tomtomeij.nl/en/best-wedding-photographer-in-the-world/): a Dutch award-led wedding site with a dense dropdown menu (wedding, video, destination, corporate, training, About, Request split by wedding/business). The fetched page is a roughly 1,500-word question-headed essay, with price given only as 'from around EUR 2,000' and detailed packages on separate pages. Enquiry is via a consultation or appointment form. It mixes 'I' and 'we', so it is unclear who will shoot. Review counts were inconsistent between the header and the Google widget. Useful as a cautionary example of text-heavy, SEO-style self-promotion.
+- Moon Wedding / 貳月婚紗 (https://page.line.me/moonwedding/showcase/475281505877607): a Taiwanese studio presenting five itemised packages, Plan A to E, as cards at NT$30,000 / 42,000 / 52,000 / 72,000 / 88,000. Each card has one thumbnail, a shoot duration, a 拍攝內容 (shoot content) block with hair/makeup sessions, gowns and suits, and a 成品內容 (deliverables) block with retouched photos, albums, framed prints and USB. Higher tiers add a bouquet, an MV and wedding-day ceremony coverage (Plan D is 10 hours, three gowns, 32 retouched photos, an album). The list-style text is moderate to dense and repeats across cards. The channel is LINE, not a website, which signals that enquiry and conversion in Taiwan happen in messaging.
+- Taiwan market pricing (https://www.pro360.com.tw/price/wedding_photography, https://www.aluxe.com/sg-en/blog/wedding-photography-price-guide/): bridal packages run about NT$30,000-100,000, with Taipei typically NT$40,000-70,000. PRO360 tiers the market as under NT$40,000, NT$40,000-70,000, and over NT$70,000 for premium/customised. 輕婚紗 (light bridal) sessions are NT$8,000-30,000, averaging about NT$19,000. A semi-self-service (半自助) model is common, where couples rent gowns and work with the studio's photographer and stylist. These come from a marketplace and a retail blog, so verify before quoting.
+- Taiwanese style taxonomy (https://www.pro360.com.tw/guide/popular_wedding_photography_styles): clients browse by named look, not by photographer. The categories are underwater, American, fairy-tale court, Greek blue-and-white, artistic/creative, Chinese vintage, literary light (文青), forest/natural, Japanese everyday (生活感日系), Korean (韓系), casual wear (便服), and night city. Korean is mostly studio work with natural-looking light, plain white or bright walls, plant or flower sets, minimal gowns and refined accessories. Japanese everyday is outdoor, soft-toned, shallow depth of field, and authentic.
+- Korean-influenced wedding look as discussed for the Taiwan market (https://www.bella.tw/articles/trends/16579, a 2018 article, so dated): plain backgrounds said to age better, unposed interactions (brushing hair aside, shared glances), black-and-white work (noted as unusual for Taiwanese taboos), street shots with a yellow-brown film-poster colour grade, veil as a styling prop, clear skin-like makeup and simple hair. A snippet from a mainland-China travel-shoot guide (https://www.bilibili.com/opus/1175030806548054034) says 2026 trends are documentary realism, mixed styles, cultural storytelling, film texture and low-saturation palettes. That is a single mainland source about travel shoots, so it is a hint, not proof.
+- Western editorial/fine-art wedding aesthetic as characterised by a 2026 roundup (https://www.beart-presets.com/blog/best-wedding-photographers): Jose Villa is soft, luminous fine-art romantic (https://www.josevilla.com/, fetch blocked); German Larkin is sleek, fashion-informed editorial; Benjamin Wheeler (London) is candid documentary-editorial with intentional composition; Tom Tomeij (Rotterdam) blends documentary with fine art; Cezar Gabriel Udrea is dark and cinematic. The article notes most of these photographers are linked through Instagram or award profiles rather than standalone sites, which shows how little site architecture many top wedding names invest in. The article's own caveat is that it is a reading of the field, not a ranking.
+- Senior/graduation pricing patterns from the search results (https://new.express.adobe.com/webpage/XmMu1w40ckoC8 and similar real photographer pages): a session fee plus a minimum product order (one example was $200 session + $350 minimum, with the full experience from $550), or all-inclusive packages around $850-$995, with booking deposits of $25-$300 deducted from the session fee. Several pages offer a free consultation before booking. Many results were template sample sites with placeholder names, so they show layout conventions (home, about, gallery, blog, booking, contact, with a 'book your session' CTA on the home page) rather than real market quality, and the bar for this category is low.
+- Listicle caveat: the roundups (Colorlib, Pixpa, Zenfolio, Format, 121clicks) are published by website builders or are old, and the 121clicks list names US wedding sites such as Anna Kuperberg (http://www.kuperbergweddings.com/), Max Wanger (http://maxwanger.com/), Susan Stripling (http://www.susanstripling.com/) and Twin Lens (http://twinlensimages.com/) with aesthetic notes only, not site-design analysis. I did not verify their current sites.
+
+## Concrete techniques
+
+- Pricing model for portraits: flat session fee plus per-image fee with retouching included (Hurley: $1,500 + $300/image). Offer JJ Studio a simpler variant, such as a session fee covering N retouched images plus add-ons, so clients can see the number without a calculator.
+- Itemised package card pattern (Taiwanese): per tier show duration, number of outfits/looks, hair-and-makeup sessions, number of retouched photos, and physical deliverables. Use two labelled blocks (shoot content, deliverables) and highlight only what changes between tiers to avoid the repetition that makes Moon Wedding's cards dense.
+- Style-as-category navigation: let Chinese-speaking clients browse by named look, not only by service (for example 'clean studio', 'film-grain natural', 'cinematic night'). It matches how Taiwanese clients search, per the PRO360 taxonomy, and it is a natural hook for scroll-driven image morphing between categories.
+- Single rates page as the destination for every CTA (Hurley model), with deposit or full session fee to hold a date, plus a free consultation option for weddings and graduations (common in senior sites).
+- Messaging-first enquiry for the Chinese-speaking market: add LINE and/or WeChat QR as well as email and a short form, since the Taiwanese example sells through a LINE Official Account. Not verified for mainland platforms beyond that one example.
+- Name the retoucher on the page (Larkin credits his retoucher), which suits JJ Studio's Chinese portrait retoucher as a credibility and 'ordinary becomes astonishing' story. Get the retoucher's consent first.
+- Keep homepage copy to a headline, a one-sentence subhead and one or two short lines per service (Hurley level), and move detail to linked pages. All strings in one external JSON/i18n file keyed per language so zh and en stay in sync.
+
+## Named examples
+
+- Peter Hurley, https://peterhurley.com : best-in-class headshot conversion. One promise headline, three stacked services, every CTA to one transparent rates page, session fee + per-image model.
+- German Larkin, https://www.germanlarkin.com : extreme restraint. A one-link credentials page that proves status through magazine credits and a brand list, and credits the retoucher by name.
+- Tom Tomeij, https://www.tomtomeij.nl/en/best-wedding-photographer-in-the-world/ : award-led, heavy-text, consultation-form enquiry. A cautionary example of essay-style self-promotion and mixed-language menus.
+- Moon Wedding / 貳月婚紗, https://page.line.me/moonwedding/showcase/475281505877607 : Taiwanese itemised tiers, Plan A-E, NT$30,000-88,000, with a clear shoot-content vs deliverables split.
+- PRO360 Taiwan, https://www.pro360.com.tw/guide/popular_wedding_photography_styles : not a studio, but the clearest public taxonomy of Taiwanese wedding style categories and price tiers (https://www.pro360.com.tw/price/wedding_photography).
+- Jose Villa, https://www.josevilla.com/ : cited as the fine-art romantic benchmark (soft luminous light). The site was not fetchable here, so I cannot report on its structure.
+- Juniper + Jade senior pricing guide, https://new.express.adobe.com/webpage/XmMu1w40ckoC8 and Alison Marie Photography senior page, https://new.express.adobe.com/webpage/Ef2ZlnFWxuQ1N : real senior-portrait pricing pages (session fee + product minimum). Useful as a baseline of what JJ Studio's graduation section must beat.
+
+## Recommendations for JJ Studio
+
+- Adopt Hurley's conversion skeleton: a one-line promise, three clearly separated services (graduation, wedding, headshots/social portraits), a persistent 'Pricing' link, and one rates page that every CTA points to. Keep prices visible, since both Hurley and the Taiwanese packages show that visible pricing is normal in these markets.
+- Present Jake as a person through one credible, specific About block: a real portrait of him working, his 15+ years, and a few sentences on how he directs nervous subjects, not a list of gear. Hurley sells his skill at drawing out expressions; JJ Studio's charisma angle should do the same with his own voice. Add short, genuine client quotes only if they are real.
+- Borrow the Taiwanese itemised tier format for weddings and graduations, but cut repetition. Show what is included in hours, looks, retouched photos and delivery, and publish a 'from' price and clear tiers. Do not copy NT$ figures into the build; validate JJ Studio's own market first.
+- Organise portfolio by look as well as by service, so the exploded-view and category-morph animation can slide a single subject between graduation, wedding and headshot treatments, which also shows the 'ordinary turned astonishing' skill.
+- Treat the East Asian bridal convention as an aesthetic input, not a template: Korean-style clean backdrops, soft natural light, unposed interaction and low-saturation film tones read as current and elegant, and fit a restrained, non-gimmicky brief. Chinese vintage and fairy-tale court looks are real categories but would drift away from the editorial taste target.
+- Show less, curate harder: Larkin proves a top-tier site can be one page of credits. For JJ Studio, use a short curated set per category (single-digit to low double-digit images) with full-bleed frames, not endless grids.
+- Give enquiry two routes: a short form (date, service, location, one free-text line) and a messaging contact (LINE/WeChat for the Chinese-speaking audience, email for English), plus a stated reply time.
+- Do a second research pass before design lock: fetch the live sites of a few more named studios (the Taiwanese brands and several graduation specialists) because this pass could not verify them.
+
+## Pitfalls
+
+- Essay-style hero copy and award-name-dropping (Tomeij) bury the images and make the page read as SEO, not taste. Also avoid mixed-language menus and mixed 'I'/'we' voice, which blur who will actually shoot.
+- Unverifiable or inconsistent claims (Tomeij's header says 100+ reviews while the Google widget showed 78). Any JJ Studio claim, such as years of experience, counts or reviews, must be exact and checkable.
+- Template-looking graduation sites are the default in that category. A senior page that looks like a builder template will undercut the 'genuine taste' goal.
+- Hiding all pricing and offering only an email (Larkin) works at celebrity level but would hurt conversion for a studio without that fame. Hurley-style transparency is safer.
+- Dense, repetitive package cards (Moon Wedding) force the reader to compare cards line by line. Highlight differences only.
+- Do not assume Taiwan equals mainland China. LINE is a Taiwan channel, and the style trends cited from the mainland come from one Bilibili travel-shoot post. Check which platforms JJ Studio's actual clients use.
+- Style articles and pricing guides here are from marketplaces, blogs and a 2018 article, so treat figures and trends as indicative, not current market data. Several price and ranking claims came from commercial roundup sites with an interest in the products they list.
+- Heavy fixed-style taxonomies (twelve named looks) can make a small studio look generic. Offer a few signature looks, not a menu of every trend.
+
+## Sources
+
+- https://peterhurley.com
+- https://peterhurley.com/rates
+- https://www.germanlarkin.com
+- https://www.tomtomeij.nl/en/best-wedding-photographer-in-the-world/
+- https://page.line.me/moonwedding/showcase/475281505877607
+- https://www.pro360.com.tw/guide/popular_wedding_photography_styles
+- https://www.pro360.com.tw/price/wedding_photography
+- https://www.aluxe.com/sg-en/blog/wedding-photography-price-guide/
+- https://www.bella.tw/articles/trends/16579
+- https://www.bilibili.com/opus/1175030806548054034
+- https://www.beart-presets.com/blog/best-wedding-photographers
+- https://121clicks.com/inspirations/best-wedding-photographer-portfolios/
+- https://new.express.adobe.com/webpage/XmMu1w40ckoC8
+- https://new.express.adobe.com/webpage/Ef2ZlnFWxuQ1N
+- https://www.josevilla.com/

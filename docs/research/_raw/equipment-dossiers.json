@@ -1,0 +1,1360 @@
+[
+  {
+    "gear": {
+      "item": "Canon EOS R5",
+      "confirmed_model": "Canon EOS R5 (original, 2020). Successor: Canon EOS R5 Mark II (2024)",
+      "category": "Full-frame mirrorless camera body (primary camera)",
+      "what_it_is": "The EOS R5 is Canon's high-resolution full-frame mirrorless camera, built around a 45-megapixel sensor and the RF lens mount. It pairs very fine detail with fast, reliable autofocus and built-in image stabilisation. Canon positions it as an advanced, pro-level body, and it was announced alongside the R6 in July 2020.",
+      "why_pros_use_it": "It gives large, detailed files that crop and print well, which suits wedding albums, large portrait prints and group graduation shots. Eye-tracking autofocus keeps faces sharp as people move. Two card slots let a working photographer record a backup copy of a once-only event. The body is weather sealed, which matters at outdoor ceremonies and campus shoots. The stabilisation helps with slower shutter speeds in dim venues.",
+      "key_capabilities": [
+        "45-megapixel full-frame sensor for very detailed stills",
+        "Dual Pixel autofocus with human and animal detection, covering the whole frame (per DPReview)",
+        "5-axis in-body image stabilisation that works with any RF lens, and with older EF lenses on the adapter",
+        "Two card slots (one CFexpress, one SD) so every frame can be backed up as it is shot",
+        "Weather-sealed body, rated by DPReview to roughly the standard of the 5D Mark IV",
+        "Up to 12 fps with the mechanical shutter and up to 20 fps with the electronic shutter",
+        "8K RAW internal video, a first for a full-frame mirrorless camera at launch (video is a side feature for a stills studio)"
+      ],
+      "signature_specs": [
+        "About 45 megapixels, 36 x 24 mm full-frame CMOS sensor (Canon UK spec page)",
+        "In-body stabilisation rated up to 8 stops with compatible lenses (Canon UK spec page)",
+        "Card slots: 1x CFexpress Type B plus 1x SD UHS-II (Canon UK spec page)",
+        "Burst: 12 fps mechanical, 20 fps electronic (DPReview; Canon press release)",
+        "Weight about 650 g body only, about 738 g with card and battery (Canon UK spec page)",
+        "Dimensions 138.5 x 97.5 x 88 mm, W x H x D (Canon UK spec page)"
+      ],
+      "role_in_studio": "The high-resolution main body for controlled work: headshots, professional portraits, graduation portraits and anything that will be printed large or cropped. The 45 MP files hold skin texture and fabric detail under strobe lighting. Tethering and flash sync work as expected, but I did not verify the sync speed, so no number is given.",
+      "role_in_field": "Primary wedding and on-location body. The weather sealing, dual card backup, stabilisation and eye-tracking autofocus are the features that matter during ceremonies, outdoor portraits and graduation days. The R6 Mark II would likely serve as the second body, probably with a different lens. That pairing is my inference, not something the photographer said.",
+      "pairs_with": [
+        "Canon EOS R6 Mark II: second body, same RF mount, so lenses and flashes swap freely. Typically one body carries a wide lens and one a telephoto, with the R6 II being lower resolution but faster in low light.",
+        "Canon 24-70mm f/2.8, 70-200mm f/2.8 and 85mm f/2.0: the main lenses. The photographer did not say whether these are RF or EF versions. EF versions work on an EF-to-RF adapter, and the R5's in-body stabilisation then covers them.",
+        "Three speedlights: portable flash for receptions and outdoor fill. They fit the R5's hot shoe. Compatibility with the Canon system was not verified for specific models.",
+        "Studio strobes and softboxes: the lighting for controlled portrait work, triggered from the camera.",
+        "Adobe Lightroom: where the R5's raw files are colour graded. This is general workflow, not a specific R5 feature."
+      ],
+      "synergy_notes": "The R5 and R6 Mark II share the same lens mount, menus and battery family, so a photographer can switch between them mid-event without relearning controls. The R5's 45 MP gives the detail for crops and large prints, while the R6 II's 24 MP, 40 fps electronic shutter and generally cleaner high-ISO performance (24.2 MP and 40 fps per Canon) cover fast action and dim rooms. Together they let one photographer cover a wedding with two focal lengths ready, and each body writes a backup to two cards. The R5's high-resolution files also give Lightroom and the portrait retouching app more detail to work with.",
+      "visual_description_for_illustration": "Body-only view of a professional full-frame mirrorless camera, approximately 138.5 mm wide, 97.5 mm tall and 88 mm deep (Canon spec). Matte black body with a fine-textured black rubberised grip on the front right, deep and sculpted for a right hand. There is a centred pentaprism-style hump on top that houses the electronic viewfinder and hot shoe. The front has a large silver-ringed RF lens mount at the centre, roughly 54 mm throat diameter, with a small red dot index on the mount. Top plate, left to right as seen from behind: a mode dial on the left shoulder, then the central EVF hump; on the right shoulder (from the shooter's view) there is a small monochrome top LCD info panel (the R5 has one, and the R6 II does not), with a shutter button with a surrounding on/off switch ring, a dial next to it, and a few small buttons for movie record, ISO and so on. The rear has a fully articulating (vari-angle) touchscreen LCD, a joystick multi-controller at the thumb position, a large rear dial, an AF-ON button, and a card door on the right side of the body (the grip side) hiding the two card slots. Left side holds a rubber-covered port cluster for HDMI, USB-C, headphone and microphone jacks. Bottom is a flat plate with a tripod socket and a battery door. The camera body is slightly taller and squarer than a compact mirrorless, with a chunky DSLR-like silhouette and a large EVF eyecup that protrudes from the rear. Details not confirmed by my sources: exact finish, button labels and the precise top-panel layout, so confirm against official product photos before final drawing.",
+      "exploded_parts": [
+        "Detachable RF lens (not part of the body, shown separate)",
+        "Body cap or RF mount ring with contacts",
+        "Front grip shell with rubberised covering",
+        "Top plate with mode dial, shutter button, control dials and top LCD",
+        "Electronic viewfinder (EVF) module with eyecup",
+        "Rear articulating touchscreen LCD on its hinge",
+        "Weather-sealed chassis frame (main structural shell)",
+        "Image sensor unit: 45 MP full-frame sensor on the 5-axis stabilisation platform",
+        "Mechanical shutter unit",
+        "Main circuit board and image processor",
+        "Dual card bay: CFexpress Type B slot and SD UHS-II slot behind the side door",
+        "Side port cluster (HDMI, USB-C, audio) with rubber covers",
+        "Rechargeable battery and bottom battery door"
+      ],
+      "tier": "Professional. It is Canon's flagship-class full-frame mirrorless body for working photographers, with dual card slots, weather sealing, and a street price of about USD 3,399 for the body per TechRadar's review page (price is dated and may have changed).",
+      "one_line_for_website": "A 45-megapixel full-frame camera with eye-tracking focus and two memory cards recording every frame, so the moments you only get once are sharp and safely backed up.",
+      "uncertainties": [
+        "Which generation Jake means is an inference, not confirmed. The dictation says only 'R5', so original R5 (2020) is the primary answer and the R5 Mark II (announced 17 July 2024) is the alternative. Evidence for the original: the kit's other body is the R6 Mark II (announced 2 November 2022), and a photographer with 15+ years who bought an R6 II in 2023 would plausibly already have had an R5 from 2020. The R5 II would more commonly be described as 'R5 Mark II' or 'R5 II' when dictated, and he said 'R6 II' for the other body, which hints he would have said 'R5 II' too. This is circumstantial and the studio should confirm it. The R5 Mark II was not purchased alongside the R6 II as a matched pair on any evidence I found.",
+        "R5 Mark II differences found in search: stacked BSI sensor, readout about 1/160 s versus about 1/60 s on the original, eye-control AF, 8K raw at 60p, body price USD 4,299 (PetaPixel, Digital Camera World, DPReview). It also keeps about 45 MP.",
+        "The R5 Mark II keeps the 45 MP resolution, so a client-facing sentence about 45 MP is true for both generations. Only claims about overheating, readout and eye-control differ.",
+        "The 8-stop IBIS figure is Canon's rating with compatible lens combinations. Real-world results depend on the lens.",
+        "Autofocus point count not confirmed: one review listed 5,940 positions and I could not corroborate it, so it is omitted. 1,053 points did not appear in any source and is not used.",
+        "Magnesium alloy body material was not confirmed in my results, so it is not claimed. The 5.76 million dot EVF resolution was not confirmed either, and the top LCD panel, joystick and port layout in the visual description come from general knowledge and not from the retrieved sources.",
+        "Overheating: Engadget reports the original R5 can still overheat in long video sessions. This affects video, not stills, so it is not a concern for the studio's work. It is worth mentioning internally but not on the website.",
+        "Whether the lenses are RF or EF mount is unknown, and so is the lens-to-body assignment between the R5 and R6 II.",
+        "Battery life (CIPA) figure and exact flash sync speed were not retrieved, so they are omitted. The Canon Europe spec page returned HTTP 403 for direct fetch, so figures come from search snippets of Canon UK pages."
+      ],
+      "sources": [
+        "https://www.canon.co.uk/cameras/eos-r5/specifications/",
+        "https://www.canon.co.uk/press-centre/press-releases/2020/07/canon-eos-r5-r6-unrivalled-performance-endless-creativity/",
+        "https://www.dpreview.com/reviews/canon-eos-r5-initial-review",
+        "https://www.imaging-resource.com/PRODS/canon-eos-r5/canon-eos-r5A.HTM",
+        "https://www.techradar.com/news/canon-eos-r5",
+        "https://www.engadget.com/canon-eos-r5-review-150038797.html",
+        "https://www.creativebloq.com/reviews/canon-eos-r5",
+        "https://petapixel.com/2024/07/17/the-new-canon-eos-r5-mark-ii-aims-to-be-canons-best-hybrid-camera",
+        "https://www.dpreview.com/reviews/9424781723/2",
+        "https://asia.canon/en/consumer/eos-r5-mark-ii-imagine-bigger-things/news",
+        "https://www.canon-europe.com/press-centre/press-releases/2022/11/never-compromise-your-creativity-master-stills-and-motion-with-the-high-speed-eos-r6-mark-ii/",
+        "https://petapixel.com/2022/11/01/canon-eos-r6-mark-ii-24-2mp-40fps-shooting-and-improved-autofocus"
+      ]
+    },
+    "check": {
+      "item": "Canon EOS R5",
+      "corrections": [
+        "Mode dial: the dossier places a mode dial on the left shoulder. The original R5 has no mode dial. It uses a MODE button beside the top LCD on the right shoulder, and the left shoulder is plain. The dossier appears to have borrowed the R6 and R6 II layout. This is the main illustration error. Source: Canon spec/product pages and DPReview review (general knowledge, not confirmed by my searches).",
+        "Tier wording: 'flagship-class' is inaccurate. Canon's flagship is the EOS R3 (and later R1). The R5 is a high-resolution professional or advanced body. Use 'professional' or 'high-end'.",
+        "Price: USD 3,399 is not the launch price (USD 3,899 body at July 2020 launch). 3,399 was a later reduced street price. I did not confirm the TechRadar attribution. Drop the price from the website or date it.",
+        "Weight: Canon sources conflict. One Canon UK page gives about 650 g body only, and another listing shows 670 g. The 738 g figure (with battery and card) is consistent. Quote only the 738 g figure with battery and card, or say 'about 650-670 g body only'.",
+        "Claim 'a first for a full-frame mirrorless camera at launch' for 8K RAW should be narrowed. Canon's wording is a first for Canon full-frame mirrorless (uncropped 8K, up to 29.97 fps). DPReview says first 'consumer-level' camera with 8K RAW. Not safe as an industry-wide first.",
+        "Burst: 12 fps mechanical applies with RF lenses (and some EF lenses) and 20 fps electronic applies with AF/AE tracking on some RF/EF lenses wide open. State as 'up to', as already done."
+      ],
+      "unsupported_claims": [
+        "Announcement in July 2020 alongside the R6: not returned in my searches (I recall 9 July 2020, but it is unconfirmed here).",
+        "Top LCD info panel on the R5: Imaging Resource supports that the R5 has a top-deck panel and the R6 II does not, but the layout details (placement, buttons) are unverified.",
+        "Fully articulating vari-angle touchscreen: not confirmed in my searches (I believe it is correct).",
+        "Joystick, rear dial, AF-ON placement, side port cluster layout, card door on grip side, bottom battery door: not confirmed by retrieved sources.",
+        "RF mount throat diameter of roughly 54 mm: not confirmed (it is the standard RF mount figure, not R5-specific).",
+        "'Matte black body', 'fine-textured rubberised grip', 'silver-ringed mount', 'red dot index': not confirmed. The red dot is standard on RF mounts, but the silver ring is doubtful and should be checked against product photos.",
+        "Weather sealing 'roughly 5D Mark IV standard' per DPReview: supported by DPReview (claimed).",
+        "Eye-tracking AF covering the whole frame and human and animal detection: not directly confirmed in my searches.",
+        "IBIS working with EF lenses via adapter, and 8-stop figure: 8 stops confirmed as Canon's rating with compatible lenses (in-body IS combined with lens IS). The EF adapter claim is not confirmed here.",
+        "R5 Mark II details (readout, 8K raw 60p, USD 4,299, eye-control AF) and R6 II announcement date of 2 November 2022: not rechecked in my searches.",
+        "Shared battery family and menus between R5 and R6 II: not confirmed.",
+        "Flash sync speed: correctly omitted."
+      ],
+      "illustration_accuracy": "Not accurate enough to draw from as written. The mode dial on the left shoulder is wrong for the R5, which has a MODE button on the right shoulder next to the top LCD and a bare left shoulder. Dimensions (138.5 x 97.5 x 88 mm), the dual-slot card door, the top LCD, the EVF hump with hot shoe, the red dot index, and the grip-side card door are plausible. The vari-angle screen, joystick, port cluster and finish should be checked against official Canon product photos before illustration. Also note the description mixes up width/height/depth ordering and that 88 mm is depth without lens. Remove the 'chunky DSLR-like' and silver-ring claims unless photos confirm.",
+      "corrected_one_liner": "A 45-megapixel full-frame camera with fast eye-detection autofocus and two card slots, so every frame is backed up as it is shot.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. Core specs (45 MP, dual CFexpress Type B plus SD UHS-II, 8-stop IBIS, 12 and 20 fps, 138.5 x 97.5 x 88 mm, 738 g with battery) are confirmed from Canon pages. The mode dial error, the flagship wording and the price are flagged from search results combined with general knowledge. Several physical details could not be verified."
+    }
+  },
+  {
+    "gear": {
+      "item": "Canon EOS R6 Mark II",
+      "confirmed_model": "Canon EOS R6 Mark II",
+      "category": "Full-frame mirrorless camera body",
+      "what_it_is": "A full-frame mirrorless camera from Canon's RF-mount line, announced in November 2022 and launched at a US list price of $2,499. It pairs a 24.2-megapixel sensor with fast, subject-aware autofocus. It is built as a hybrid stills and video body for people who shoot in changing conditions.",
+      "why_pros_use_it": "It handles dim venues and fast action with reliable autofocus, and its stabilised sensor lets a photographer shoot sharp frames at slow shutter speeds. It has the same RF lens mount and the same Canon colour look as the R5, so files from both bodies match. Dual card slots let it record backups as it shoots. Reviewers describe its eye detection on people as dependable even in low light. At 24.2MP the files stay lighter than the R5's, which helps with long wedding days.",
+      "key_capabilities": [
+        "Fast subject-tracking autofocus that recognises people, animals and vehicles (Dual Pixel CMOS AF II, 1053 AF points per B&H)",
+        "Autofocus that keeps working in very dim light, down to -6.5EV",
+        "Burst shooting up to 40 frames per second with the electronic shutter, and 12 fps mechanical",
+        "In-body sensor-shift stabilisation, rated by Canon at up to 8 stops of correction",
+        "Two SD card slots (UHS-II) for backup or overflow recording",
+        "DIGIC X processor"
+      ],
+      "signature_specs": [
+        "24.2-megapixel full-frame sensor",
+        "Up to 40 fps electronic shutter, 12 fps mechanical shutter",
+        "Autofocus sensitivity down to -6.5EV",
+        "Up to 8 stops of in-body stabilisation (Canon's claim)",
+        "Dual SD UHS-II card slots",
+        "About 138.4 x 98.4 x 88.4 mm; roughly 670 g with battery and card"
+      ],
+      "role_in_studio": "A second body in the studio. It carries a different focal length so Jake can switch between, say, the 85mm and the 24-70mm without swapping lenses mid-session. It also works as a backup if the main body has a problem, and its fast autofocus suits headshot sessions where the subject is moving or talking.",
+      "role_in_field": "This is where it matters most. At weddings and graduations it is the second body, usually with a different lens (for example a 70-200mm on the R5 and a 24-70mm on the R6 II), so no key moment is missed while lenses change. Its low-light autofocus and stabilisation cover dim reception halls, ceremonies and evening portraits. The dual card slots add protection for one-chance events.",
+      "pairs_with": [
+        "Canon EOS R5: the two bodies are used together so two focal lengths are always ready, and one covers for the other if it fails",
+        "Canon 24-70mm f/2.8, 70-200mm f/2.8 and 85mm f/2.0 lenses: the RF-mount lenses mount directly, and any lens can go on either body",
+        "Speedlights and studio strobes: used for flash portraits, with the R6 II's burst rate and autofocus helping at fast-moving events",
+        "Adobe Lightroom: files from both bodies share the same Canon colour, which speeds up batch editing"
+      ],
+      "synergy_notes": "The R5 and R6 Mark II share a lens mount and a colour style, so two cameras with two lenses give two framings at once without the editing work of mismatched files. The R5 brings the higher-resolution detail for prints, while the R6 II brings speed and low-light strength, so the pair covers most situations a wedding or graduation can present. If one body or card fails, the other has already been recording.",
+      "visual_description_for_illustration": "Compact mirrorless body, about 138.4 mm wide, 98.4 mm tall and 88.4 mm deep including the grip. Matte black finish throughout, with a textured black rubberised grip on the right side. A raised pentaprism-style hump sits in the centre top and houses the electronic viewfinder, with an eyecup at the rear. The mount is a wide RF bayonet with a silver-toned ring visible on the lens side and no mirror box. A mode dial is on the top left, with a small shoulder display and shutter button, a front control dial and a record/on-off switch on the right. A rear touch screen on a side-hinged vari-angle mount flips out to the left. The thumb joystick and rear dial sit on the right rear. Canon logo upper left on the front, with \"EOS R6 Mark II\" lettering on the front right. Accessory hot shoe on top of the viewfinder hump. Details beyond size are from general knowledge, not confirmed by a page I opened this session, so check against a product photo before final drawing.",
+      "exploded_parts": [
+        "Lens mount (RF bayonet) and body cap",
+        "Full-frame 24.2MP sensor on the in-body stabilisation unit",
+        "DIGIC X processor and main circuit board",
+        "Magnesium-alloy chassis (not verified) with grip",
+        "Electronic viewfinder and eyecup",
+        "Vari-angle rear touch screen",
+        "Top controls: mode dial, shutter button, hot shoe",
+        "Battery compartment in the grip",
+        "Dual SD card slot door"
+      ],
+      "tier": "Professional-grade body at a prosumer price (around $2,499 at launch). Dual card slots, strong autofocus and a pro-level lens mount suit paid work, and it is a working second body for photographers who also carry a flagship.",
+      "one_line_for_website": "A fast, quiet-in-the-dark second camera that keeps a second lens ready and a second set of memory cards recording at every ceremony.",
+      "uncertainties": [
+        "ISO range, EVF specs, battery life and rear screen details were not confirmed in this research session, so they were left out.",
+        "Body weight differs by source: 588 g body only (PetaPixel) and 670 g to 680 g with battery and card (Digital Camera World, T3, Trusted Reviews).",
+        "The 8-stop stabilisation figure is Canon's claim, not an independent test, and real results depend on the lens.",
+        "Body colour and finish (matte black), the magnesium-alloy chassis and the exact control layout in the visual description come from general knowledge and were not confirmed by a page opened this session.",
+        "Reviewers say animal and bird eye detection is weaker than human eye detection, especially on dark fur or feathers (Digital Camera World).",
+        "The shell and parts in exploded_parts are an assumed grouping, not taken from a Canon teardown."
+      ],
+      "released": "November 2022 (announced 2 November 2022); US launch price $2,499 per PetaPixel",
+      "sources": [
+        "https://www.canon-europe.com/cameras/eos-r6-mark-ii/specifications/",
+        "https://www.canon.co.uk/cameras/eos-r6-mark-ii/specifications/",
+        "https://sg.canon/en/consumer/eos-r6-mark-ii-body/specification",
+        "https://petapixel.com/pixelmeter/canon-eos-r6-mark-ii/",
+        "https://www.bhphotovideo.com/c/product/1733214-REG/canon_5666c002_eos_r6_mark_ii.html",
+        "https://amateurphotographer.com/review/canon-eos-r6-mark-ii-review/",
+        "https://www.digitalcameraworld.com/reviews/canon-eos-r6-mark-ii-review",
+        "https://www.engadget.com/canon-eos-r-6-ii-review-an-excellent-hybrid-camera-with-few-flaws-140005140.html",
+        "https://www.t3.com/reviews/canon-eos-r6-mark-ii-review",
+        "https://www.trustedreviews.com/reviews/canon-eos-r6-mark-ii"
+      ]
+    },
+    "check": {
+      "item": "Canon EOS R6 Mark II",
+      "corrections": [
+        "Visual description error: 'a small shoulder display' on the right of the top plate is wrong. The R6 Mark II has no top LCD info panel (reviewers note this as a difference from the R5 and R3). Remove it. The top plate has a mode dial and a stills/video switch on the left, and a shutter button, front dial, ISO thumb dial and on/off/lock switch on the right (Imaging Resource, Tom's Guide, B&H).",
+        "Visual description omission: the ISO dial on the top plate and the multi-function hot shoe (extra pins) are missing. The dossier also does not mention the 3.0-inch, 1.62M-dot touchscreen.",
+        "Weight: the dossier gives 'roughly 670 g with battery and card'. Canon Australia lists 670 g and PetaPixel lists 680 g for that configuration. The body alone is 588 g (Canon UK, PetaPixel). Say '588 g body only' or 'about 670 g with battery and card'.",
+        "Dimensions 138.4 x 98.4 x 88.4 mm: confirmed by Canon regional pages (excluding protrusions). The phrase 'including the grip' is acceptable, but the figures exclude protrusions.",
+        "US price: the launch price is $2,499 (body only), though one retailer rounds it to $2,500. Sourcing it to PetaPixel alone is weak, so cite Canon USA's newsroom (2 Nov 2022) instead."
+      ],
+      "unsupported_claims": [
+        "-6.5EV AF low-light limit: not confirmed by the search results. I recall Canon rating it at -6.5EV with an f/1.2 lens, but I could not verify that this session. If kept, add the condition 'with an f/1.2 lens'.",
+        "1,053 AF points per B&H: not confirmed in the search results. Canon's wording is 'up to 1,053 AF zones'. Prefer 'zones'.",
+        "'Reviewers describe its eye detection on people as dependable even in low light': no source was confirmed for this.",
+        "Magnesium-alloy chassis: the dossier itself flags this as unverified, and I did not confirm it either.",
+        "Silver-toned ring on the RF mount: not confirmed against a photo. The RF mount's metal ring is plausibly visible, but check a photo before drawing.",
+        "Canon logo upper left and 'EOS R6 Mark II' lettering on the front right: not confirmed. Check a product photo.",
+        "Record button placement and 'record/on-off switch on the right': the on/off/lock switch is on the right, and the record button is separate. Unconfirmed layout detail.",
+        "'Same Canon colour look as the R5 so files match': a plausible general claim but not sourced. Keep it soft.",
+        "8-stop IBIS: Canon's claim (UK press release) and PetaPixel supports it, but it depends on the lens. Label it as Canon's rating.",
+        "Exploded-parts grouping: assumed, not taken from a teardown. This is fine for an illustration but should not be presented as factual.",
+        "Dual SD UHS-II slots and DIGIC X: standard published specs. I did not re-confirm them in this session's searches."
+      ],
+      "illustration_accuracy": "Not safe to draw from as written. Body proportions, mount, EVF hump, vari-angle screen and rear joystick and dial are right. The top plate is wrong: it has no shoulder display, and it is missing the ISO dial and the multi-function hot shoe. The mode dial and stills/video switch are on the left. The logo, lettering and mount-ring details are unverified. Check these against a Canon product photo before drawing.",
+      "corrected_one_liner": "A second camera body that keeps a different lens ready and records to two memory cards at weddings and graduations, with autofocus that works in dim venues.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. The core specs (24.2MP, 40/12 fps, 8-stop IBIS claim, dimensions, 588 g and 670 g weights, Nov 2022 announcement, $2,499) were confirmed by searches. The AF figures, the low-light eye-detection claim and the visual details were not confirmed."
+    }
+  },
+  {
+    "gear": {
+      "item": "Canon RF 24-70mm f/2.8L IS USM",
+      "confirmed_model": "Canon RF24-70mm F2.8 L IS USM",
+      "category": "Standard zoom lens, Canon RF mount (full-frame mirrorless), L-series",
+      "what_it_is": "A professional standard zoom lens for Canon's full-frame RF mirrorless system, covering wide-angle 24mm through short-telephoto 70mm at a fixed f/2.8 aperture. It carries Canon's L-series designation and built-in optical image stabilisation. It fits both the EOS R5 and EOS R6 Mark II in this kit.",
+      "why_pros_use_it": "One lens covers wide environmental shots, half-length portraits and tight head-and-shoulders framing, so a photographer doesn't change lenses mid-ceremony. The constant f/2.8 aperture keeps exposure steady across the zoom and works in dim venues. The stabilisation helps with hand-held shooting at slower shutter speeds. This is the most-used lens at weddings and events, which is common industry practice but is not stated on a Canon page I checked.",
+      "key_capabilities": [
+        "Constant f/2.8 aperture across the full 24-70mm range",
+        "Built-in optical image stabilisation (Canon rates about 5 stops, CIPA, tested on EOS R at 70mm)",
+        "L-series professional optics",
+        "Customisable control ring near the front of the barrel (Canon Latin America says it can be programmed for exposure settings)",
+        "Close focusing down to about 21cm at the wide end",
+        "Fluorine coatings on front and rear elements and weather sealing, per Canon Australia's page (one retail spec table lists sealing as none; Canon's claim is the better-supported one)"
+      ],
+      "signature_specs": [
+        "Focal length 24-70mm, constant f/2.8",
+        "Image stabilisation: about 5 stops (CIPA, EOS R at 70mm)",
+        "21 elements in 15 groups",
+        "9 aperture blades; minimum aperture f/22",
+        "Closest focus about 0.21m at the wide end; max magnification about 0.3x at 32mm",
+        "Weight about 900g; about 88.5mm max diameter x 125.7mm length (Canon figures); 82mm filter thread",
+        "Marketed September 2019"
+      ],
+      "role_in_studio": "The flexible workhorse for headshots and portraits. At about 50-70mm it frames flatteringly for faces, and at 24-35mm it covers full-length and group graduation shots in a small space. It lets Jake change composition without moving lights or changing lenses.",
+      "role_in_field": "The primary lens on location. At weddings and events it covers the ceremony, couple portraits, group shots and venue details. For graduation shoots it handles campus portraits and group photos. It is the default lens on the camera body through a long day.",
+      "pairs_with": [
+        "Canon EOS R5: high-resolution body that gets sharp, detailed results from the lens, with in-body stabilisation working alongside the lens stabilisation",
+        "Canon EOS R6 II: the second body, a lower-light-friendly option, so one body can carry this lens and the other the 70-200mm",
+        "Canon RF 70-200mm f/2.8: the telephoto partner, so the 24-70 and 70-200 together cover about 24-200mm with f/2.8 throughout",
+        "Canon 85mm f/2.0 prime: used when a softer background or a lighter setup is wanted",
+        "Speedlights and studio strobes: constant f/2.8 keeps exposure predictable as the zoom changes",
+        "Softboxes: wide, even light shaped for portraits at the lens's 50-70mm end"
+      ],
+      "synergy_notes": "With the R5 or R6 II, stabilisation in the lens and in the body combine, and Canon's autofocus keeps up with moving subjects at events. Paired with the 70-200mm on the second body, two bodies cover nearly every wedding moment with no lens changes. In the studio, the fixed f/2.8 aperture means flash power settings carry over as the zoom changes.",
+      "visual_description_for_illustration": "A stout, cylindrical zoom lens in matte black (satin black finish, typical of Canon L lenses). Based on Canon's figures, it is about 88.5mm in maximum diameter and about 125.7mm long, so it is nearly as wide as it is long and looks chunky rather than slender. The body is a single, mostly straight cylinder with a slight step down toward the front, ending in a large 82mm filter-thread front element with a recessed glass surface. Several rings sit along the barrel: a wide, finely ribbed rubber zoom ring, a narrower focus ring, and a separate control ring near the front, which has a knurled texture. A thin red ring circles the barrel near the front, which is the standard L-series marker (I did not find this described on a Canon page, so verify it against a photo). A white or silver lettering block shows 'RF24-70mm F2.8 L IS USM' on the barrel. The rear end has a stainless-steel RF mount with a ring of gold contact pins and a rear element that sits deep inside the mount. A switch panel on the left side of the barrel has small slider switches for autofocus/manual focus and image stabiliser on/off. A petal-shaped hood bayonets onto the front. It weighs about 900g.",
+      "exploded_parts": [
+        "Petal-shaped lens hood (bayonet)",
+        "Front element group and 82mm filter thread with fluorine coating",
+        "Front barrel with control ring and red L ring",
+        "Zoom ring and outer rubber grip",
+        "Focus ring with the focus motor and USM drive",
+        "Image stabiliser (IS) lens group and mid-barrel optics (21 elements in 15 groups overall)",
+        "Aperture diaphragm (9 blades)",
+        "Rear lens group",
+        "RF mount with electronic contacts"
+      ],
+      "tier": "Professional. It is Canon's L-series flagship standard zoom for the RF system, with constant f/2.8, stabilisation and sealed construction, priced and built for working photographers.",
+      "one_line_for_website": "One lens that covers wide scene-setting frames through intimate portraits, with a bright, constant f/2.8 aperture and built-in stabilisation, so no moment waits for a lens change.",
+      "uncertainties": [
+        "Red ring: the red L ring is Canon's standard L-series marker, but none of the pages I fetched described it, so verify against a product photo.",
+        "Zoom extension: I could not confirm whether the front barrel extends when zooming (I believe it does at the long end, but this is unverified). Check a review or product photo before drawing it.",
+        "Weather sealing: Canon Australia states the lens is sealed and has fluorine coatings, while PetaPixel's table lists sealing as none. Canon's claim is the better-supported one, but the degree of sealing (dust and water resistance) is not confirmed.",
+        "Dimensions: Canon's figure of 125.7mm length differs from The Digital Picture's measured ~133.2mm, probably from different measuring points, and the illustration's proportions are approximate.",
+        "Lens hood model name and the exact placement and layout of the switches and rings were not confirmed.",
+        "'Most-used lens at weddings' is industry convention and a claim from the brief, not something I confirmed from a source.",
+        "Image stabilisation: about 5 stops is Canon's own rating, measured on a specific body (EOS R) at 70mm. Pairing with the R5 or R6 II body stabilisation was not researched, so I have not stated combined stops."
+      ],
+      "sources": [
+        "https://global.canon/en/c-museum/product/rf485.html",
+        "https://www.canon.com.au/-/media/images/canon/products/rf-24-70m-f2-8l-is-usm/rf24-70-f2,-d-,8-l-is-usm-tech-sheet.ashx",
+        "https://www.canon.com.au/camera-lenses/rf-24-70mm-f2-8l-is-usm",
+        "https://asia.canon/en/business/rf24-70mm-f-2-8l-is-usm/specification",
+        "https://www.cla.canon.com/en/p/rf-24-70mm-f-2-8l-is-usm",
+        "https://www.the-digital-picture.com/Reviews/Lens-Specifications.aspx?Lens=1415",
+        "https://petapixel.com/pixelmeter/canon-rf-24-70mm-f2-8l-is-usm/",
+        "https://www.bhphotovideo.com/c/product/1502500-REG/canon_3680c002_rf_24_70mm_f_2_8_l.html"
+      ],
+      "released": "September 2019 (marketed, per Canon's global museum page)"
+    },
+    "check": {
+      "item": "Canon RF 24-70mm f/2.8L IS USM",
+      "corrections": [
+        "Release: Canon announced the lens on 28 August 2019, with availability in September 2019 (late September in the US, per Canon USA). The dossier's 'September 2019' is acceptable if worded 'announced August 2019, shipping September 2019'. 'Marketed September 2019' alone is slightly imprecise.",
+        "Model name: the official name is 'RF24-70mm F2.8 L IS USM'. The dossier's confirmed_model and item names are both fine.",
+        "Pairing: 'Canon 85mm f/2.0 prime' has no full model name. The RF-mount lens is the RF 85mm F2 Macro IS STM, which is not an L lens. Use the full name or drop it.",
+        "'L-series flagship standard zoom for the RF system' is a superlative I could not support. Canon's own wording is that it is the first f/2.8 standard zoom with up to 5 stops of IS. Say 'L-series standard zoom' instead.",
+        "Weather sealing: Canon says the mount, switch panel and rings are dust and weather resistant, with fluorine coatings on the front and rear elements. This supports the dossier's claim, but 'sealed' should be written as 'dust- and weather-resistant construction'. No water-resistance rating exists."
+      ],
+      "unsupported_claims": [
+        "Max magnification 0.3x at 32mm: I could not confirm this number from the sources I found. Ken Rockwell only says Canon specifies it at 32mm, without giving the figure.",
+        "Red ring on the barrel: no Canon page I found describes it. TechRadar says the L-series is recognised by a red ring, which suggests it is present, so confirm against a product photo before drawing it.",
+        "Zoom barrel extension: not confirmed. Check a product photo before illustrating the lens.",
+        "Order and placement of the zoom ring, focus ring and control ring: no source addressed it. The dossier's 'wide ribbed zoom ring, narrower focus ring, knurled control ring near the front' is unverified.",
+        "Switch panel contents (AF/MF and IS on/off only) and the left-side placement: not confirmed.",
+        "'Satin/matte black', 'white or silver lettering', 'gold contact pins' and 'stainless-steel mount': not confirmed from a source.",
+        "'Slight step down toward the front' of the barrel: not confirmed.",
+        "'Most-used lens at weddings and events': industry convention, with no source. Remove it or soften it.",
+        "R5 and R6 II stabilisation combining and autofocus 'keeps up with moving subjects': not researched. Treat these as marketing-style claims.",
+        "Dimension discrepancy: the Digital Picture's ~133.2mm figure was not checked. Canon's 88.5 x 125.7mm is confirmed.",
+        "'Constant f/2.8 means flash power settings carry over as the zoom changes': plausible, but no source checked it.",
+        "Minimum aperture f/22: not seen in my results. The Canon pages I found do not state it directly, so verify it."
+      ],
+      "illustration_accuracy": "Partly accurate. Confirmed: a chunky cylinder of about 88.5 x 125.7mm, 82mm filter thread, about 900g, an independent control ring near the front, and a petal hood. Not confirmed: the ring order, the red ring, the zoom extension, the switch layout, and the finish and colour details. Check these against a product photo, because the lens is often mistaken for the older RF 24-105 or RF 28-70 in drawings. If no photo is available, keep the illustration generic and leave out the unconfirmed details.",
+      "corrected_one_liner": "A standard zoom from wide 24mm to 70mm at a constant f/2.8, with built-in image stabilisation, so one lens covers scene-setting frames through portraits.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. The core numbers (24-70mm f/2.8, 21 elements in 15 groups, 9 blades, about 5 stops IS, 0.21m close focus, about 900g, 88.5 x 125.7mm, 82mm filter, 28 August 2019 announcement, September 2019 availability) are well supported by Canon sources. The physical details used for illustration are the weak part, and I could not confirm them in this pass."
+    }
+  },
+  {
+    "gear": {
+      "item": "Canon 70-200mm f/2.8 telephoto zoom",
+      "confirmed_model": "Canon RF70-200mm f/2.8L IS USM",
+      "category": "Lens - RF-mount professional telephoto zoom (L series)",
+      "what_it_is": "A professional 70-200mm telephoto zoom lens for Canon's RF mirrorless cameras, with a fixed f/2.8 maximum aperture across the whole zoom range and built-in image stabilisation. It is the RF-mount successor to the long-standing EF 70-200mm f/2.8L lenses, redesigned to be much shorter and lighter. The barrel is shortest at 70mm and extends as you zoom toward 200mm.",
+      "why_pros_use_it": "It is the standard working telephoto for portrait and event photographers: bright enough for dim venues, sharp wide open, and now light enough to carry and hand-hold all day on an R5 or R6 II. Compared with the older EF version it is far smaller in the bag and close-focuses to 0.7 m, with reviewers rating its optics equal to or slightly better than the EF Mark III.",
+      "key_capabilities": [
+        "Constant f/2.8 at every focal length, for low light and shallow depth of field",
+        "Optical image stabilisation rated at 5 stops by Canon (up to 8 stops reported when paired with R5/R6 in-body stabilisation, per Digital Camera World)",
+        "Telephoto compression and strong background separation for portraits",
+        "Reach for candid ceremony coverage from a distance without disturbing the moment",
+        "Quiet, smooth autofocus using two Nano USM motors with a floating focus system",
+        "Compact retracting barrel: about 27% shorter and 28% lighter than the EF 70-200mm f/2.8L IS III, per Canon Asia",
+        "Closest focus 0.7 m, with a focus limiter switch (2.5 m to infinity) and three stabilisation modes",
+        "Customisable control ring and a removable, rotating tripod collar"
+      ],
+      "signature_specs": [
+        "Focal length 70-200mm, constant f/2.8",
+        "Weight approx. 1,070 g (EF Mark III approx. 1,480 g)",
+        "Size 89.9 mm diameter x 146 mm length at its shortest (70mm)",
+        "Image stabilisation 5 stops (Canon rating)",
+        "Minimum focus distance 0.7 m, max magnification 0.23x",
+        "17 elements in 13 groups, 9 aperture blades, 77 mm filter thread"
+      ],
+      "role_in_studio": "Used for headshots and tight portraits. At 135-200mm it flattens facial features and separates the subject from the backdrop, and it lets the photographer work from a comfortable distance so the sitter relaxes. Pair with the strobes for sharp results at f/2.8-f/5.6, or with the continuous LED lights for catch-light and mood work.",
+      "role_in_field": "Core location lens for graduation and wedding work. It covers the ceremony from the aisle or back of the venue (candid reactions, vows, ring exchange, procession), and outdoors it gives creamy compressed backgrounds for graduation portraits and couple portraits. Stabilisation helps in dim churches and halls where flash is not allowed.",
+      "pairs_with": [
+        "Canon EOS R5 - native RF mount, no adapter; lens stabilisation works together with the body's in-body stabilisation for steadier handheld shots",
+        "Canon EOS R6 Mark II - same native RF pairing and combined stabilisation; the lighter body balances well with the compact lens for long ceremonies",
+        "Canon RF 24-70mm f/2.8 - the classic two-lens wedding pair, wide-to-normal plus telephoto, same f/2.8 aperture",
+        "Canon 85mm f/2.0 prime - overlapping portrait focal length; the zoom offers flexibility, the prime offers a lighter, more intimate option",
+        "Speedlights - on-camera or off-camera flash for fill during outdoor and ceremony work",
+        "Studio strobes with softboxes - sharp, controlled headshots at tight telephoto framing"
+      ],
+      "synergy_notes": "The 70-200mm gives the long reach and compression that the 24-70mm cannot, so together they cover almost everything at one aperture with no exposure changes between lenses. Combined with the R5 or R6 II's stabilisation and eye-detection autofocus, it can hold sharp, focused candid frames of a moving subject at a distance, something neither piece does on its own. Used with off-camera flash or strobes, the f/2.8 aperture gives a bright, shallow-focus portrait look while the light shapes the subject.",
+      "visual_description_for_illustration": "Long, slender cylindrical telephoto zoom, roughly 90 mm in diameter and 146 mm long when retracted at 70mm (extends noticeably when zoomed to 200mm, to roughly the length of the old EF version, about 199 mm; exact extended length not confirmed). Canon L-series styling: a white-finish barrel with the signature red ring near the front, which is standard for L lenses but was not explicitly confirmed in the sources found. Front end carries a 77 mm filter thread and a white cylindrical hood with a small window for adjusting a polariser (reviewers describe the hood as white and cylindrical, not petal-shaped). The telescoping barrel is a smooth cylinder that slides out from the main body when zooming. Rear of the lens (RF mount end) has the focus ring closest to the camera, narrow, with an additional customisable control ring right beside it, then the wider zoom ring further forward. A bank of four switches sits on the side of the barrel (including a focus limiter and three IS modes, plus the zoom-lock switch at the retracted position). A removable, rotating tripod collar ring sits around the barrel's middle, with a small foot. Mount end has the RF-mount with its red index dot and gold-contact area. Overall the lens is noticeably stubbier than the traditional EF 70-200, about three-quarters of its retracted length.",
+      "exploded_parts": [
+        "Lens hood (white cylindrical, with polariser window)",
+        "Front filter ring and front lens group (77 mm thread)",
+        "Extending outer barrel / zoom assembly with zoom ring",
+        "Image stabilisation lens group and optical middle groups (17 elements in 13 groups)",
+        "Dual Nano USM focus motors and floating focus groups",
+        "Control ring and focus ring (by-wire) near the mount",
+        "Side switch panel (focus limiter, IS modes, zoom lock)",
+        "Removable rotating tripod collar",
+        "Rear lens group and RF mount with electronic contacts"
+      ],
+      "tier": "professional - Canon L-series, f/2.8 constant-aperture flagship telephoto zoom used as a core wedding and portrait lens",
+      "one_line_for_website": "A fast, stabilised telephoto zoom that lets us photograph your ceremony from a respectful distance and render portraits with soft, flattering backgrounds.",
+      "uncertainties": [
+        "Correction to the brief: the RF lens is compact because its barrel retracts to 146 mm at 70mm and extends as you zoom to 200mm, not because it keeps a fixed small size. Canon states about 27% shorter and 28% lighter than the EF 70-200mm f/2.8L IS III; the RF is not an internal-zoom design.",
+        "Exact extended length at 200mm was not found; reviewers say it roughly matches the EF Mark III (around 199 mm per Dustin Abbott), so treat the figure as approximate.",
+        "Body colour (white) and red ring were not explicitly confirmed in the sources found; they are standard for Canon L lenses and one review calls the hood white.",
+        "Release date: Canon museum listing says marketed November 2019; Cameralabs says announced October 2019. A newer RF70-200mm f/2.8L IS USM Z variant (with power zoom for video) also exists; the dictation most likely refers to the original non-Z lens, but the photographer should confirm which one they own.",
+        "The RF 70-200 f/2.8L is not compatible with Canon's RF teleconverters, per Space.com; irrelevant for this kit but worth knowing.",
+        "The 8-stop combined stabilisation figure comes from Digital Camera World and applies to R5/R6 (original); R6 Mark II combined figure not verified.",
+        "Lens hood model number not confirmed (a search suggested ET-83F WIII, not verified)."
+      ],
+      "sources": [
+        "https://www.canon-europe.com/lenses/rf-70-200mm-f2-8l-is-usm-lens/",
+        "https://www.canon.co.uk/lenses/rf-70-200mm-f2-8l-is-usm-lens/specifications/",
+        "https://global.canon/en/c-museum/product/rf486.html",
+        "https://asia.canon/en/campaign/rf-lens-world/the-advantages-of-rf-lenses/rf70-200mm-f-2-8l-is-usm",
+        "https://www.cameralabs.com/canon-rf-70-200mm-f2-8l-is-usm-review/",
+        "https://www.digitalcameraworld.com/reviews/canon-rf-70-200mm-f28l-is-usm-review",
+        "https://www.space.com/canon-rf-70-200-f28-review",
+        "https://dustinabbott.net/2020/11/canon-rf-70-200mm-f2-8l-is-review"
+      ]
+    },
+    "check": {
+      "item": "Canon RF 70-200mm f/2.8L IS USM",
+      "corrections": [
+        "Model name and the headline specs check out against Canon pages: 1070 g, 89.9 x 146 mm at its shortest, 77 mm filter, 17 elements in 13 groups, 9 blades, and 27% shorter / 28% lighter than the EF 70-200 f/2.8L IS III (Canon Asia). Announced 24 Oct 2019 (Canon USA press release), marketed Nov 2019 (Canon museum). The dossier lists announce and marketing dates as conflicting, but both are right: announced October, on sale November. Use 2019.",
+        "Hood: Amateur Photographer says it ships with the ET-83F hood. The dossier's 'ET-83F WIII' guess is not the confirmed name. Use ET-83F, or leave the model number out.",
+        "The dossier's illustration description says the focus ring is nearest the mount, with the control ring beside it and the zoom ring further forward. No source supports that ring order, and PetaPixel (reviewing the Z version) puts a customisable ring at the front. Do not draw the ring order from this dossier. Check Canon's product photos.",
+        "'About three-quarters of its retracted length' is muddled. 146 mm retracted is about 73% of the roughly 199 mm extended length, so the retracted lens is about three-quarters of the extended one. It is not three-quarters of its own retracted length. Also, 199 mm is a reviewer figure (Dustin Abbott) and is not confirmed by Canon.",
+        "The dossier says the barrel 'extends noticeably when zooming'. That is supported, since Canon Japan describes a zoom type whose overall length changes. The later Z variant has a fixed-length barrel and is a different lens."
+      ],
+      "unsupported_claims": [
+        "Focus limiter range of 2.5 m to infinity: not confirmed in my searches.",
+        "Minimum focus 0.7 m and maximum magnification 0.23x: not confirmed in my searches. Both are plausible and likely on Canon's spec page, but I did not see them.",
+        "Two Nano USM motors with a floating focus system: Digital Camera World confirms twin Nano USM and floating focus. The 'by-wire' focus ring is not confirmed.",
+        "Removable, rotating tripod collar: only a photo caption mentions a tripod. Whether it is removable, rotating, or included in the box is unverified.",
+        "Four-switch bank, three IS modes, and a zoom-lock switch: not confirmed. The sources I found do not describe the switches.",
+        "White finish with a red ring: one review describes the finish as white/beige with a red ring, which is partial support. The hood being white is not confirmed, and the ET-83F is likely plastic. Check Canon photos before drawing.",
+        "White hood with a polariser window: the window is confirmed by Cameralabs. The hood colour and the claim that reviewers call it 'white' and 'cylindrical' are unconfirmed.",
+        "5-stop stabilisation rating: Canon's figure was not seen directly in my searches.",
+        "Up to 8 stops combined with R5/R6 body stabilisation: attributed to Digital Camera World but not verified here.",
+        "'Reviewers rate its optics equal to or slightly better than the EF III': not verified.",
+        "Pairing note 'Canon 85mm f/2.0 prime': ambiguous. Canon makes the RF 85mm f/2 Macro IS STM and the EF 85mm f/1.8, so confirm which lens is meant.",
+        "Whether the photographer owns the standard lens or the Z variant: unconfirmed. The Z has different specs (18 elements in 15 groups, about 1110 to 1115 g, fixed-length barrel)."
+      ],
+      "illustration_accuracy": "Partly accurate. The overall form is supported: a slim telephoto zoom that is 146 mm long when retracted and extends when zoomed, with a 77 mm front and a hood with a polariser window. The white/beige finish with a red ring has partial support from one review. The ring order, switch layout, tripod collar details and hood colour are unverified, and the 'three-quarters' proportion sentence is garbled. Use Canon's official product photos as the reference when drawing. Do not rely on the dossier text for ring and switch placement.",
+      "corrected_one_liner": "A fast, image-stabilised 70-200mm zoom that lets us photograph your ceremony from a respectful distance and gives portraits soft, flattering backgrounds.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. Release date, weight, size, filter, optical formula and the 27%/28% claim are confirmed. Handling details, rings, switches, tripod collar, focus limiter range and the 5-stop and 8-stop figures remain unconfirmed."
+    }
+  },
+  {
+    "gear": {
+      "item": "Canon RF 85mm f/2 prime lens (portrait and detail lens)",
+      "confirmed_model": "Canon RF 85mm F2 MACRO IS STM",
+      "category": "Camera lens (Canon RF mount, full-frame mirrorless, medium telephoto prime)",
+      "what_it_is": "A compact medium-telephoto prime lens for Canon's full-frame RF mirrorless cameras, with a fixed 85mm focal length and a widest aperture of f/2. It has built-in image stabilisation and can focus close enough to reproduce small subjects at half life-size. It is the only RF 85mm at f/2 in Canon's range; the other RF 85mm is the much larger f/1.2 L.",
+      "why_pros_use_it": "It gives the classic flattering portrait look at a fraction of the size, weight and cost of the f/1.2 L (launch price about $599). The stabilisation allows sharp handheld shots in dim venues such as wedding receptions, and the close-focus ability means one lens covers both portraits and ring or detail photographs. Reviewers praise its sharpness, including towards the corners.",
+      "key_capabilities": [
+        "85mm focal length: the traditional portrait length, with natural facial proportions and a comfortable working distance",
+        "f/2 aperture: soft, blurred backgrounds and good performance in low light",
+        "Half-life-size (0.5x) close focus, useful for rings, jewellery, invitations and florals",
+        "Hybrid image stabilisation, rated by Canon at 5 stops on its own and up to 8 stops combined with the in-body stabilisation of the EOS R5 (Canon's figure)",
+        "STM focus motor: smooth and quiet, which suits video and ceremonies",
+        "Dust and moisture resistance (per Canon Europe)",
+        "Programmable control ring for settings such as aperture or ISO (exact assignments are user-set)"
+      ],
+      "signature_specs": [
+        "85mm focal length, f/2 maximum aperture (f/29 minimum)",
+        "0.5x maximum magnification (half life-size)",
+        "Minimum focus distance 0.35 m (35 cm)",
+        "5-stop Hybrid IS; up to 8 stops with EOS R5 in-body stabilisation (Canon figure)",
+        "About 500 g, about 78 mm diameter x 90.5 mm long",
+        "12 elements in 11 groups with 9 aperture blades; 67mm filter thread"
+      ],
+      "role_in_studio": "The main portrait lens for headshots, graduation portraits and social-media portraits. At 85mm it gives flattering facial proportions and pleasant background blur. The 35 cm close focus allows tight detail frames such as eyes, jewellery or graduation-ring shots. Stabilisation helps when working handheld with only continuous LED light.",
+      "role_in_field": "At weddings it serves as the lightweight portrait and detail lens. It covers couple portraits, ring and detail shots, and handheld low-light moments at receptions where stabilisation and f/2 help. Its small size makes it easy to carry through a long day alongside the 24-70mm and 70-200mm.",
+      "pairs_with": [
+        "Canon EOS R5: the stabilisation combines with the body's in-body stabilisation (Canon quotes up to 8 stops), and the high-resolution sensor shows the lens's sharpness",
+        "Canon EOS R6 II: the second body gives a backup, and the fast prime keeps autofocus quick in dim venues",
+        "Studio strobes and softboxes: the f/2 aperture lets the photographer control depth of field while the flash controls exposure",
+        "Speedlights: used as off-camera fill or rim light for outdoor portraits",
+        "Canon 70-200mm f/2.8 and 24-70mm f/2.8: the 85mm sits between them as a light, wide-aperture alternative for portraits"
+      ],
+      "synergy_notes": "Paired with the stabilised R5 body, the lens can be handheld at slow shutter speeds, so ambient light can be kept natural while a speedlight or LED adds a touch of fill. In the studio, the f/2 aperture with softboxes gives a gentle background fall-off, and the half-macro focus lets the same lens do ring and detail photography without a change of equipment. This is an inference from the specs, not a vendor claim.",
+      "visual_description_for_illustration": "Small, stubby cylindrical lens, about 78 mm in maximum diameter and 90.5 mm long, weighing about 500 g, so it looks wider and shorter than a typical 85mm. Canon's non-L RF lenses are generally black, with a matte textured finish; no sources confirmed the exact finish, so treat this as probable. There is no red ring on the barrel (the red ring is reserved for L lenses), and no white barrel. Silver RF mount at the rear, with the red alignment dot. The front has a 67mm filter thread, with a slightly recessed front element and no hood fitted (hood sold separately). The barrel has a ribbed focus ring and a separate programmable control ring, with no distance scale (reviews note the lens has no focusing scale). Slim focus-mode and image-stabiliser switches sit on the left side of the barrel and are slightly raised for glove use (Fstoppers). White Canon and lens name text printed around the front. The barrel is a near-straight cylinder with only a slight step at the front.",
+      "exploded_parts": [
+        "Front element group and 67mm filter thread (with optional hood, sold separately)",
+        "Outer barrel with control ring and focus ring",
+        "Aperture diaphragm (9 blades)",
+        "Optical stabilisation unit (Hybrid IS group)",
+        "STM focus motor and moving focus group",
+        "Main optical block (12 elements in 11 groups, including one UD element)",
+        "Switch panel (focus mode and IS on/off)",
+        "RF mount with electronic contacts and rear element"
+      ],
+      "tier": "Professional-grade working lens in the prosumer-priced non-L line. Optical quality is professional (reviewers compare it favourably with the f/1.2 L at the corners), but it uses a lighter-duty build and an STM motor rather than L-series construction.",
+      "one_line_for_website": "A compact 85mm portrait lens with stabilisation that also focuses close enough for wedding rings and fine detail.",
+      "uncertainties": [
+        "Exact finish and materials (plastic vs metal) were not confirmed by any source; black matte finish is an assumption based on Canon's non-L lens line",
+        "The exact placement of rings and switches is not confirmed in detail beyond reviews mentioning a control ring, a focus ring, no focus scale and low-profile switches",
+        "Which settings the control ring is assigned to is user-configurable; not confirmed as default",
+        "Canon's release date appears as July 2020 (announcement) and October 2020 (museum page, availability); exact shipping date not pinned down",
+        "The 8-stop combined IS figure is Canon's claim for the R5 specifically; not independently tested",
+        "Weight and dimensions are 'approximately' figures"
+      ],
+      "released": "Announced July 9, 2020; on sale from around October 2020 (Canon museum lists October 2020)",
+      "sources": [
+        "https://global.canon/en/c-museum/product/rf496.html",
+        "https://www.canon-europe.com/lenses/canon-rf-85mm-f2-macro-is-stm/specifications/index.html",
+        "https://petapixel.com/pixelmeter/canon-rf-85mm-f2-macro-is-stm/",
+        "https://www.techradar.com/reviews/canon-rf-85mm-f2-macro-is-stm",
+        "https://fstoppers.com/originals/fstoppers-reviews-canon-rf-85mm-f2-macro-stm-lens-545253",
+        "https://www.digitalcameraworld.com/reviews/canon-rf-85mm-f2-macro-is-stm-review"
+      ]
+    },
+    "check": {
+      "item": "Canon RF 85mm F2 MACRO IS STM",
+      "corrections": [
+        "Model name 'Canon RF 85mm F2 MACRO IS STM' is correct (Canon Museum, Canon UK, PetaPixel).",
+        "Release: Canon Museum says marketed October 2020 (confirmed). The July 9, 2020 announcement date was not independently re-confirmed in this check.",
+        "Weight about 500 g and 78.0 x 90.5 mm (diameter x length) confirmed by Canon Museum and PetaPixel. Canon Europe's page shows conflicting or odd figures (71.2 x 20.3 mm, and 7 elements in 4 groups), which look like site errors. Use the Canon Museum/Canon UK numbers.",
+        "12 elements in 11 groups, 67mm filter, 9 blades, f/29 minimum, 0.5x and about 35 cm minimum focus all confirmed. Exactly one UD element confirmed by the Canon Museum.",
+        "IS wording needs fixing. Canon Museum (CIPA) gives 5.0 stops with the EOS R and up to 8.0 stops with the EOS R5. The dossier says '5 stops on its own', which should read '5 stops (CIPA, on EOS R) and up to 8 stops with the EOS R5'. Canon rates the 8-stop figure for the R5 specifically.",
+        "Launch price about $599 confirmed (TechRadar quotes $599 / 649 GBP / AU$1,149)."
+      ],
+      "unsupported_claims": [
+        "Dust and moisture resistance 'per Canon Europe': not found on any page reached (Canon Museum does not mention it; Canon Europe page returned 403). Remove it from the website unless confirmed on Canon's spec sheet.",
+        "Reviewers praise sharpness 'including towards the corners' and compare it favourably with the f/1.2 L at the corners: only general sharpness praise (Digital Camera World) was seen. The corner and f/1.2 L comparison is unconfirmed.",
+        "'Only RF 85mm at f/2 in Canon's range': plausible but not directly checked.",
+        "Hood 'sold separately' and 'slightly recessed front element': not confirmed.",
+        "Black matte finish, no red ring, 'ribbed' focus ring, white text, and the control ring and switch layout: unconfirmed. The dossier itself already flags these as uncertain.",
+        "Exact July 9, 2020 announcement date: not verified in this pass.",
+        "The synergy and studio-use claims are inference, not sourced. They are fine as workflow description but should not be presented as specs."
+      ],
+      "illustration_accuracy": "Size and shape are reliable: a compact, stubby lens about 78 mm wide and 90.5 mm long, with a 67mm filter. The control ring, the lack of a focus scale, and small raised switches on the side are supported by TechRadar and Fstoppers. Not confirmed by any source: the exact finish, the placement of rings and switches, the front taper, the recessed front element, and any hood. Confirm these against Canon's product photos before drawing, and do not add a red ring.",
+      "corrected_one_liner": "A compact 85mm f/2 portrait lens with image stabilisation that also focuses close enough for rings and fine detail.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium-high on the core specs and model name (checked against Canon Museum, Canon UK and PetaPixel). Low on weather sealing, hood, finish and control layout, which I could not confirm. Canon Europe's spec page was not readable."
+    }
+  },
+  {
+    "gear": {
+      "item": "Three professional speedlights (portable hot-shoe flashes)",
+      "confirmed_model": "Not identified. Candidates in the Canon RF ecosystem: Canon Speedlite EL-5 (and EL-5 Ver.2), Canon Speedlite 600EX II-RT, Canon Speedlite EL-100; Godox V1 / V1 Pro and Godox V860III (Canon version, V860IIIC). Which model Jake owns is not stated.",
+      "category": "Lighting: portable battery-powered flash (speedlight / Speedlite)",
+      "what_it_is": "A speedlight is a small, battery-powered flash about the size of a hand that slides onto a camera's hot shoe or sits on a stand and fires wirelessly. Its head can tilt and swivel to bounce light off ceilings and walls for soft, natural-looking illumination. Three of them, triggered by radio from the camera, make a lightweight lighting studio that fits in a shoulder bag.",
+      "why_pros_use_it": "Speedlights give portrait and wedding photographers controlled, repeatable light in places where a mains-powered strobe is impractical: churches, banquet halls, outdoor campus locations, and hotel rooms. They are light, fast to set up, and TTL metering means exposure stays right as the subject or the distance changes. High-speed sync lets a photographer keep a wide aperture in bright sun and still have flash. Using three units lets one person build a proper key, fill and rim-light setup. The main-light units can be balanced against the ambient scene for a polished look without a crew.",
+      "key_capabilities": [
+        "TTL (through-the-lens) metering: the camera and flash agree on exposure automatically each shot (Canon calls it E-TTL II); manual power control is available when the photographer wants fixed, repeatable output",
+        "High-speed sync (HSS): flash works at shutter speeds faster than the normal sync limit, so wide apertures and soft background blur stay possible in daylight; Godox V860III lists HSS up to 1/8000 s",
+        "Radio triggering and grouping: the camera or a transmitter controls several flashes at once, in separate groups (Canon EL-5 supports groups A to E, about 30 m range on the original EL-5; Godox X system works with X1, X2 and XPro triggers)",
+        "Tilt and swivel head for bounce flash, plus a zoom head that narrows or widens the beam (V860III 20-200mm; V1 28-105mm; 600EX II-RT 20-200mm)",
+        "Portable power: rechargeable lithium-ion packs on the EL-5, V1 and V860III; AA batteries on the EL-100 and, in the classic form, many Canon units",
+        "Three-unit portable kit roles: key light shaping the face, fill light lifting shadows, and rim or hair light separating the subject from the background"
+      ],
+      "signature_specs": [
+        "Canon Speedlite 600EX II-RT: guide number 60 m (ISO 100, 200mm), zoom 20-200mm, built-in 2.4 GHz radio and optical control, about 30 m radio range, about 435 g without batteries",
+        "Canon Speedlite EL-5: guide number about 60 m (ISO 100, 200mm), 76 Ws maximum energy, radio only with 5 groups (A-E), about 30 m range on the original (about 50 m on Ver.2), rechargeable LP-EL pack, about 350 full-power flashes per charge",
+        "Canon Speedlite EL-100: guide number about 26 m (ISO 100, 50mm), about 190 g without batteries, two AA cells, optical (not radio) wireless, a compact entry model rather than a heavy-duty pro unit",
+        "Godox V860III (Canon): guide number 60 m (ISO 100, 200mm), 20-200mm zoom, HSS to 1/8000 s, built-in 2.4 GHz Godox X radio, about 1.5 s recycle, about 480 full-power flashes per charge (retailer-sourced figure), about 530 g with battery",
+        "Godox V1 (round head): 76 Ws, head rotates 330 degrees and tilts -7 to 120 degrees, zoom 28-105mm, about 1.5 s recycle, takes round magnetic modifiers; about 460 full-power flashes (UK retailer spec sheet)"
+      ],
+      "role_in_studio": "Used as supplementary light alongside the mains-powered strobes: as a hair or rim light, a background light to add separation, or an accent light. In a headshot or graduation portrait session they can be aimed at a white wall or ceiling for bounce, or placed on stands with small diffusers for quick, controlled lighting.",
+      "role_in_field": "Main working lights on location. For weddings, one on the camera bounced off a ceiling for candid coverage, plus one or two on stands for formal groups and first-dance lighting. For outdoor graduation and portrait sessions, flash with HSS balances the subject against bright sky. The three flashes form a key, fill and rim setup that fits in one bag and sets up in minutes.",
+      "pairs_with": [
+        "Canon EOS R5 and EOS R6 Mark II: the flash mounts on the hot shoe and talks to the camera for TTL metering and, on Canon radio units, to control other flashes",
+        "Canon RF 24-70mm f/2.8, 70-200mm f/2.8 and 85mm lenses: the speedlight's zoom head matches the lens's field of view so light is aimed at where the camera is looking",
+        "The two continuous LED lights: the LEDs show the look live and can fill shadows, while the speedlights supply the high-power, motion-freezing punch",
+        "Tripods and light stands: hold the off-camera flashes at the right height and angle",
+        "Softboxes and diffusion sets: soften the speedlight into a larger, flattering light source for portraits",
+        "A radio transmitter (Canon ST-E3-RT for the 600EX II-RT, or a Godox X-system trigger on a Godox ecosystem): fires and controls the three flashes in separate groups from the camera"
+      ],
+      "synergy_notes": "One speedlight is a convenience; three radio-linked speedlights are a real lighting system. The photographer controls each group's power from the camera, so the key light, fill and rim light can be balanced in seconds, and TTL keeps exposure consistent as people move. High-speed sync lets the same three-light setup work in open sunlight at f/2.8 or wider, which gives the creamy background of the Canon f/2.8 zooms and the 85mm without washing out the sky. In a studio, the same speedlights can supplement the strobes, so a hair light or background light does not need another heavy mains unit.",
+      "visual_description_for_illustration": "The classic speedlight body is an upright, slightly tapered rectangular block in matte black plastic, with the flash head on top. For the Canon 600EX II-RT / Godox V860III style: roughly 75 mm wide, about 70 mm deep and 145-200 mm tall including the head (check actual dimensions against the manufacturer sheet; those figures are approximate and not confirmed). The head is a rectangular box about the same width as the body, with a clear flat Fresnel window on the front and a hinged pull-out wide-angle panel and catchlight card tucked at the top edge. The head sits on a swivel joint so it can rotate left and right and tilt upward to point at a ceiling. Below the head is the body with a back panel carrying a small LCD screen, a dial and a few buttons. On the Canon 600EX II-RT, the LCD is orange-backlit, and a red ring appears around the Canon logo area. The base has a metal hot-shoe foot with a locking wheel, and a small AF-assist window sits low on the front. The battery compartment is at the bottom (AA cells on the Canon) or a slide-in lithium pack on the side (Godox V860III, where the pack is a flat, dark brick on the side). For the round-head Godox V1: the head is a cylindrical disc about the size of a small camera lens cap, on a short stem, with a circular front window and magnetic ring for modifiers. The V1 body is a slim black rectangle with a back LCD and button cluster below. All models are black with white or grey lettering, and a foot with a tripod-style stand thread on the base.",
+      "exploded_parts": [
+        "Diffuser dome or modifier on front of head (optional)",
+        "Flash head: Fresnel lens window, wide-angle panel and catchlight card, xenon flash tube and reflector",
+        "Swivel and tilt joint",
+        "Main body: circuit board, capacitor, back-panel LCD, dial and buttons",
+        "Radio and TTL communication module",
+        "Battery pack or AA battery compartment",
+        "Hot-shoe foot with locking wheel",
+        "Light-stand mini-foot that comes with the flash for stand mounting"
+      ],
+      "tier": "Professional, with prosumer entry options. The Canon 600EX II-RT, EL-5, Godox V1 and V860III are professional-grade for weddings and portraits; the Canon EL-100 is a compact enthusiast-level model.",
+      "one_line_for_website": "Three radio-controlled portable flashes let us build studio-quality light on location, balanced to the setting and the moment, in minutes.",
+      "uncertainties": [
+        "The dictation only says three professional speedlights; the brand and model Jake owns are unknown and nothing here asserts one.",
+        "Exact physical dimensions of the 600EX II-RT and V860III were not confirmed from a source in this research; the sizes in the illustration description are approximate and should be checked.",
+        "The 480-flash figure for the Godox V860III comes from retailer listings, not a Godox page. The original Godox V1 figure of 460 flashes comes from a UK retailer spec sheet. The Godox V1 Pro and V1 mid have different numbers.",
+        "No source found in this research confirms Godox V1 HSS rate, weight or dimensions.",
+        "The EL-5 radio range is about 30 m on the original, about 50 m on Ver.2; which version exists in the market for a given kit is not known.",
+        "Canon EL-100 uses optical, not radio, wireless, so it would not suit a radio-triggered three-flash kit; included only as a realistic Canon option.",
+        "Compatibility of Canon EL-5 and 600EX II-RT radio systems with each other, and of the Godox X system with Canon's own radio, was not tested here; the two systems do not talk to each other in general (this is stated from general knowledge and was not confirmed by a source)."
+      ],
+      "sources": [
+        "https://www.canon-europe.com/cameras/speedlite-flash-el-5/specifications/",
+        "https://www.canon-europe.com/cameras/speedlite-flash-el-5-v2/specifications/",
+        "https://www.canon-europe.com/for_home/product_finder/cameras/speedlite_flash/speedlite_600ex_ii-rt/specifications",
+        "https://www.canon.co.uk/cameras/speedlite-flash-el-100/specifications/",
+        "https://www.bhphotovideo.com/c/product/1613340-REG/godox_ving_v860iiic_ttl_li_ion.html",
+        "https://www.digitalcameraworld.com/au/reviews/godox-ving-v860iii-ttl-flashgun-review",
+        "https://www.cliftoncameras.co.uk/uploads/downloads/Product%20Specifications/Godox/Godox%20V1%20Round%20Head%20Flash%20with%20Battery%20Full%20Spec.pdf",
+        "https://godox.com/product-e/Flash/V1mid.html",
+        "https://www.slrlounge.com/godox-v1-speedlight-budget-friendly-round-head-flash/",
+        "https://fstoppers.com/review/round-heads-are-all-rage-fstoppers-reviews-godox-v1-385330"
+      ]
+    },
+    "check": {
+      "item": "Three professional speedlights (portable hot-shoe flashes)",
+      "corrections": [
+        "600EX II-RT dimensions in the illustration notes are wrong. Dossier: about 75 mm wide x 70 mm deep x 145-200 mm tall. Canon Europe lists 78.7 x 143.2 x 122.7 mm and B&H lists 80 x 143 x 125 mm. The unit is about 80 mm wide, 143 mm tall and 123-125 mm deep, so '70 mm deep' and 'up to 200 mm tall' are not supported.",
+        "600EX II-RT weight: Canon US and Europe give about 435 g without batteries, matching the dossier. B&H and Digital Camera World give 425 g. Cite Canon's figure.",
+        "Godox V1: the 1.5 s recycle and the 460-flash figure could not be confirmed for the original V1. The 330 degree rotation and -7 to 120 degree tilt appear on Godox's page for the V1 mid, not the original V1. Drop these numbers or verify them against the Clifton spec PDF.",
+        "Confirmed as stated: 600EX II-RT GN 60 m at ISO 100 and 200 mm, 20-200 mm zoom, about 30 m radio range; EL-5 GN 60, groups A-E, about 30 m radio range, about 350 flashes per charge (Canon US also lists a different figure, so quote Canon Europe); EL-100 GN about 26 m at 50 mm, about 190 g, two AA cells, optical only; V860III GN 60, HSS 1/8000 s, about 1.5 s recycle, about 480 flashes, 530 g with battery (410 g without)."
+      ],
+      "unsupported_claims": [
+        "EL-5 76 Ws maximum energy: only appears on a B&H listing, not on Canon's pages.",
+        "EL-5 Ver.2 radio range of about 50 m: not confirmed in this check.",
+        "EL-5 'radio only' with no optical mode: not confirmed.",
+        "Godox V1 28-105 mm zoom and 76 Ws: supported by B&H listings; V1 head rotation/tilt, recycle and 460-flash count: not confirmed for the original V1.",
+        "V1 head 'about the size of a small camera lens cap' and V1 body 'slim': no source; the V1 head is noticeably larger than a lens cap.",
+        "600EX II-RT 'red ring around the Canon logo area': the red ring on Canon's L-series flashes is around the head/neck, not the logo; not verified.",
+        "Godox V860III 20-200 mm zoom and 'Godox X radio' range: V860III is not independently confirmed for range.",
+        "Statements that Canon radio and Godox X systems do not talk to each other, and that three radio units fit in one bag: not sourced.",
+        "'Canon ST-E3-RT for the 600EX II-RT' pairing and EOS R5/R6 II compatibility with these flashes: not checked here.",
+        "The 'two continuous LED lights' pairing and 'mains-powered strobes' in the studio: depend on Jake's actual kit, which the dossier admits is unknown.",
+        "The dossier cannot say which brand and model is owned, so any model-specific numbers must not appear on the site as the photographer's gear."
+      ],
+      "illustration_accuracy": "Partly accurate. The general shape is right: a black rectangular body with a tilt-and-swivel head, a Fresnel window, a pull-out wide panel and bounce card, a rear LCD with a dial and buttons, a hot-shoe foot with a locking wheel, and an AF-assist window. The dimensions are wrong (the 600EX II-RT is about 80 x 143 x 123 mm, not 75 x 70 x 145-200 mm). The red ring and orange LCD details are imprecise. The V1 round-head description is only roughly right and the head is not lens-cap-sized. Do not draw from this text without checking the manufacturer photos, and because the model is unknown, draw a generic speedlight.",
+      "corrected_one_liner": "Three radio-controlled portable flashes give us controlled, repeatable light on location, balanced to the setting.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. Canon and Godox core specs were confirmed by search, but the V1 figures and several details could not be verified, and the owned model is unknown."
+    }
+  },
+  {
+    "gear": {
+      "item": "Three mains-powered studio strobes (monolights)",
+      "confirmed_model": "Not identified. Dictation gives no brand or model. Realistic candidates: Godox QS-II / SK-II / DP series, Profoto D2, Elinchrom D-Lite RX, Broncolor Siros (mains version).",
+      "category": "Studio lighting / mains-powered monolight strobes",
+      "what_it_is": "A studio strobe, also called a monolight, is a self-contained flash head with its own power supply that plugs into the wall. It gives far more light than a hot-shoe speedlight, and it has a built-in modelling lamp so you can see the shadows before you shoot. Three of them are typically fitted with softboxes to build a full portrait lighting setup.",
+      "why_pros_use_it": "Output is consistent from frame to frame, so skin tones and exposure stay the same through a long session. Power comes from the wall, so there are no batteries to change mid-shoot. Output is strong enough to shoot at small apertures such as f/8 to f/11 for sharp faces and crisp group shots. The modelling lamp lets the photographer preview light and shadow before pressing the shutter, which means less trial and error and faster sessions for the client. Bowens-style mounts (on Godox) accept a large range of softboxes, reflectors and grids. The Profoto, Elinchrom and Broncolor families use their own proprietary mounts instead.",
+      "key_capabilities": [
+        "Much higher output than a speedlight, measured in watt-seconds (Ws), with typical monolights in the 400 to 600 Ws range",
+        "Built-in modelling lamp that previews the light and shadows before the shot (halogen or LED depending on model)",
+        "Fast recycle between full-power flashes, roughly 0.1 to 1.5 s on the Godox and Elinchrom models checked",
+        "Wide adjustable power range, usually many f-stops, so one light can be turned down for close-up headshots",
+        "Continuous mains operation with no battery swaps",
+        "Wireless radio control from the camera position, so all three lights are adjusted without walking to each head",
+        "Daylight-balanced output around 5600 K, which keeps skin tones consistent with the rest of the workflow",
+        "Mount for softboxes, umbrellas, beauty dishes and grids (Bowens-style on Godox; proprietary on Profoto, Elinchrom and Broncolor)"
+      ],
+      "signature_specs": [
+        "Godox QS600II: 600 Ws, Bowens S mount, 5600 K, recycle 0.3 to 1.5 s, flash duration 1/2000 to 1/800 s, 50 power steps (source: B&H, Adorama, Wex retail listings)",
+        "Godox SK400II: 400 Ws, Bowens mount, 150 W halogen modelling lamp, recycle about 0.1 to 1 s per most retailers (the -V version uses a 10 W LED lamp instead)",
+        "Profoto D2 500: 500 Ws, recycle 0.03 to 0.6 s, 10 f-stop range (manufacturer tech specs); D2 1000 is 1000 Ws with a full-power recycle that retailers give as 1.2 s (listings conflict)",
+        "Elinchrom D-Lite RX 4: 400 Ws, power range 25 to 400 Ws, 100 W modelling lamp (effective 150 W), recycle about 0.35 to 1.2 s (sources differ), flash duration 1/800 s at full power (Elinchrom and retailers)",
+        "Broncolor Siros L (note: this is the battery version; the standard Siros is mains-powered): 400 or 800 Ws, 25 W LED modelling lamp, 5500 K, 9 f-stop range",
+        "Typical studio rig: three heads, each at 400 to 600 Ws, giving about 1200 to 1800 Ws combined (arithmetic from the figures above)"
+      ],
+      "role_in_studio": "This is the core of the studio's lighting. In the usual three-light portrait setup, a large softbox acts as the key light on the subject at 45 degrees. A second light provides fill, or a hair or rim light from behind, to separate the subject from the background. The third light usually shapes the background or adds a kicker. This is the classic arrangement for headshots, social-media portraits and graduation portraits. It also gives the same look every time for every client.",
+      "role_in_field": "Not used in field. These units need wall power. Outdoors, the studio relies on the speedlights and the battery-powered kit. Some brands also make battery-powered monolights, but that is a different product.",
+      "pairs_with": [
+        "Three softbox sets or other diffusion: each strobe fits one softbox, using a Bowens-type or brand-specific speed ring",
+        "Canon R5 and R6 II bodies: strobes are triggered wirelessly by a radio transmitter on the camera hot shoe (Godox X-series, Profoto Air, Elinchrom Skyport, Broncolor RFS)",
+        "Canon 85mm f/2.0 prime: the classic portrait lens, which is sharpest and most flattering with strobe light at moderate apertures",
+        "Canon 24-70mm f/2.8: wider studio shots, couples and small groups",
+        "Adobe Lightroom and the portrait-retouching app: consistent studio light means less correction and a faster colour workflow",
+        "Continuous LED lights: used for video, for previewing, or as an extra accent in the same room",
+        "Light stands and tripods: hold each head at the right height and angle"
+      ],
+      "synergy_notes": "Three strobes plus three softboxes let the photographer sculpt light on the face, separate the subject from the background, and repeat the same look session after session. The modelling lamps preview the result before the shutter. The strobes freeze movement at fast flash durations, so a nervous graduate or a moving bride stays sharp. The speedlights then cover on-location work where there is no wall power, so the studio's look can travel. Strobe power is high enough to overpower ambient room light, which keeps colour consistent from one session to the next.",
+      "visual_description_for_illustration": "Each unit is a compact, roughly cylindrical or slightly squared body about 25 to 35 cm long excluding the modifier, and about 12 to 18 cm across, with the largest body section near the front. Godox QS/SK monolights are typically black or dark grey plastic and metal. Profoto D2 is predominantly black, Elinchrom D-Lite is a dark grey body, and Broncolor is also dark grey/black. The body has a handle-style stand mount (a U-shaped yoke or a bracket with a clamp and a 16 mm or 5/8 inch spigot) on the underside, a ventilated rear section with a cooling fan grille, a rear control panel with an LCD display and dial, a mains power inlet at the back, and a sync socket. The front is a round metal Bowens-style mounting ring, a bayonet with three lugs about 100 mm across, in the middle of which sits the exposed glass flash tube ring (a circular clear tube) surrounding a central modelling lamp bulb, sometimes covered by a frosted glass dome. The front face is roughly 15 cm across. Controls on the back include a power dial, a modelling-lamp switch, a radio channel selector and group buttons. Approximate overall dimensions are an assumption (about 25 to 35 cm long, weight roughly 2 to 4 kg), and the exact figures depend on the brand and the model chosen. Show the head with a softbox attached and a short mains lead, on a light stand, aimed at the subject.",
+      "exploded_parts": [
+        "Modifier (softbox with speed ring or Bowens-style adapter), outermost",
+        "Protective glass dome or cap over the front",
+        "Modelling lamp (halogen or LED)",
+        "Flash tube (ring-shaped xenon tube)",
+        "Front mount ring (Bowens-style bayonet on Godox)",
+        "Reflector or diffuser stage inside the head",
+        "Main body housing with capacitor bank and power electronics",
+        "Cooling fan and ventilation grille",
+        "Rear control panel with LCD, dial and buttons",
+        "Built-in radio receiver and sync port",
+        "Mains power inlet and cable",
+        "Stand yoke or bracket with clamp",
+        "Light stand (separate, supports the head)"
+      ],
+      "tier": "professional, with a caveat. Mains monolights are the standard of working studios. The exact tier depends on the brand. Godox is professional-grade at an accessible price. Profoto and Broncolor are high-end, and Elinchrom sits between them.",
+      "one_line_for_website": "Three studio strobes with modelling lamps give every portrait the same clean, controlled light, session after session.",
+      "uncertainties": [
+        "The brand and model were not stated in the dictation. Nothing here asserts which family the studio owns. Ask Jake before naming one on the website.",
+        "Modelling lamp wattage varies by model and was only confirmed for the Godox SK400II (150 W halogen), Elinchrom D-Lite RX 4 (100 W, effective 150 W) and Broncolor Siros L (25 W LED). It is not confirmed for the Godox QS600II.",
+        "Retailer recycle times conflict for some models: Godox SK400II (0.1 to 1 s versus one listing at 0.4 to 3 s), Elinchrom D-Lite RX 4 (1.2 s versus 1.6 s), Profoto D2 1000 (0.6 s versus 1.2 s). Ranges given are the best-supported ones.",
+        "Bowens-style mounts apply to Godox. Profoto, Elinchrom and Broncolor use their own mounts, though adapters exist; this was not verified in this research pass.",
+        "The Broncolor Siros L is the battery-powered model. The mains-powered Broncolor Siros was not separately verified.",
+        "Physical dimensions and weight of the monolight body are not confirmed from a manufacturer page. The illustration description uses generic proportions and should be updated once the real model is known.",
+        "The numbers 'three strobes' and 'three softbox sets' come from the dictation. Whether they are identical models or a mix was not stated.",
+        "Combined output of 1200 to 1800 Ws assumes three 400 to 600 Ws heads, which is an assumption."
+      ],
+      "sources": [
+        "https://www.bhphotovideo.com/c/product/1341780-REG/godox_qs600ii_600w_monolight_studio.html",
+        "https://www.adorama.com/goqs600ii.html",
+        "https://www.wexphotovideo.com/godox-qs600ii-studio-flash-head-3228662",
+        "https://www.bhphotovideo.com/c/product/1341784-REG/godox_sk400ii_400w_monolight_studio",
+        "https://www.wexphotovideo.com/godox-sk400ii-studio-flash-head-3228663",
+        "https://procam.com/products/godox-sk400-ii-strobe",
+        "https://profoto.com/mx/products/profoto-d2-500-us/techspecs",
+        "https://www.bhphotovideo.com/c/product/1275335-REG/profoto_901013_d2_1000ws_air_ttl.html",
+        "https://www.elinchrom.com/products/d-lite-rx/",
+        "https://www.bhphotovideo.com/c/product/906646-REG/elinchrom_el_20487_1_d_lite_rx_4_400ws.html",
+        "https://static.helpjuice.com/helpjuice_production/uploads/upload/image/12848/2279759/Technical_Data_Sheet_broncolor_Siros_L.pdf",
+        "https://www.digitalcameraworld.com/au/reviews/broncolor-siros-400-l-and-siros-800-l-monolight-review"
+      ]
+    },
+    "check": {
+      "item": "Three mains-powered studio strobes (monolights); brand and model unidentified",
+      "corrections": [
+        "Godox QS600II modelling lamp: the dossier lists it as unconfirmed, but retailer and distributor listings give a 150 W modelling lamp (weight about 2.9 kg). Update the uncertainties list.",
+        "Godox QS600II power steps: listings give a 1/32 to 1/1 range (6 stops) in 0.1 increments, described as 50 steps. 50 steps is supported, but the 6-stop range should be stated with it. Recycle (0.3 to 1.5 s) and flash duration (1/2000 to 1/800 s) are consistent across retailers; no Godox manufacturer sheet was found.",
+        "Godox SK400II: 150 W lamp, 400 Ws and 0.1 to 1 s recycle are supported, and the -V with a 10 W LED lamp is correct. However the dossier cites Wex for this model, and Wex lists 0.4 to 3 s (so does Unique Photo). The recycle conflict is real; present it as a range or omit it.",
+        "Profoto D2 500: 500 Ws, 0.03 to 0.6 s and a 10 f-stop range (0.5 to 500 Ws) are confirmed by Profoto's tech specs. The D2 1000 recycle is 0.03 to 1.2 s on Profoto's own spec sheet and at B&H and Lens Rentals. Resolve the dossier's 'listings conflict': 1.2 s is correct, and 0.6 s is D2 500 data mixed into a kit listing.",
+        "Elinchrom D-Lite RX 4: 400 Ws, 25 to 400 Ws range, 100 W E27 modelling lamp (effective 150 W per Vistek) and 1/800 s flash duration are confirmed. The recycle conflict is real: B&H and Adorama give 0.35 to 1.6 s at 115 V, while Wex and Vistek give 0.35 to 1.2 s. The dossier picks the lower upper bound without saying so.",
+        "Broncolor: the Siros L is the battery model, as the dossier says, and its 400 and 800 Ws are confirmed. The mains model is the Siros S (400 and 800 Ws), with a halogen modelling lamp up to 300 W at 120 V per Broncolor's own page. The dossier never lists the S specs, so no mains Broncolor claim is supported. The Siros L 25 W LED lamp rests on an Adorama listing, and the 5500 K and 9 f-stop figures were not found on Broncolor's own pages.",
+        "Mount size: the dossier says the Bowens mount is about 100 mm across. Bracket listings suggest about 90 mm (3.5 in), and 100 mm was not found. Use about 9 cm or drop the number. The 15 cm front face is a separate figure and should not be confused with the mount."
+      ],
+      "unsupported_claims": [
+        "Physical description: body 25 to 35 cm long, 12 to 18 cm across, 2 to 4 kg. Only the QS600II weight (about 2.9 kg) was confirmed; the dossier itself calls the rest an assumption.",
+        "Brand colours: Profoto D2 'predominantly black', Elinchrom D-Lite 'dark grey', Broncolor 'dark grey/black'. Not verified.",
+        "Description of a round exposed flash-tube ring around a central lamp, with a frosted dome, and a U-shaped yoke with 16 mm spigot. Plausible for Godox-style heads but not verified, and Profoto D2 and Elinchrom heads differ in shape and mount.",
+        "Rear-panel details (LCD, dial, radio channel selector and group buttons, sync socket, cooling fan grille) vary by model and were not verified for any one unit.",
+        "Broncolor Siros L 5500 K and 9 f-stop range: not found in the results; only the Siros S 5500 K appears, via Wex.",
+        "Typical 400 to 600 Ws monolight range, and 'many f-stops' power range: general claims; reasonable but not sourced to a specific page.",
+        "Claims that Profoto, Elinchrom and Broncolor use proprietary mounts and that adapters exist: not verified in this pass, as the dossier itself notes.",
+        "Release years: none are given in the dossier and none were verified, so do not add any to the website without checking.",
+        "Synergy and role claims (strobes freeze motion so a nervous graduate stays sharp, power overpowers ambient light, 85mm f/2.0 is sharpest with strobes at moderate apertures, f/8 to f/11 for sharp faces): these are photographic opinions, not product facts, and were not verified.",
+        "Flash duration freezes movement: the Godox figure of 1/800 s at full power is not fast enough to freeze fast movement reliably; the freeze claim fits Profoto's much shorter durations better."
+      ],
+      "illustration_accuracy": "Partly accurate. It fits a Godox QS/SK head loosely: black body, rear LCD and dial, fan, Bowens front, ring tube around a lamp. It is too generic to draw one real product, and it mixes brands whose heads look different. Missing or wrong: the Bowens mount is about 9 cm, not 10 cm, and a 15 cm front face is not the mount; the Godox QS600II weighs about 2.9 kg; Profoto D2 and Elinchrom heads have different shapes and proprietary mounts. Pick one confirmed model and use its product photos before illustrating. The Godox QS600II is the most documented option.",
+      "corrected_one_liner": "Three studio strobes with modelling lamps give every portrait the same controlled light, session after session.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. Spec numbers were checked through search summaries of retailer and manufacturer pages, not by opening the pages. The Profoto and Broncolor lamp details have manufacturer support, but the Godox and Elinchrom figures rest on retailers. Physical description claims are mostly unchecked."
+    }
+  },
+  {
+    "gear": {
+      "item": "Three softbox sets",
+      "confirmed_model": "Generic softbox sets (brand and model not stated by the photographer). Most likely Bowens S-type mount, to match the three studio strobes.",
+      "category": "Light-shaping modifiers (studio lighting)",
+      "what_it_is": "A softbox is a fabric-walled box with a reflective silver interior and a translucent white front panel. It fits over a studio flash or continuous light. Light bounces around inside and exits through the front as a larger, more even source. Three sets means a key light, a fill or second light, and an accent light, each set shaped differently (for example rectangular, octagonal, strip).",
+      "why_pros_use_it": "Skin looks smoother and more flattering when the light is large relative to the subject. The shadow edges blend gradually instead of cutting hard. A softbox gives repeatable, controllable results across a long day of graduation or headshot sessions. Different shapes and grids let the same strobe produce very different looks.",
+      "key_capabilities": [
+        "Enlarges the apparent light source so shadow edges transition gradually (confirmed: softness depends on source size relative to subject, per ASC and Wikipedia 'Hard and soft light').",
+        "Shape changes the look: rectangular gives directional, even light; octabox wraps light around the face and gives consistently soft shadows; strip box gives a narrow edge or hair light and suits 3/4 and full-length portraits (PetaPixel, Adorama, B&H).",
+        "Beauty dish, by contrast, is a reflector with a central disc, giving punchier, more sculpted light; adding diffusion softens it toward a softbox look (PetaPixel, DIYPhotography).",
+        "Inner baffle bounces light around inside the box and evens out the front panel (found in search results).",
+        "Fits strobes via a speed ring; S-type (Bowens) is a widely supported standard with adapters for Godox/Flashpoint and Profoto heads (Adorama listings).",
+        "Grids (not confirmed by my sources; inferred from the size principle) narrow the beam to control spill, which makes the light somewhat harder and more contrasty."
+      ],
+      "signature_specs": [
+        "Source size relative to subject matters more than absolute size: a large softbox close to the subject is soft, the same box far away is harder (confirmed).",
+        "Typical Bowens-type speed ring insert is about 144 mm diameter; some listings show 130 mm, so check before buying (Adorama listings).",
+        "Neewer Bowens-type speed ring lists 16 rod holes (B&H listing); the rod count is product-specific."
+      ],
+      "role_in_studio": "Primary shaping tool on each of the three mains-powered strobes. In graduation and headshot work, a large rectangular or octabox serves as the key light, a second box fills shadows, and a strip box adds hair or rim separation. For weddings, the same sets handle formal group and couple portraits indoors.",
+      "role_in_field": "Not used in field. Mains-powered strobe softboxes are studio items. Speedlight-sized collapsible softboxes could be used on location, but the dictation did not mention any, so none are claimed.",
+      "pairs_with": [
+        "Three studio-grade strobes: attach through a speed ring (mount type to be confirmed with the photographer, Bowens S-type assumed).",
+        "Tripods or light stands: carry the strobe and softbox.",
+        "Canon R5 and R6 II with 85mm f/2.0 or 70-200mm f/2.8: the camera and lens pairing that records the softened light on faces.",
+        "Continuous LED lights: can sit beside softboxes as fill or for previewing light on set, though colour temperature should be matched.",
+        "Lightroom and the retouching app 像素蛋糕: softer light means less skin retouching later."
+      ],
+      "synergy_notes": "The strobe provides the power and short flash duration; the softbox provides the quality. Neither gives a flattering portrait alone. A strobe without a modifier is a small, hard source. A softbox without a powerful strobe cannot overpower ambient light at a small aperture. Combined, they allow a large soft key at a sharp f/5.6 to f/8, with a strip box adding separation that makes the subject stand out from the background.",
+      "visual_description_for_illustration": "Based on general softbox design (I did not find a source giving exact dimensions, so treat sizes as typical, not confirmed). Shape: a truncated pyramid (rectangular, strip) or truncated octagonal cone (octabox). Rear: a small circular metal speed ring, roughly 130 to 150 mm across, at the narrow end; it has a central opening for the strobe head and a Bowens-style bayonet mount, with slots around the rim that hold the ends of the support rods. Rods: flexible metal or fiberglass rods, typically 4 for a rectangle, 8 for an octabox, each running diagonally from the ring to a corner pocket at the front rim, pushed outward so the fabric stretches taut. Fabric: matte black outer shell, tapering from the small rear ring to the wide front opening, with a silver or reflective interior lining. Inside: a white translucent inner baffle stretched across the box a short way from the strobe, and a white translucent outer diffusion panel across the whole front, attached by Velcro around the front rim. Optional: a black fabric grid (honeycomb or egg-crate) attaches over the front with Velcro. Typical sizes, for illustration: rectangular about 60x90 cm, octabox about 90 to 120 cm across, strip about 30x120 cm. Depth: roughly 50 to 70 cm. Colours: black outside, silver inside, white front. Landmarks: black carrying bag, a seam line on each corner, a mounting bracket and tilt handle behind the ring.",
+      "exploded_parts": [
+        "Grid (fabric honeycomb, optional) over the front",
+        "Outer diffusion panel (white translucent fabric, Velcro)",
+        "Inner baffle (second diffusion layer inside)",
+        "Outer shell (black fabric, silver interior)",
+        "Support rods (flexible, 4 for a rectangle or 8 for an octabox)",
+        "Speed ring (metal, with Bowens-style bayonet and rod slots)",
+        "Strobe head and flash tube (separate item)"
+      ],
+      "tier": "Professional-leaning but unconfirmed. Three differently shaped sets for a working portrait studio is a professional setup, but the brand and build quality are unknown; could be mid-range generic.",
+      "one_line_for_website": "Three softbox sets shape our strobes into broad, gentle light that smooths skin and keeps shadows soft, with a separate narrow box to outline hair and shoulders.",
+      "uncertainties": [
+        "Brand and model of the three softbox sets are unknown; the photographer did not name them.",
+        "Mount type is assumed to be Bowens S-type to match the strobes; this needs confirmation from the photographer. I did not find a source explaining the Bowens mount's locking mechanism, history or exact dimensions.",
+        "Exact sizes and shapes of each set (rectangular, octabox, strip) are unknown; the three sets may not be the three shapes I used for illustration.",
+        "Grid behavior (narrowing the beam and making light harder) is inferred from the size principle, not confirmed by a source I found.",
+        "One B&H article says diffusion does not soften light on its own, while ASC and Wikipedia credit it with softening by enlarging the source. I reconciled this as diffusion softens only by enlarging the apparent source; diffusion placed against the bulb does not.",
+        "Typical dimensions in the illustration description are general conventions, not from a retrieved source.",
+        "The WebFetch of petapixel.com/softboxes returned 403, so I relied on search summaries rather than full articles."
+      ],
+      "sources": [
+        "https://petapixel.com/2016/05/11/different-light-modifiers-studio-portraits/",
+        "https://www.diyphotography.net/?p=285013",
+        "https://www.adorama.com/alc/what-everybody-ought-to-know-about-the-shape-of-soft-boxes-for-flash",
+        "https://www.bhphotovideo.com/explora/lighting/tips-and-solutions/choosing-a-modifier-for-portraits-umbrella-vs-softbox-vs-beauty-dish",
+        "https://theasc.com/articles/shot-craft-light-quality-101",
+        "https://en.wikipedia.org/wiki/Hard_and_soft_light",
+        "https://www.bhphotovideo.com/explora/photography/tips-and-solutions/how-achieve-soft-light-portraits",
+        "https://en.wikipedia.org/wiki/Speed_ring",
+        "https://www.bhphotovideo.com/c/product/1739118-REG/neewer_66600454_bowen_speed_ring_speedring.html",
+        "https://www.adorama.com/l/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Speed-Rings-and-Adapters",
+        "https://www.adorama.com/glow-s-type-bowens-mount-bracket-speedlites-flash/p/glbdsm02",
+        "https://www.adorama.com/glcprbw.html"
+      ]
+    },
+    "check": {
+      "item": "Three softbox sets",
+      "corrections": [
+        "Speed ring insert: 144 mm is confirmed as the common Bowens S-type insert diameter (Adorama Glow listings), but a 150 mm low-profile insert also exists (Adorama Glow glsrlpb150), and one reviewer said 144 mm was too small for their ring. The dossier says 'some listings show 130 mm'; I found no 130 mm Bowens insert. Correct this to 144 mm standard, with 150 mm variants.",
+        "Illustration text says the speed ring is 'roughly 130 to 150 mm across'. 144 mm is the insert diameter, not the whole ring. Neewer lists its ring's outer diameter as 19 cm (7.48 in). Ring-body and insert sizes are different things and are conflated.",
+        "Neewer speed ring with 16 rod holes: confirmed (B&H 1739118 and Neewer AU list 16 holes). It is a product-specific adapter ring, not typical of softbox rings. Impact's Bowens S ring has 10 holes. Do not use 16 as a general figure.",
+        "Rod counts: 8 rods for an octabox is supported by the Bowens octabox ring layout (45 degree spacing). 4 rods for a rectangle or strip is NOT confirmed. The strip-box ring pattern I found does not state a count, and many rectangular boxes use 4 rods while some strips use fewer. Treat 4 as typical only.",
+        "Beauty dish claim: the dossier says a diffused beauty dish 'softens toward a softbox look'. This is plausible but I did not verify it via search, and it is not relevant to the website blurb. Consider dropping it.",
+        "Inner baffle: confirmed as a common feature (Photoflex OctoDome, Godox Eazyflow, Profoto RFi), but it is not universal. Some boxes have only one diffuser or a removable baffle. It cannot be assumed for the photographer's boxes.",
+        "Illustration wording 'Bowens-style bayonet ... slots around the rim that hold the rod ends' is roughly right, but the slots are rod holes on the ring, not on the insert rim, and the front rim uses corner pockets. Fine as a general picture."
+      ],
+      "unsupported_claims": [
+        "Brand, model, mount type and sizes are all unknown (the dossier admits this). Bowens S-type is an assumption.",
+        "The 'typical sizes' (60x90 cm rectangle, 90 to 120 cm octabox, 30x120 cm strip) and 50 to 70 cm depth were not verified. Godox 95 cm and 120 cm Bowens octaboxes exist, so the octabox range is plausible. The rest is unconfirmed.",
+        "'Grids make the light somewhat harder' is physical reasoning, not sourced. Plausible.",
+        "'Black carrying bag', 'seam line on each corner', and 'mounting bracket and tilt handle behind the ring' are generic landmarks and cannot be confirmed for these products. The tilt bracket belongs to the light stand or strobe, not the softbox.",
+        "The sentence about a 'sharp f/5.6 to f/8' and overpowering ambient light is general lighting reasoning with no source.",
+        "Claims about Canon R5 and R6 II, 85mm f/2.0, 70-200 f/2.8 and the 像素蛋糕 app come from the photographer's dictation, which I cannot see. I did not verify them.",
+        "'Discrete shapes: key, fill, accent' assignments for the three sets are assumed, not given by the photographer.",
+        "The reconciliation of B&H's 'diffusion does not soften on its own' versus ASC/Wikipedia is the researcher's own interpretation. The physics is reasonable but should not be presented as sourced.",
+        "I could not independently confirm PetaPixel and DIYPhotography article content (403 earlier). Source-level claims about shapes (octabox wraps light, strip for hair/edge) rest on search summaries only."
+      ],
+      "illustration_accuracy": "Good enough for a generic softbox, but not for a specific product. The construction (truncated pyramid or octagonal cone, black outer, silver interior, inner baffle, front diffuser attached by Velcro, optional grid, speed ring with rod holes, flexible rods to front corner pockets) matches real products such as Godox Bowens octaboxes and Profoto RFi. Problems: (1) ring size is conflated, 144 mm is the insert and the ring body is around 190 mm on Neewer; (2) the '130 mm' figure has no support; (3) the 4-rod claim for rectangles and strips is unverified; (4) 'tilt handle behind the ring' is not a softbox part; (5) the baffle and grid are optional or vary by model, so draw them as optional or removable; (6) no brand, so the logo, colours and exact proportions will be invented. Label the illustration as a generic softbox.",
+      "corrected_one_liner": "Three softboxes turn each strobe into a large, soft light source that flatters skin and eases shadows, plus a narrow strip box to add edge light on hair and shoulders.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. I ran three searches only. The 144 mm and 150 mm insert sizes, the Neewer 16-hole and 19 cm ring figures, and the 8-rod octabox layout are confirmed. Rod count for rectangles and strips, typical box sizes and the 130 mm figure are not. The product itself is unidentified, so no model-level checks were possible. The original blurb also assumes a strip box exists among the three sets, which the photographer has not confirmed, so check that before publishing."
+    }
+  },
+  {
+    "gear": {
+      "item": "Two adjustable continuous LED lights (colour, hue, brightness, colour temperature)",
+      "confirmed_model": "Not a single confirmed model: the dictation names no brand. Realistic fits are Aputure amaran (e.g. P60c RGBWW panel, 200x S bi-colour), Nanlite PavoTube II 15X (RGBWW tube), and Godox litemons (e.g. LED6R, LC500R). Shown here as a product family, not one product.",
+      "category": "Continuous LED lighting (RGB / RGBWW and bi-colour; panel and tube form factors)",
+      "what_it_is": "A continuous LED light stays switched on, so you see exactly how the light falls on a face while you shoot. This kit has two units that can change brightness, colour temperature (warm to cool white) and full colour (hue and saturation). They come in two shapes: a flat panel that gives a broad soft wash, and a slim tube that works as an accent or background light. They are also used for video.",
+      "why_pros_use_it": "Continuous light lets the photographer judge shadows, catchlights and skin tone live, which speeds up posing and helps nervous clients relax, since there is no flash popping. It is also what you use for video. Because colour is built into the light, a coloured backdrop or rim light needs no gel filters. Both Aputure and Nanlite rate their RGBWW lights at CRI 95+ and TLCI 96+, so skin tones stay natural.",
+      "key_capabilities": [
+        "Live preview: you see the lighting result before pressing the shutter",
+        "Works for photo and video with no flash timing or sync",
+        "Adjustable colour temperature from warm tungsten to cool daylight, and beyond on RGBWW models",
+        "Full-colour hue and saturation control (HSI / RGB modes), so no coloured gels are needed",
+        "Smooth dimming from low to full output",
+        "Phone-app or remote control (Aputure uses the Sidus Link Bluetooth app)",
+        "Battery power on many tube and panel models, so they are cordless",
+        "Colour-accuracy ratings (CRI/TLCI) of 95+ on the product families named here"
+      ],
+      "signature_specs": [
+        "Amaran P60c (RGBWW panel): CCT 2500K-7500K; CRI 95+, TLCI 96+; over 5,900 lux at 1 m (5600K); fixture weight about 1.9 kg (Aputure and retailer listings)",
+        "Nanlite PavoTube II 15X (RGBWW tube): CCT 2700K-12,000K; CRI about 96-97, TLCI 98; about 4.3 cm diameter x 60 cm long; about 0.96 kg (retailer listings; CRI differs between sources)",
+        "Amaran 200x S (bi-colour, not RGB): CCT 2700K-6500K; CRI 95, TLCI 96 per Aputure's help page; 200 W; Bluetooth control via Sidus Link",
+        "Godox LC500R Mini (18 in RGB wand): CRI 95, TLCI 96 per B&H listing (its CCT range was not found)",
+        "Godox LED6R (pocket RGB panel): CCT 3200K-6500K per B&H and Hypop, with Godox's catalogue giving 2800K-6500K for the LED6R/LED6Bi pair; CRI 95-96"
+      ],
+      "role_in_studio": "Soft key or fill that you can judge by eye, a coloured rim or hair light, and a gel-free coloured background wash for headshots and social-media portraits. Also the light source for any studio video clips. The two units can be set to different colours at the same time for a split-colour look.",
+      "role_in_field": "Compact, battery-powered fill or accent light for weddings and graduation portraits, such as a tube hand-held or taped to a wall for a coloured background, or a panel as portable key light at dim venues and for video. Output is much lower than a speedlight, so it suits indoors and shade better than bright sun.",
+      "pairs_with": [
+        "Canon R5 and R6 II: the live light makes exposure and white balance easy to judge on the screen, and both cameras shoot video, so the same lights serve photo and video",
+        "Studio strobes: strobes provide the power for the main light, and the LEDs add a coloured rim light or background",
+        "Softboxes and diffusion: the panel and tubes can be softened with the same modifiers",
+        "Tripods and light stands: hold the panel and tubes in position",
+        "Speedlights: the LEDs can set a mood or provide the video lighting while the speedlights handle on-location flash work"
+      ],
+      "synergy_notes": "Using flash for the key and an LED for colour is what neither does alone: flash gives crisp, freezing power that daylight and LEDs cannot match, while the LEDs add coloured edges and backgrounds that are visible live and need no gels. Setting the LED's colour temperature to match or deliberately differ from the flash gives warm-and-cool contrast.",
+      "visual_description_for_illustration": "Draw two forms. (1) PANEL: a flat, rectangular soft-light panel about 270 x 215 mm and 43 mm thick (the Amaran P60x listing gives 10.7 x 8.4 x 1.7 in; the P60c size was not found, so treat this as approximate). Matte black plastic and metal body, front face a grid of tiny LED dots under a frosted white diffuser, a rear heat-sink with vents, a small control knob and screen on the back, and a U-shaped yoke bracket at the bottom with a thumb screw for a light-stand spigot. Weight about 1.9 kg. (2) TUBE: a slim cylinder about 43 mm in diameter and 600 mm long, with a white frosted translucent tube along its full length and black rubberised end caps. One end cap carries a small control dial and buttons, a USB-C port, and a 1/4-inch thread mount, with a clip or magnet on the back. Weight about 0.96 kg. Colours on the tube can be shown as a rainbow gradient (magenta to cyan to amber) to convey RGB. Both have no visible logo in this drawing and use neutral matt black with white diffusion.",
+      "exploded_parts": [
+        "Frosted diffuser or optical cover (panel) / translucent tube (tube)",
+        "LED board with RGBWW or bi-colour emitters",
+        "Driver and control electronics with Bluetooth or wireless module",
+        "Battery pack (tube internal; panel optional or mains)",
+        "Aluminium heat-sink and cooling fan housing",
+        "Mounting yoke / bracket or end-cap mount with 1/4-inch thread"
+      ],
+      "tier": "Professional-prosumer. Aputure amaran, Nanlite PavoTube and Godox litemons are all used on working sets and carry 95+ CRI / 96+ TLCI ratings, but they cost much less than cinema-grade fixtures from the same makers.",
+      "one_line_for_website": "Two colour-adjustable continuous LED lights let us see the final look of your portrait as we shoot, and they also light video, with soft natural skin tones and tinted backdrops that need no coloured gels.",
+      "uncertainties": [
+        "The dictation gives no brand or model for the LED lights; the families named are realistic guesses only, so the exact model in the studio must be confirmed with Jake Yang",
+        "Nanlite PavoTube II 15X CRI is listed as 96 by Adorama and 97 by Clifton Cameras and Videomaker; I did not find an official Nanlite 15X sheet",
+        "Godox LED6R CCT range differs between B&H (3200-6500K) and Godox catalogue (2800-6500K, shared with LED6Bi)",
+        "Godox LC500R Mini CCT range and lux were not found; full-size LC500R CCT is listed inconsistently (2500-8500K, 2800-8500K, 2500-6500K)",
+        "Amaran P60c physical dimensions were not found; the 270 x 215 x 43 mm figure in the illustration description comes from a P60x listing and is only approximate",
+        "Amaran 200x S is bi-colour only and has no RGB; it is included as a bi-colour reference. Some listings show it as discontinued",
+        "Aputure's Bluetooth range for the 100x S/200x S differs between sources (80 m vs 100 m) and is left out of the specs",
+        "The statement that coloured backgrounds need no gels follows from RGB capability; I did not find a source test comparing it to gels",
+        "Real-world LED power vs speedlights is general knowledge and was not verified in a search"
+      ],
+      "sources": [
+        "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "https://www.aputure.com/products/amaran-p60c/",
+        "https://www.adorama.com/APAMP60CUS.html",
+        "https://www.cliftoncameras.co.uk/uploads/specifications/PavoTube%20II%2015X.pdf",
+        "https://www.videomaker.com/news/nanlites-pavotube-ii-x-leds-offers-an-insane-cct-range/",
+        "https://www.adorama.com/nnpt15x.html",
+        "https://www.abelcine.com/buy/lighting/led/nanlite-pavotube-ii-15xr-2-rgbww-led-pixel-tube-with-built-in-crmx",
+        "https://www.bhphotovideo.com/c/product/1786208-REG/godox_lc500r_mini_rgb_led_light_stick.html",
+        "https://www.bhphotovideo.com/c/product/1638683-REG/godox_led6r_rgb_pocket_size_led.html",
+        "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+        "https://procam.com/products/aputure-amaran-p60x-bi-color-led-light"
+      ]
+    },
+    "check": {
+      "item": "Two adjustable continuous LED lights (colour, hue, brightness, colour temperature); product family, not a confirmed model",
+      "corrections": [
+        "Nanlite PavoTube II 15X length: the dossier says about 60 cm; Adorama gives 1.7 x 24 in (4.3 x 60.9 cm). Use about 61 cm (2 ft). The 4.3 cm diameter and 0.96 kg weight are confirmed (Adorama, Unique Photo).",
+        "Amaran P60c dimensions are available and the dossier's 'not found' note is out of date. Aputure's help-centre spec page (help.aputure.com/en/amaran-p60c-p60x/photometrics-and-technical-specifications) gives the lamp head as 27.1 x 21.3 x 4.34 cm and 1880 g. Use these instead of the P60x-derived 270 x 215 x 43 mm figures. Close, but replace them.",
+        "Amaran P60c lux: Adorama and the Aputure product page give over 5,900 lux at 1 m (5600K), but AVL Gear cites 6,300 lux on the spec page. Say 'about 6,000 lux at 1 m' or leave the figure out.",
+        "Amaran 200x S TLCI: the dossier gives 96 'per Aputure's help page'. Aputure's product page, the Fotokoch datasheet and Glazer's list TLCI as 98. The help page does say 96, so the figure is sourced but contested. Say 'CRI 95, TLCI 96-98 depending on the Aputure document', or leave TLCI out.",
+        "Nanlite 15X TLCI: the dossier's 'TLCI 96+' blanket claim for Nanlite is wrong in direction. Retailers give TLCI 98 and CRI 96-97, so it is safe but should be worded as 'CRI 96+ and TLCI 98'.",
+        "Godox LED6R: the dossier's catalogue range of 2800-6500K and the B&H range of 3200-6500K are both confirmed as conflicting. Godox lists CRI/TLCI as 96+/97+. Do not print a CCT range for it.",
+        "Godox LC500R Mini: CRI 95 / TLCI 96 is confirmed from a retailer, with about 1580 lux at 1 m and 20 W. One manual summary lists CCT as 2500-8500K, but I could not verify it for the Mini specifically. Leave CCT out."
+      ],
+      "unsupported_claims": [
+        "That the two lights in the studio are any of Aputure, Nanlite or Godox. The brand and model are unknown, so no spec in the dossier can be attributed to the studio's actual lights without Jake Yang's confirmation.",
+        "'Output is much lower than a speedlight, so it suits indoors and shade better than bright sun.' This is general knowledge and no source was checked. It is probably true, but unverified.",
+        "'Continuous light ... helps nervous clients relax, since there is no flash popping.' This is an opinion, not a sourced fact.",
+        "'Coloured backdrop or rim light needs no gel filters.' This follows from RGB capability but no source test was found. It is reasonable, though bi-colour lights such as the 200x S cannot do it, and the dossier's wording blurs that.",
+        "Pairing with Canon R5 and R6 II is an assumption from the studio context. No source ties these lights to those cameras. Neither camera was checked for a continuous-light benefit beyond video capability.",
+        "'Professional-prosumer ... used on working sets' and 'cost much less than cinema-grade fixtures from the same makers' were not checked against any source.",
+        "The P60c is described with an optional or mains battery, a rear control knob and screen, and a fan, but none of these was checked against a source here. The Aputure page does say fixture is active-cooled and has a dial, but I did not confirm every item.",
+        "The tube-end details (USB-C port, control dial and buttons on one cap, clip or magnet on the back) and the 'internal battery' claim were not verified against a source. The Adorama listing does mention untethered operation of about 1 h 26 min, which supports the internal battery."
+      ],
+      "illustration_accuracy": "Mostly usable but with errors. Panel: size (27.1 x 21.3 x 4.34 cm) and weight (1.88 kg) are right once corrected to the P60c figures. The P60c is marketed by Aputure as a 'lensed' RGBWW panel, so the front is a dot-lens optic over the LED array, not a plain frosted white diffuser. Draw a faintly textured dotted lens grid, not milky diffusion. The yoke bracket at the bottom is plausible. Tube: 4.3 cm diameter, about 61 cm long, 0.96 kg and a frosted translucent body are right. End-cap controls, USB-C and 1/4-inch thread are plausible but not confirmed here. The two products are different brands and differ in styling, so a generic drawing should not use either brand's logo, which the brief already says. Do not draw the 200x S (a Bowens-mount COB head) or the Godox sticks, as the dossier's shapes do not describe them.",
+      "corrected_one_liner": "Two colour-adjustable LED lights that stay on, so we can see how the light falls on your face as we shoot, and they also work for video.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. The numbers for the P60c, PavoTube II 15X, 200x S and Godox sticks were checked against official or retailer pages through search summaries, not by opening each page. Release years were not supplied in the dossier and were not checked. The studio's actual brand and model remain unknown."
+    }
+  },
+  {
+    "gear": {
+      "item": "Professional tripods",
+      "confirmed_model": "Not identified: the dictation gave no brand or model. The Manfrotto 055 carbon fibre 3-section (MT055CXPRO3) is used below as a representative example of a studio and wedding tripod, not as a confirmed studio item.",
+      "category": "Camera support (tripods and heads)",
+      "what_it_is": "A tripod is a three-legged stand that holds the camera perfectly still and at a repeatable height and angle. The studio kit lists \"tripods\" in the plural, with no brand or model. For wedding and portrait work this usually means a sturdy photo tripod with a ball head. A fluid video head may be added for filming, and a geared head for precise framing.",
+      "why_pros_use_it": "Locking the camera off lets a photographer take identical frames for group shots, so people can be added or swapped between frames. It also allows slow shutter speeds without blur and tethered studio shooting, and it frees the photographer to talk with the subject instead of holding the camera. Carbon fibre is lighter to carry between wedding venues. Aluminium costs 30-50% less and suits a fixed studio. Retailer and brand sources agree the head matters about as much as the legs.",
+      "key_capabilities": [
+        "Holds the camera at a fixed framing so group shots and retakes match exactly",
+        "Allows slow shutter speeds for low-light, long-exposure and night-time wedding scenes",
+        "Supports tethered studio shooting with the camera locked off and a laptop connected",
+        "Ball head: fast repositioning for candid or changing compositions",
+        "Geared head: fine, precise adjustment on each axis, slower to use",
+        "Fluid head: smooth, damped pans and tilts for video",
+        "Optional horizontal 90-degree centre column on some models, for overhead or low-angle shots"
+      ],
+      "signature_specs": [
+        "Manfrotto MT055CXPRO3 (representative example): about 2.1 kg, per Manfrotto",
+        "Maximum height about 170 cm (67 in), per Manfrotto and B&H",
+        "Minimum height about 9 cm, closed length about 63 cm, per Manfrotto",
+        "Tripod load rating listed at 20 kg (44 lb) by B&H. Kit listings show lower figures, probably because of the attached head, so check the head's own rating",
+        "3 leg sections with quick-release lever locks (Manfrotto Quick Power Lock)",
+        "Carbon fibre weight saving over aluminium: roughly 25-30% in one guide. Another user measured a gap of at most 2 lb, so the figure is contested"
+      ],
+      "role_in_studio": "Holds the camera locked off for consistent headshots and group portraits. It also holds the body for tethered shooting to a laptop or monitor, so the client can see each frame live. With a fluid head it supports short video clips or behind-the-scenes content. Aluminium is a sensible choice here because weight does not matter, it costs less and it is heavier in wind or when knocked.",
+      "role_in_field": "On location at weddings and graduations it steadies the camera for ceremony shots, low-light venues and long exposures. It keeps framing the same across a series of group shots, and a carbon fibre tripod is lighter to carry between venues. One retailer notes that a light travel tripod with a ball head would not carry a 400mm f/2.8, so the load rating must match the heaviest lens.",
+      "pairs_with": [
+        "Canon R5 and R6 II bodies: these mount on the tripod through a quick-release plate on the head",
+        "Canon 24-70mm f/2.8 and 70-200mm f/2.8: the heaviest lens sets the minimum head and tripod load rating, and the 70-200 may need a tripod-collar mount",
+        "Studio strobes and softboxes: the camera stays fixed while lights are moved, so lighting changes between shots can be compared",
+        "Lightroom tethered capture: the locked-off camera feeds images straight into the software for review",
+        "Sony a6300 portable kit: a small travel tripod or tabletop support suits it better than the full-size one"
+      ],
+      "synergy_notes": "A fixed camera and a repeatable position let the photographer change lights, poses or people while the framing stays identical. This makes tethered review in Lightroom meaningful and makes later compositing of group shots possible. Neither the tripod nor the software achieves that alone.",
+      "visual_description_for_illustration": "Generic professional tripod, using the Manfrotto 055 carbon fibre 3-section as the geometric reference. Only height (about 170 cm extended), closed length (about 63 cm) and weight (about 2.1 kg) are confirmed; other dimensions are approximate. Three round carbon-fibre tube legs, matt black with a subtle woven texture, splay symmetrically 120 degrees apart from a central metal hub (the crown) at the top. The crown is a magnesium or aluminium casting, black or dark grey with silver or red accents. Each leg has three telescoping tube sections, thickest at the top and thinnest at the bottom, with a flip-lever lock at each of the two joints. Legs end in black rubber feet, slightly flared. Leg angle can be set at several positions. A vertical centre column about 3 cm wide rises from the crown (on the 90-degree variant it can be swung horizontal), topped by a ball head: a chrome or black sphere about 4 to 5 cm across in a socket, with a side locking knob, a base panning knob and a rectangular quick-release plate about 5 x 4 cm on top with a safety lock. Footprint with legs fully splayed is about 80 to 100 cm across on flat ground.",
+      "exploded_parts": [
+        "Camera and quick-release plate (top)",
+        "Tripod head: ball head, geared head or fluid video head",
+        "Centre column (vertical or 90-degree horizontal)",
+        "Crown or hub casting with leg-angle locks",
+        "Three telescoping legs with lever locks (3 or 4 sections)",
+        "Rubber feet, with optional spiked feet and a hook for a weight bag"
+      ],
+      "tier": "Professional. A sturdy full-size photo tripod with a rated load well above the camera and lens is used for paid work. The studio did not name its models, so this tier is an assumption.",
+      "one_line_for_website": "A solid tripod keeps each frame precisely repeatable, so group portraits, long exposures and tethered studio sessions come out consistent and sharp.",
+      "uncertainties": [
+        "Brand, model, material (carbon vs aluminium) and head type of the studio's tripods are unknown. The dictation said only 'tripods'. The Manfrotto 055 is an illustrative example, not a confirmed studio item.",
+        "The number of tripods and heads is unconfirmed.",
+        "Load ratings differ between retailer listings (44 lb for the legs alone vs 16-20 lb for kits). The head is probably the limit, but no source states this explicitly.",
+        "Carbon fibre vibration-damping claims come mostly from vendor blogs and conflict with each other. Independent tests were not found.",
+        "Exact dimensions in the illustration description other than height, closed length and weight are approximations from general knowledge.",
+        "No source specifically addressed wedding or portrait tripod use. The role descriptions are partly general knowledge."
+      ],
+      "sources": [
+        "https://www.manfrotto.com/us-en/055-carbon-fiber-3-section-tripod-with-horizontal-column-mt055cxpro3",
+        "https://www.bhphotovideo.com/c/product/1034140-REG/manfrotto_mt055cxpro3_carbon_fiber_tripod.html/overview",
+        "https://www.adorama.com/BG055CXPRO3.html",
+        "https://www.locationscout.net/blog/25-carbon-fiber-vs-aluminium-tripod-which-one-is-better-for-you",
+        "https://www.bhphotovideo.com/explora/video/buying-guide/fluid-head-vs-ball-head-video",
+        "https://www.manfrotto.com/se-sv/kopguider/heads-tripod-heads-choose/",
+        "https://fstoppers.com/gear/guide-different-tripod-heads-and-when-you-need-them-546702",
+        "https://www.smallrig.com/global/blog/Carbon-Fiber-vs-Aluminum-Camera-Tripods-Features-Advantages-and-More.html"
+      ]
+    },
+    "check": {
+      "item": "Professional tripods (representative example: Manfrotto 055 carbon fibre 3-section, MT055CXPRO3)",
+      "corrections": [
+        "Closed length: dossier says about 63 cm per Manfrotto. Manfrotto's own spec does say 63 cm, but B&H, Procam and Adorama list about 61 cm (24 in). Say 'about 61-63 cm' or cite Manfrotto only.",
+        "Minimum height: 'about 9 cm' matches Manfrotto (9 cm); B&H lists 3.5 in / 8.9 cm. OK.",
+        "Weight: Manfrotto 2.1 kg is confirmed; retailers list about 2.0 kg (4.3-4.4 lb). Present as 'about 2 kg'.",
+        "Illustration, leg angle: dossier says 'Leg angle can be set at several positions' and 'legs splay symmetrically 120 degrees apart'. Manfrotto lists four leg-angle positions (25, 46, 66, 88 degrees), which should be stated. Three legs at 120 degrees apart in plan view is geometrically fine.",
+        "Illustration, centre column: dossier says 'about 3 cm wide'. Manfrotto lists a 28 mm column tube, so 'about 2.8 cm' is the supported figure.",
+        "Illustration, leg tubes: Manfrotto lists leg diameters of 29.2, 24.8 and 20.4 mm, so the legs are much thinner than the drawing might suggest. The dossier gives no figures.",
+        "Quick Power Lock is the Manfrotto name for the flip-lever system, which fits. Manfrotto's own 055 page describes the Quick Power Lock system, so no correction is needed there.",
+        "Load rating: B&H and Procam list 44 lb / 20 kg for the bare legs, which the dossier reports correctly. Full Compass lists about 19.8 lb (9 kg), and Adorama about 9 kg, for the same legs. So the 'kit listings show lower figures' explanation is only partly right: some retailers list the lower figure for the bare tripod. Do not publish any load figure without the Manfrotto spec sheet."
+      ],
+      "unsupported_claims": [
+        "Maximum height of about 170 cm (67 in) is confirmed by Manfrotto and B&H. It is with the column fully raised; 55 in / 140 cm with the column down. The dossier does not make this distinction.",
+        "'Aluminium costs 30-50% less' is a general-knowledge figure; no source was verified.",
+        "'Carbon fibre weight saving roughly 25-30%' and the '2 lb at most' user measurement come from third-party guides that were not re-verified. The dossier labels them contested. For this model, Manfrotto's own aluminium 055 is 2.5 kg versus 2.1 kg carbon, a gap of about 16%.",
+        "Crown described as 'magnesium or aluminium casting, black or dark grey with silver or red accents'. No source was found confirming the material or colour accents. The Manfrotto 055 crown is commonly described as magnesium, but this was not confirmed.",
+        "Ball head 'chrome or black sphere about 4 to 5 cm' with a 5 x 4 cm plate: unverified. The MT055CXPRO3 is legs only, so the head is generic. The Manfrotto 055 does not include a head.",
+        "Rubber feet: Digital Camera World lists rubber pads, but Manfrotto's own pages did not mention them in what was retrieved. 'Slightly flared' feet and 'subtle woven texture' are unverified.",
+        "Footprint of 80 to 100 cm is an estimate. It was not verified from any source and is easy to get wrong at the 88-degree setting.",
+        "Release year: the dossier gives none, and none could be confirmed. The MT055CXPRO3 was on sale by about early 2022, which is inferred from a B&H Q&A, not stated. Manfrotto's 055 line goes back to 2014. Do not publish a year.",
+        "The 90-degree horizontal column is confirmed for this model ('with horizontal column'). The claim that it makes overhead and low-angle shots possible is reasonable but not verified against a source.",
+        "Compatibility claims (Canon R5/R6 II, 24-70 and 70-200 f/2.8, Sony a6300) and the 'a light travel tripod would not carry a 400mm f/2.8' claim come from general knowledge. The dossier admits the studio's actual models are unknown.",
+        "'Retailer and brand sources agree the head matters about as much as the legs' is a loose paraphrase. It was not checked against the sources listed.",
+        "The dossier's most important caveat stands: nothing confirms that the studio uses this Manfrotto. Do not present it as the studio's item."
+      ],
+      "illustration_accuracy": "Mostly accurate as a generic 3-section carbon tripod. Confirmed by search: three telescoping sections, flip-lever locks, a 90-degree horizontal column option, a 28 mm centre column, four leg-angle stops (25, 46, 66, 88 degrees), 170 cm maximum height and about 9 cm minimum height. Missing: the four angle stops and the leg tube diameters (29.2, 24.8 and 20.4 mm). The legs should look slim and the column about 2.8 cm, not 3 cm. The crown material and accents, the head dimensions, the foot shape and the footprint are unverified estimates. The MT055CXPRO3 is legs only, so any head drawn on top is generic and should not be labelled Manfrotto. Safe to draw generically; do not label it as the studio's actual tripod.",
+      "corrected_one_liner": "A sturdy tripod keeps the camera locked in place, so group portraits, long exposures and tethered studio sessions stay consistent and sharp.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. The Manfrotto weight, height and angle specs were confirmed through search summaries. I could not fetch the Manfrotto page directly (HTTP 429), so the numbers come from search snippets. The load rating, release year and several illustration details could not be confirmed."
+    }
+  },
+  {
+    "gear": {
+      "item": "Adobe Lightroom",
+      "confirmed_model": "Adobe Lightroom Classic (desktop, catalogue-based) and Adobe Lightroom (cloud-based, formerly Lightroom CC)",
+      "category": "Software: raw processing, colour grading and photo catalogue management",
+      "what_it_is": "Lightroom is Adobe's photo-editing and photo-library software. It is sold in two forms. Lightroom Classic is the desktop-only version, with originals kept on the studio's own drives. Lightroom (the cloud version, formerly Lightroom CC) works across desktop, mobile and web, and keeps originals in Adobe's cloud. Both edit raw files without altering the original (non-destructive editing, which is general Lightroom behaviour that my searches did not confirm on an Adobe page). The Classic product page describes it as the more comprehensive of the two and the cloud version as the more streamlined one.",
+      "why_pros_use_it": "A working studio shooting thousands of frames per event needs one tool to sort, grade and deliver them. Classic's local catalogue, the Develop module, and the ability to apply one tuned look across a whole set at once make that possible. Adobe's comparison says Classic has features the cloud version lacks, including plugin support, virtual copies and a history panel. It has more masking options as well (those details come from 2019-2020 sources, so treat them as possibly dated). The editing is also non-destructive, so a client who later wants a different look can have one without any loss to the original file. Classic is the version a studio like JJ Studio would normally use. The inventory only says \"Adobe Lightroom\", so which edition the studio runs is not confirmed.",
+      "key_capabilities": [
+        "Raw processing of camera files in the Develop module, with tone and colour sliders",
+        "Colour Grading panel: separate hue and saturation for shadows, midtones and highlights, with Blending and Balance controls",
+        "Colour Mixer / HSL-style targeted control of individual colours (for example skin tones versus foliage)",
+        "Presets that save a look and apply it to many photos at once; sync and copy of settings across a set",
+        "Local catalogue of originals on the studio's own drives (Classic), with manual keywords for organisation",
+        "Assisted Culling: AI picks the best frames from large sets; current Adobe pages mention Eye Focus and Eyes Open scores per face, duplicate stacking, and import filters carrying into culling",
+        "Tethered capture: shoot straight into Lightroom Classic from a connected camera (Canon EOS R5 appears on Adobe's supported list)",
+        "Export presets: file type, size, sRGB colour space, output sharpening for screen or print, and a copyright watermark option, saved for reuse",
+        "Recent Classic releases add AI masking, depth maps, and (per Adobe's community announcement) colour grading inside individual masks"
+      ],
+      "signature_specs": [
+        "Two editions: Lightroom Classic (originals stored locally, desktop only) and Lightroom (originals in the cloud, desktop, mobile and web)",
+        "Colour Grading: three tonal ranges (shadows, midtones, highlights), each with its own hue and saturation, plus Blending and Balance sliders",
+        "Built-in export preset example: 'For Email (Hard Drive)' gives sRGB JPEG, 640 px longest side, medium quality, 72 ppi",
+        "Output Sharpening targets: Screen, Matte Paper or Glossy Paper, at Low, Standard or High",
+        "Tethered support: Canon EOS R5 is on Adobe's list (one regional page shows it from Classic 10.2)"
+      ],
+      "role_in_studio": "This is where the studio's colour look is made. Raw files from the Canon R5 and R6 II are imported into a catalogue, sorted, graded to a consistent look, and exported for the client. Shooting tethered, with the camera connected to a computer, lets the photographer and client check frames at full size on screen during a headshot or portrait session.",
+      "role_in_field": "On location, mainly at weddings and graduations, it is the back-end tool. Thousands of frames are copied into the catalogue after the event, culled (sorted, with Assisted Culling available as an aid), graded and exported. The cloud edition's mobile app could handle quick checks away from the desk, but I did not confirm that the studio uses it.",
+      "pairs_with": [
+        "Canon EOS R5 and R6 II: supply the raw files that Lightroom develops. R5 tethering is on Adobe's list; R6 II tethering is mentioned in a community source but I did not confirm it on Adobe's page.",
+        "Studio strobes and softboxes: lighting is set at the shoot, and consistent lighting makes a consistent grade easier to apply across a set.",
+        "Portrait-retouching app 像素蛋糕 (Pixel Cake): Lightroom handles colour and tone across the whole gallery; the retouching app handles finer skin and portrait finishing on selected images. This division of labour is my inference from the inventory, not a confirmed workflow.",
+        "Sony a6300 kit: its raw files can also go into the same catalogue (inference, I did not check a15 raw support for this body)."
+      ],
+      "synergy_notes": "Lightroom's value comes from combining it with consistent capture. When the lighting and camera settings are repeatable, a saved preset gives the same look to every frame, and the photographer then only fine-tunes exposure and white balance per image. Pairing tethered shooting with a saved preset lets the client see the intended colour look during the session, not weeks later. Together with the AI-assisted culling, this shortens the path from thousands of frames to a finished gallery. Neither the hardware nor the software alone produces a gallery with a unified look.",
+      "visual_description_for_illustration": "Lightroom is software, so there is no physical object to draw. For an isometric technical diagram, depict it as a floating desktop application window on a computer monitor. Lightroom Classic uses a dark charcoal-grey interface (the exact greys are from general knowledge, not confirmed in my searches), with a large photo in the centre, a left-hand panel of presets and catalogue folders, and a right-hand stack of editing panels. The Develop module's right-hand panels include Basic, Tone Curve, Colour Mixer, Colour Grading, Detail and Calibration. The Colour Grading panel shows three colour wheels for shadows, midtones and highlights. A film-strip of thumbnails runs along the bottom. A row of module names (Library, Develop, and others) sits at the top right. Its icon is a dark blue rounded square with the letters Lr in light blue; the cloud edition is a similar blue icon. The proportions of the window are my illustration choice, not a product measurement. Suggested props: a camera cable running from a Canon body to the computer to show tethered shooting, and a stack of external drives to show the local catalogue.",
+      "exploded_parts": [
+        "Application window (outermost): the Library module with catalogue, folders, ratings, flags and Assisted Culling",
+        "Develop module: raw processing panels (Basic, Tone Curve, Colour Mixer, Colour Grading, Detail, Calibration), plus masking tools",
+        "Presets and profiles layer: saved looks applied across many images",
+        "Tethered capture bridge: live link from the camera into the catalogue",
+        "Export pipeline: export presets covering file type, size, colour space, sharpening and watermark",
+        "Catalogue and originals (innermost): the database of edit instructions plus the untouched raw files on local drives"
+      ],
+      "tier": "Professional: Adobe's own comparison calls Classic the most comprehensive of its two Lightroom apps, and its catalogue, tethering, masking and batch tools suit high-volume paid work.",
+      "one_line_for_website": "Every gallery is graded in Adobe Lightroom, so the colour and mood stay consistent from the first frame to the last.",
+      "uncertainties": [
+        "The inventory says only 'Adobe Lightroom'. I could not confirm whether JJ Studio uses Lightroom Classic or the cloud version; Classic is the likelier fit for a studio with a catalogue and tethering needs.",
+        "Current version numbers are inconsistent across Adobe pages. One search showed Classic 15.6 (September 2026) as the newest, another showed 'Lightroom Classic 16.0 (November 2026)' from an Adobe community announcement. I left version numbers out of the specs.",
+        "Whether Assisted Culling is still labelled Early Access was not confirmed.",
+        "Adobe's Classic versus cloud comparison details such as plugin support, virtual copies and masking come largely from 2019-2020 sources and may have changed.",
+        "R5 tethering is on Adobe's list but the minimum version came from one regional page. R6 II tethering was only mentioned in a community post, not confirmed on Adobe's page.",
+        "I did not find an Adobe page confirming raw support for the Sony a6300, the camera-matching profiles, or the non-destructive editing behaviour. These are general knowledge or inference and are labelled as such.",
+        "The claim about colour consistency being a mark of professionalism is a general industry argument, not a sourced fact. The specifics of the studio's own presets, and whether presets are shared across both Canon bodies, were not available.",
+        "Interface colours and the Lr icon description come from general knowledge, not from my searches."
+      ],
+      "sources": [
+        "https://www.adobe.com/products/photoshop-lightroom-classic/lightroom-cc-vs-lightroom-classic.html",
+        "https://helpx.adobe.com/lightroom-classic/help/image-tone-color.html",
+        "https://helpx.adobe.com/lightroom-classic/help/export-presets-settings-plug-ins.html",
+        "https://helpx.adobe.com/lightroom-classic/desktop/kb/tethered-camera-support.html",
+        "https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/whats-new.html",
+        "https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/apply-presets.html",
+        "https://community.adobe.com/announcements-673/lightroom-classic-16-0-is-here-ai-blemish-removal-depth-maps-mask-color-grading-glow-effects-more-1653735",
+        "https://www.techradar.com/pro/software-services/adobe-lightroom-classic-2026-review"
+      ]
+    },
+    "check": {
+      "item": "Adobe Lightroom (Lightroom Classic and cloud Lightroom)",
+      "corrections": [
+        "Colour Grading spec is incomplete: besides shadows, midtones and highlights there is also a Global wheel, and each range has a Luminance slider as well as hue and saturation (Adobe blog 'Introducing Color Grading', Oct 2020; PetaPixel guide). 'Three tonal ranges... each with hue and saturation, plus Blending and Balance' is not wrong but leaves out Global and Luminance. Suggested wording: 'Colour Grading: shadows, midtones, highlights and global wheels, each with hue, saturation and luminance, plus Blending and Balance sliders.'",
+        "Version uncertainty is now resolved: Lightroom Classic 16.0 was released in November 2026 (Adobe community announcement; PetaPixel 10 Nov 2026; Newsshooter 10 Nov 2026). The '15.6 (September 2026)' figure is the previous release. The dossier's 16.0 note is correct and 15.6 is simply superseded. Still, keep version numbers off the website.",
+        "R6 Mark II tethering is no longer 'unconfirmed': Adobe's tethered camera support page lists the Canon EOS R6 Mark II (regional copies show minimum 13.3 or 14.2, so the minimum version is inconsistent). The dossier should not say it is only a community claim. The EOS R5 is on the list per the dossier, but my search surfaced only R5 Mark II (14.4) in snippets; I could not re-confirm the original R5 'from 10.2' minimum, so do not publish a minimum version.",
+        "Lightroom Classic 16.0 'colour grading in masks' is confirmed (Adobe release notes via search), and so are AI depth masks (AI-generated depth map when none is embedded) and blemish removal. The dossier's 'AI masking, depth maps' line is supported.",
+        "For Email (Hard Drive) preset is confirmed: sRGB JPEG, 640 px max, medium quality, 72 ppi (Adobe export-presets help page, several locales).",
+        "Output sharpening (Screen, Matte Paper, Glossy Paper at Low/Standard/High) and the Classic-vs-cloud storage split (Classic originals local, cloud version originals in Adobe's cloud, desktop/mobile/web) match Adobe's material; I did not independently re-open the sharpening page this run, but it is long-standing documented behaviour."
+      ],
+      "unsupported_claims": [
+        "Non-destructive editing: true and long-standing Lightroom behaviour, but no Adobe page was confirmed in this check.",
+        "Colour Mixer 'HSL-style' targeted colour control, and the Develop panel list (Basic, Tone Curve, Colour Mixer, Colour Grading, Detail, Calibration): consistent with my knowledge of the product but not confirmed by a search result. The list is also not exhaustive (Lens Corrections, Transform, Effects, Optics etc. also exist), so 'include' is fine, 'consist of' would not be.",
+        "Interface description (dark charcoal grey, left panel of presets and catalogue folders, right panel stack, filmstrip at bottom, module names at top right) is accurate from general knowledge but unconfirmed here. Note that the left panel contents differ by module: in Library it is Catalog/Folders/Collections; in Develop it is Navigator/Presets/Snapshots/History/Collections. The module row also includes Map, Book, Slideshow, Print and Web.",
+        "Icon description: 'dark blue rounded square with Lr in light blue' is approximately right but unverified; Classic and cloud icons are similar and I could not confirm distinguishing details. Do not draw the cloud edition's icon from this description.",
+        "Classic-vs-cloud feature differences (plugin support, virtual copies, history panel, more masking options): from 2019-2020 era sources; cloud Lightroom has since gained history and more masking, so these may be outdated. Do not publish them as current.",
+        "'Classic has no AI search / cloud has AI search' style claims and the Classic 'most comprehensive' tier wording were not re-verified on Adobe's current page.",
+        "Assisted Culling details (Eye Focus, Eyes Open scores, duplicate stacking): search confirmed Assisted Culling improvements in 15.2 and duplicate stacking in 15.5, but not the Eye Focus/Eyes Open scores specifically, and Early Access status is unknown.",
+        "Sony a6300 raw support in Lightroom: not confirmed (almost certainly supported, since a6300 is an old, well-known body, but not verified here).",
+        "Which edition JJ Studio uses (Classic vs cloud) is not confirmed; the website must not name the edition unless the photographer confirms.",
+        "Claim that the studio uses tethered shooting, a shared preset across both Canon bodies, and the Pixel Cake division of labour are inference, not product facts. They must be checked with the photographer before being stated publicly."
+      ],
+      "illustration_accuracy": "Mostly accurate and usable for an isometric software-window diagram. Fix: (1) show Colour Grading with four wheels (shadows, midtones, highlights, plus Global) or at least do not imply only three exist; (2) the left panel is module-dependent (Navigator/Presets/Snapshots/History/Collections in Develop; Catalog/Folders/Collections in Library), so pick one module and draw its panels; (3) module row is Library, Develop, Map, Book, Slideshow, Print, Web; (4) the icon should be drawn generically (dark blue square, light-blue 'Lr') and not claimed as an exact brand reproduction; (5) a Canon cable and external drives as props are fine as illustration choices. Using the Adobe logo or icon in a published image may raise trademark concerns, so consider a generic stylised window instead.",
+      "corrected_one_liner": "Every gallery is colour-graded in Adobe Lightroom, so the look stays consistent from the first frame to the last.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. Core product facts (two editions, export preset numbers, colour grading controls, version 16.0 timing, R6 Mark II on Adobe's tethering list) are confirmed; several secondary claims are general knowledge or rely on older sources. One minor point on the one-liner: 'graded in Adobe Lightroom' assumes all galleries go through it, which only the photographer can confirm, and the original wording 'mood' is soft but harmless. The cleaned version drops 'mood' and the 'Every gallery' claim should be kept only if true."
+    }
+  },
+  {
+    "gear": {
+      "item": "像素蛋糕 (Pixel Cake) portrait retouching software",
+      "confirmed_model": "PixCake (像素蛋糕), by Xiamen Truesight Technology Co., Ltd. (厦门真景科技有限公司)",
+      "category": "Software - AI portrait retouching (desktop, with iOS/iPad apps)",
+      "what_it_is": "PixCake (像素蛋糕) is Chinese AI retouching software built for portrait and commercial photographers. It automatically cleans skin, reshapes face and body, and applies colour styles, and it can apply one retouching recipe across a whole batch of photos. It is used after the shoot, to turn selected frames into finished portraits.",
+      "why_pros_use_it": "It cuts the time spent on repetitive skin cleanup so the photographer can deliver large sets quickly. Its neutral-gray skin method is described as removing blemishes while keeping real skin texture, so faces don't look plastic. Batch processing groups people by category (gender and age) and applies matching settings, which keeps a consistent look across a client set.",
+      "key_capabilities": [
+        "AI removal of facial and body blemishes",
+        "Neutral-gray skin retouching that keeps skin texture, plus a 'texture skin' (质感肌) preset",
+        "Batch processing: people sorted by gender/age category, presets applied across many photos, sample-then-apply workflow",
+        "Face slimming, facial contour and feature adjustment, face lifting, neck and body shaping",
+        "AI colour styles, AI colour matching from a reference image, and 100+ colour-grading tools",
+        "16-bit 'AI Raw' engine for RAW import and conversion",
+        "Secondary tools reported by third-party listings: AI sky replacement, object removal, passer-by removal",
+        "Desktop plus iOS and iPad apps"
+      ],
+      "signature_specs": [
+        "Developer: Xiamen Truesight Technology Co., Ltd. (厦门真景科技有限公司), named on the official site and the App Store",
+        "RAW engine: 16-bit 'AI Raw' (per official site)",
+        "Colour tools: '100+' grading tools (per official site marketing)",
+        "iOS subscription listed at CNY 19.9/month and CNY 238/year (App Store, may change; not important to clients)"
+      ],
+      "role_in_studio": "The skin-and-shape retouching stage for headshots, social portraits and wedding portraits. Lightroom handles RAW culling, exposure and colour consistency. PixCake then handles blemish cleanup, skin smoothing that keeps texture, and light face and body reshaping. Files are then exported for delivery.",
+      "role_in_field": "Not used in field. It is post-production software, though the iOS/iPad apps exist and could in principle be used for quick on-location previews (not confirmed as part of JJ Studio's workflow).",
+      "pairs_with": [
+        "Adobe Lightroom: Lightroom for raw development and colour, PixCake for skin and shape retouching of the selected frames",
+        "Canon EOS R5 and R6 II: supply the RAW files that go through the Lightroom and PixCake pipeline",
+        "Studio strobes and softboxes: clean, consistent studio lighting gives batch retouching more uniform input, so one preset fits more frames"
+      ],
+      "synergy_notes": "Batch AI retouching only works well on consistent files. Graduation days produce hundreds of similar portraits under the same lighting. Lightroom normalises exposure and colour across the set, PixCake applies one skin and shaping recipe to everyone (grouped by category), and the photographer spends hand-retouching time only on hero images, such as weddings and personal headshots. The client gets faster turnaround without every face looking the same. This workflow is an inference from the product's documented features; the studio's exact steps were not confirmed.",
+      "visual_description_for_illustration": "Software, not a physical object. Illustrate it as a desktop application window on a laptop or monitor, not a device. Suggested depiction: a dark-themed editing window with a central portrait canvas, a left filmstrip of thumbnails for batch selection, and a right-hand panel of sliders (skin, face, body, colour). A split before/after view on the portrait works well. Logo: PixCake's exact logo and colour scheme were not confirmed here, so use a neutral generic icon (for example a rounded-square app icon) rather than inventing branding. The name suggests a cake motif, but this was not verified.",
+      "exploded_parts": [
+        "Import and AI RAW conversion engine",
+        "Portrait detection and categorisation (gender/age grouping)",
+        "Skin retouching layer (blemish removal, neutral-gray texture-preserving smoothing)",
+        "Face and body reshaping tools",
+        "Colour grading and AI colour-matching module",
+        "Batch preset engine (sample photo applied to a set)",
+        "Export and delivery"
+      ],
+      "tier": "Professional / commercial-grade: marketed by its maker to professional photography studios and used in commercial portrait workflows, though sold as an affordable subscription rather than as high-end enterprise software.",
+      "one_line_for_website": "Every portrait is retouched with care for skin texture and natural shape, so a full graduation set is delivered quickly and still looks like real people.",
+      "uncertainties": [
+        "The official English name 'PixCake' is inferred from the product's URLs (pixcakeai.com) and third-party listings. The official site page itself did not state an English name.",
+        "A link between PixCake and 思锐 / Hornbill / SIRUI was NOT found. The official site does not mention it, and searches did not support it. Treat the reported link as unconfirmed and do not state it on the website.",
+        "Some aggregator listings name the developer 'Xiamen Xiangtian Technology Co., Ltd.', while the official site and App Store name Xiamen Truesight Technology Co., Ltd. (厦门真景科技有限公司). I used the official name; the discrepancy is unexplained.",
+        "Dodge and burn is not mentioned on the official page that was fetched, so I could not confirm it as a feature. The neutral-gray method it describes is closely related, but they are not the same thing.",
+        "Current pricing, version numbers and release date were not confirmed and are left out. The release date is unknown.",
+        "Which edition (desktop vs iOS) and which features JJ Studio actually uses was not confirmed. The workflow described is an inference from the dictated inventory.",
+        "The official site was read through a summarising fetch tool, so the feature list reflects its summary and not a line-by-line read."
+      ],
+      "sources": [
+        "https://www.pixcakeai.com",
+        "https://apps.apple.com/cn/app/id6743614900",
+        "https://mergeek.com/en/latest/xN5QXAg390PApg0e",
+        "https://moge.ai/product/pixcake",
+        "https://ustack.app/products/pixcakeai",
+        "https://www.aitoolsspace.com/en/tools/pixcake",
+        "https://cj.sina.com.cn/articles/view/7624285856/1c6715ea002002dz2o"
+      ],
+      "released": "Unknown; not confirmed in the sources found"
+    },
+    "check": {
+      "item": "PixCake / 像素蛋糕 portrait retouching software (dossier check)",
+      "corrections": [
+        "iOS annual price: the dossier says CNY 238/year. The App Store page I fetched lists CNY 198/year plus a separate CNY 178 annual item, and a search summary said 238 and 198 appear on different versions. 19.9/month is confirmed. Drop prices from the website, or say 'subscription'. Source: https://apps.apple.com/cn/app/id6743614900",
+        "Platforms: the official site confirms desktop (PC) and iPad, and lists a 'mobile' version without naming iOS. The App Store listing (id6743614900) and the separate iPad listing (id6447539504) support iOS and iPad. 'Desktop plus iOS and iPad' is acceptable but the iOS wording rests on the App Store, not the site.",
+        "Developer name: Xiamen Truesight Technology (厦门真景科技有限公司) is confirmed by the official site logo alt text and the App Store. The 'Xiamen Xiangtian' variant in the dossier's uncertainties came from an aggregator (moge.ai), which itself equates it with 厦门真景; treat it as a third-party mistranslation.",
+        "'Official English name PixCake not stated on site': the site gives no English name in page text. The App Store copyright line reads '(c) 2026 PixCake', which supports 'PixCake' as the English name. The dossier's uncertainty can be relaxed.",
+        "Dossier's 'secondary tools' (sky replacement, passer-by removal) are supported by the App Store page (sky replacement, 'AI bystander removal'). 'Object removal' and 'background repair' are listed on the App Store. These can be called confirmed, not merely 'third-party reported'."
+      ],
+      "unsupported_claims": [
+        "Release year: not confirmed. The App Store shows no first-release date and no source found gives one. Correctly left out; do not state a year.",
+        "'Neutral-gray method keeps real skin texture so faces don't look plastic': this is the vendor's and promotional articles' own marketing claim (china.com article, Feb 2026), not independent evidence. Fine to say 'designed to keep skin texture', not as a proven result.",
+        "'Texture skin (质感肌) preset': I could not confirm a feature by that exact name. The App Store only mentions 'skin tone choice + skin texture' adjustments. Unsupported as a named preset.",
+        "'Face slimming, face lifting, neck and body shaping': the App Store confirms leg slimming, face lifting, jaw correction and skin adjustment. 'Neck shaping' and 'face slimming' are not directly confirmed in what I fetched.",
+        "'Marketed to professional photography studios / professional or commercial grade' tier: the App Store title says 'professional-grade AI retouching' and the iPad listing says 'commercial-grade', so this is vendor marketing. It is not an independent assessment.",
+        "Pairing and workflow claims (Lightroom, Canon EOS R5/R6 II, strobes, graduation-day workflow, hero images) are the dossier's inference about JJ Studio, not verifiable product facts. Do not present them as how the studio works unless the studio confirms.",
+        "'Does a PixCake-SIRUI/Hornbill link exist': nothing found; correctly excluded.",
+        "Dodge and burn: not confirmed, correctly excluded.",
+        "Dark-themed UI: not confirmed (the official site does not state a theme)."
+      ],
+      "illustration_accuracy": "Mostly safe because it is deliberately generic. Not verifiable: the 'dark-themed window', the left filmstrip, and the right slider panel. The site mentions a '10.0 refreshed UI' and the App Store mentions split-screen before/after editing, so a before/after view is supported. The logo and colours are unconfirmed, so a neutral icon is correct. 'Cake motif' is unverified; the name only means 'pixel cake', and the sister products are 像素苏打, 像素芝士 and 像素吐司, so a food-pun naming family exists. Recommend labelling any illustration as a generic editing UI and not drawing PixCake's actual interface or logo.",
+      "corrected_one_liner": "PixCake (像素蛋糕) is AI retouching software that cleans skin while keeping its texture, so a full set of portraits can be finished quickly and consistently.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium. Name, developer, 16-bit AI Raw engine, '100+' colour tools, person-category batch processing, and desktop/iPad platforms are confirmed on the official site or App Store. The iOS annual price is wrong or inconsistent. Release year, the 'texture skin' preset name, the UI theme, and all studio-workflow claims could not be verified. Only the official site and App Store pages were fetched, via a summarising tool, so details are not line-by-line."
+    }
+  },
+  {
+    "gear": {
+      "item": "Sony Alpha a6300 portable kit (camera body plus \"18-300mm\" travel zoom)",
+      "confirmed_model": "Sony Alpha 6300 (ILCE-6300) with Tamron 18-300mm F/3.5-6.3 Di III-A VC VXD (Model B061, Sony E-mount)",
+      "category": "Compact APS-C mirrorless camera with all-in-one superzoom lens (secondary/travel kit)",
+      "what_it_is": "The Sony a6300 is a small mirrorless camera with a 24-megapixel APS-C sensor, announced in February 2016. Paired with Tamron's 18-300mm superzoom, it becomes a one-lens kit that covers wide-angle to long telephoto. The lens identification is the likeliest reading of the dictated \"18-300mm\", not a confirmed statement from the photographer.",
+      "why_pros_use_it": "A working photographer keeps a small second body so a failure on the main camera never ends a shoot, and so travel, scouting and casual days do not require a heavy bag. The a6300 has a fast autofocus system and a sturdy body, and the superzoom means no lens changes when the moment is unpredictable. It is also a different system from the Canon main kit, so it works as a fully independent backup rather than a duplicate.",
+      "key_capabilities": [
+        "24.2MP APS-C sensor (23.5 x 15.6 mm) for sharp, detailed stills",
+        "425 phase-detection AF points spread across the sensor, a headline feature at launch, plus 169 contrast-detection points in a hybrid system",
+        "Magnesium alloy construction, described by DPReview as more substantial-feeling than the earlier model",
+        "4K video, a first for a non-full-frame Sony camera at its launch, per Wikipedia",
+        "Up to 11 fps continuous shooting with autofocus tracking, per Wikipedia",
+        "Tamron lens covers 18-300mm (16.6x zoom), about 27-450mm in full-frame terms",
+        "Lens has built-in optical stabilization (VC) and a fast VXD focus motor",
+        "Lens focuses as close as 0.15 m at 18mm (1:2 magnification) for detail shots",
+        "Zoom-lock switch keeps the lens compact in a bag"
+      ],
+      "signature_specs": [
+        "24.2MP APS-C sensor, 23.5 x 15.6 mm",
+        "425 phase-detect AF points (169 contrast-detect points)",
+        "Body about 120 x 67 x 49 mm; about 520 g including battery and kit lens (Imaging Resource listing, so not the Tamron combination)",
+        "Tamron 18-300mm f/3.5-6.3, 16.6x zoom, about 27-450mm full-frame equivalent",
+        "Tamron lens about 620 g, 125.6 mm long, 75.5 mm wide, 67mm filter thread",
+        "Tamron lens minimum focus 0.15 m at 18mm, maximum magnification 1:2"
+      ],
+      "role_in_studio": "Not a primary studio tool. In the studio it serves as a backup body or a second angle, for example behind-the-scenes or social-media clips with 4K video, while the Canon R5 and R6 II do the main portrait work.",
+      "role_in_field": "Secondary and travel body. It is a light walkaround and backup for graduation days, weddings and outdoor sessions. The superzoom lets Jake grab candid wide scenes and distant moments (a procession, a ceremony from the back) without swapping lenses.",
+      "pairs_with": [
+        "Canon R5 and R6 II: a different brand and mount, so it is an independent backup that shares no lens or battery with the main kit, not an interchangeable body",
+        "The fast f/1.8 prime (dictated garbled as '50-100 43, 5毫米定焦') is probably the other lens in this portable kit, used for low light and portraits on the Sony body, but its exact model is not confirmed",
+        "Speedlights and LED lights: usable with the Sony for mixed location setups, provided the flash units have a compatible hot-shoe system (not verified)",
+        "Adobe Lightroom: Sony raw files are edited in the same workflow as the Canon files"
+      ],
+      "synergy_notes": "The small body and the all-in-one lens together make a camera that fits in a coat or small bag and still reaches from 27mm to 450mm in full-frame terms. A client sees the benefit as coverage: scenes the main Canon kit cannot reach without a lens change, or moments caught while the main camera is on the wrong lens. The two systems also protect each other, because a dead battery or damaged body on one does not stop the other. The Tamron's built-in stabilization helps at long focal lengths, where this small body would otherwise be hard to hold steady.",
+      "visual_description_for_illustration": "Sony a6300: a compact rangefinder-style mirrorless body, black (magnesium alloy, matte black finish), roughly 120 mm wide x 67 mm tall x 49 mm deep. The electronic viewfinder housing sits at the far left of the top plate, with the lens mount centred below it, so the body is left-weighted when viewed from the front. A moulded right-hand grip protrudes at the front right. On the top plate, right of the viewfinder: a mode dial, a shutter button with a surrounding on/off switch, and a small custom/exposure dial. A pop-up flash sits above the viewfinder and a hot shoe is on the top plate. A tilting LCD fills most of the back (it tilts up and down, not sideways). Sony E-mount, silver 'alpha' badge and 'SONY' logo at the front. Tamron 18-300mm f/3.5-6.3: a black cylindrical zoom lens, about 75.5 mm in diameter and 125.6 mm long when retracted at 18mm, with a 67mm filter thread. It extends telescopically when zoomed toward 300mm. Wide rubberised zoom ring toward the front and a narrower focus ring toward the rear, near the mount. Small switches on the barrel for AF/MF, VC stabilization and a zoom lock. Silver or white mount ring at the rear and a 'TAMRON' logo on the barrel. Overall proportion: a lens roughly twice as long as the body is deep, so the combined kit looks lens-heavy but still small. Exact switch positions and button layout are not verified against photographs.",
+      "exploded_parts": [
+        "Lens: front filter ring and lens hood bayonet (67mm thread)",
+        "Lens: telescoping zoom barrel (outer and inner) with zoom ring and zoom-lock switch",
+        "Lens: optical groups (19 elements in 15 groups) and VC stabilization unit",
+        "Lens: VXD focus motor and focus ring, AF/MF and VC switches",
+        "Lens: E-mount rear bayonet",
+        "Camera: magnesium alloy body shell, front grip and top plate (mode dial, shutter, hot shoe, pop-up flash)",
+        "Camera: 24.2MP APS-C sensor with 425-point phase-detect AF layer",
+        "Camera: electronic viewfinder housing",
+        "Camera: rear tilting LCD, control dials and buttons",
+        "Camera: battery and memory-card compartment"
+      ],
+      "tier": "Prosumer. The camera and lens are enthusiast-to-professional-grade support gear, chosen for portability, and are not the studio's primary image-makers.",
+      "one_line_for_website": "A compact Sony travel kit with a 27-450mm-equivalent zoom, there as a lightweight second camera and a backup for any location.",
+      "released": "Sony a6300: announced 3 February 2016 (Wikipedia). Tamron 18-300mm Sony E version: announced 26 August 2021, on sale 24 September 2021 at $699 (PetaPixel, Digital Camera World).",
+      "uncertainties": [
+        "The exclusivity claim (that the Tamron is the only 18-300mm lens in Sony E-mount) was not confirmed by any source. Search results only showed Tamron promoting it as a first-of-its-kind APS-C mirrorless 16.6x zoom, and the mount was announced as Sony E and Fujifilm X first. I did not search for other brands' E-mount superzooms, so treat this as likely but unverified.",
+        "The same Tamron lens is also listed for Nikon Z and Canon RF in later listings (not confirmed from Tamron's own pages), so it is no longer exclusive to Sony E in any sense, only exclusive in focal range if the claim above holds.",
+        "That the dictated '18-300mm' is the Tamron is an inference. The photographer did not name a brand.",
+        "The a6300 weight of 520 g includes a different kit lens, so the real weight of the a6300 plus Tamron (body about 400 g, my estimate, not sourced, plus 620 g lens) is not confirmed. I left it out of signature_specs.",
+        "Burst speed (11 fps) and 4K claims come from Wikipedia only, not a manufacturer or review page I saw.",
+        "Sources disagreed on whether the Tamron lens is splashproof or merely moisture-resistant, so I did not claim weather sealing.",
+        "I did not verify the physical control layout, tilt-screen behaviour or colour of the a6300 from photos, so the illustration description is based on general knowledge of the model and may need checking.",
+        "Current availability: one source says the a6300 is still manufactured, TechRadar says it has been replaced by the a6500. I have not confirmed whether it is still on sale new.",
+        "The identity of the second lens ('50-100 43, 5毫米定焦, f/1.8') is outside this assignment and remains unresolved.",
+        "Whether the a6300 has in-body stabilization is not confirmed here, so I did not state it either way."
+      ],
+      "sources": [
+        "https://www.imaging-resource.com/cameras/sony-a6300-review/specifications/",
+        "https://www.dpreview.com/reviews/sony-a6300",
+        "https://wikipedia.com/wiki/Sony_ILCE-6300",
+        "https://www.bhphotovideo.com/explora/photography/news/unveiled-the-faster-stronger-and-4k-shooting-sony-a6300-mirrorless-camera",
+        "https://www.tamron.com/global/consumer/lenses/b061/spec.html",
+        "https://tamron-americas.com/product/18-300mm-f-3-5-6-3-di-iii-a-vc-vxd/",
+        "https://petapixel.com/2021/08/25/tamron-launches-18-300mm-f-3-5-6-3-for-sony-e-mount-aps-c-cameras",
+        "https://www.digitalcameraworld.com/news/tamrons-first-ever-fuji-x-lens-tamron-18-300mm-f35-63-also-available-for-sony-e",
+        "https://www.tamron.com/global/consumer/news/detail/20210826001003.html"
+      ]
+    },
+    "check": {
+      "item": "Sony Alpha a6300 (ILCE-6300) with Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD (B061) travel kit",
+      "corrections": [
+        "Burst speed: the dossier says 'up to 11 fps with autofocus tracking'. Wikipedia and DPReview give 11 fps in Speed Priority mode (Wikipedia lists 11.1 fps) and 8 fps with live view. Use 'up to 11 fps' or 'up to 8 fps with live view'. Avoid an unqualified claim.",
+        "Illustration, orientation: the dossier puts the viewfinder at the 'far left' and the grip at 'front right' in the same front view. Those two positions are not consistent with the real camera. I could not confirm either from a photo, so treat the left/right layout as wrong or unverified and check it against Sony's product photos before drawing. On the a6300 the EVF sits left of centre when you look at the back, so it appears on the right when you look at the front, and the grip appears on the left from the front.",
+        "Illustration, proportions: the dossier says the lens is 'roughly twice as long as the body is deep'. The lens is 125.6 mm and the body is 49 mm deep, which is about 2.5 times. Say 'about two and a half times'.",
+        "Body description: the dossier says 'rangefinder-style' and 'viewfinder at the far left'. The a6300 is a rangefinder-style body with an EVF hump on the top plate, left of centre from the rear. The pop-up flash is built into that hump. 'Far left' is not supported.",
+        "Tamron price: '$699 at launch' was not confirmed. I found only $629 for the later Canon RF and Nikon Z versions. Drop the price or confirm it on the PetaPixel page. Tamron's own news page confirms the 26 August 2021 announcement, but I did not confirm the 24 September on-sale date."
+      ],
+      "unsupported_claims": [
+        "On-sale date of 24 September 2021 for the Tamron: not confirmed in my searches.",
+        "Launch price of $699: not confirmed.",
+        "'Only 18-300mm lens in Sony E-mount' exclusivity: not confirmed. The dossier already flags this. Do not put it on the site.",
+        "Body about 400 g (the dossier's own estimate): unsourced. A combined kit weight is not confirmed.",
+        "Details of the Tamron's physical layout: zoom ring toward the front, focus ring toward the rear, an AF/MF switch, a VC switch and a zoom lock, silver mount ring. None of these was verified against photos. The dossier admits this.",
+        "Silver 'alpha' badge on the front of the camera: not verified.",
+        "'Fast' VXD focus motor, and 'sturdy' body with a 'fast' autofocus system: marketing-style descriptions, not verified as stated. Magnesium alloy and dust and moisture resistance are supported by Wikipedia and DPReview.",
+        "Tamron lens 'zoom lock keeps the lens compact': plausible, but I did not confirm the switch itself. I did confirm the lens is 125.6 mm long, which is the figure at the wide end.",
+        "Whether the a6300 is still sold new: the dossier flags it as unconfirmed. Wikipedia says only that the a6500 was released as a replacement, on 6 October 2016.",
+        "Compatibility of speedlights and LED lights with the a6300's hot shoe: not verified, as the dossier says.",
+        "Identification of the dictated '18-300mm' as the Tamron lens: inferred. The photographer must confirm before the brand is named on the site."
+      ],
+      "illustration_accuracy": "Mostly usable for the lens and not yet safe for the body. Lens figures check out against Tamron's spec page: 620 g, 125.6 mm long, 75.5 mm diameter, 67 mm filter, 0.15 m minimum focus at wide, 1:2 magnification at wide, 19 elements in 15 groups. Body size of 120 x 67 x 49 mm and the 520 g weight with kit lens are confirmed by Imaging Resource. The a6300 is a black magnesium-alloy body with a tilting LCD (the DPReview excerpt says it tilts), a built-in pop-up flash, a hot shoe, and no in-body stabilization (DPReview lists in-lens only). It has a 2.36M-dot OLED EVF. Problems: the left/right layout is inconsistent between the viewfinder and the grip, the lens-to-body length ratio is understated, and the control layout, the badge colour and the lens switch positions are unverified. Do not draw the left/right layout from the dossier. Check against Sony product photos first.",
+      "corrected_one_liner": "A compact Sony a6300 paired with an 18-300mm zoom (about 27-450mm full-frame equivalent), carried as a lightweight second camera and backup.",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium to high. Verified from Tamron's spec page, Wikipedia, the DPReview comparison table and Imaging Resource figures relayed by search. Not checked against photos or Sony's own spec page. I read only part of the long DPReview page."
+    }
+  },
+  {
+    "gear": {
+      "item": "Fast f/1.8 prime for the Sony kit (secondary portable kit, Sony a6300)",
+      "confirmed_model": "Sony E 50mm F1.8 OSS (SEL50F18) - best guess only; owner must confirm",
+      "category": "Lens - APS-C E-mount fast prime (portrait)",
+      "what_it_is": "A small, bright 50mm lens made for Sony's APS-C E-mount cameras such as the a6300. On the a6300's crop sensor it frames like a 75mm lens on a full-frame camera, which is a classic portrait view. Its f/1.8 aperture lets in a lot of light and blurs the background, and it has built-in stabilisation (Optical SteadyShot).",
+      "why_pros_use_it": "It gives the portrait look of a larger kit, with soft backgrounds and a subject that stands out, from a lens that weighs about 200 g. A working photographer can carry it as a light backup or for candid shoots without bringing the main Canon system. It also works in dim rooms without flash.",
+      "key_capabilities": [
+        "Shallow depth of field at f/1.8, so the subject stands out from the background",
+        "Works in low light without flash, because the wide aperture lets in a lot of light",
+        "Built-in optical stabilisation (OSS), which helps with handheld shots in dim light",
+        "Compact and light, which suits a secondary portable kit",
+        "Roughly 75mm full-frame equivalent field of view on the a6300, a flattering framing for headshots and portraits"
+      ],
+      "signature_specs": [
+        "Focal length 50mm, which is about 75mm full-frame equivalent on the a6300 (Sony states 35mm-equivalent figures for its APS-C lenses; 1.5x crop confirmed by Imaging Resource)",
+        "Maximum aperture f/1.8",
+        "Weight about 202 g (Sony)",
+        "Size about 62 mm diameter x 62 mm long (Sony)",
+        "Filter thread 49 mm",
+        "Minimum focus distance 0.39 m; built-in Optical SteadyShot"
+      ],
+      "role_in_studio": "Not the main studio tool, since the Canon R5 / R6 II with the 85mm f/2.0 and 70-200 do that job. It can serve as a light second angle for quick headshots or behind-the-scenes shots, using the same strobes and softboxes.",
+      "role_in_field": "The portable portrait lens on the lightweight Sony kit. It suits quick sessions, graduation walk-arounds, social-media portraits in available light, and as a backup body-and-lens when travelling light.",
+      "pairs_with": [
+        "Sony a6300 body: native APS-C E-mount, so the 50mm gives about 75mm equivalent framing and OSS adds stabilisation",
+        "Sony 18-300mm zoom: the zoom covers range, and the f/1.8 prime is swapped in for low light and background blur",
+        "Speedlights: can be used on-camera or off, though the wide aperture often removes the need for flash indoors"
+      ],
+      "synergy_notes": "The prime and the 18-300mm zoom cover opposite needs on the same small body: the zoom for reach and convenience, the prime for light and softness. Together they make a compact kit that can handle both a bright outdoor shoot and a dim venue. The prime's background blur also helps portraits made on a busy location look cleaner.",
+      "visual_description_for_illustration": "Best-guess product (Sony E 50mm F1.8 OSS, SEL50F18): a short, stubby cylindrical lens barrel, about 62 mm in diameter and 62 mm long (Sony figures), weighing about 202 g. Finish is a matte black body with a silver/metal-look E-mount ring at the rear (mount base). Front has a 49 mm filter thread and a modest-sized round front element recessed slightly behind a plastic rim; a bayonet-style lens hood is available as an accessory (hood shape not verified, so draw without it or label optional). Barrel is slightly tapered toward the front, with a single wide rubber-textured focus ring near the front half, a small cluster of tiny gold/white text on the barrel, and a Sony 'E' mount index dot near the rear. No zoom ring and no aperture ring (aperture is set from the camera). A small OSS switch is on the barrel side on this lens (switch location not verified; confirm before drawing). Shown on the a6300 body, which is about 120 x 67 x 49 mm, compact black rangefinder-style mirrorless camera with a viewfinder at the top left and a small grip at the right (Imaging Resource body dimensions). Proportion: the lens is roughly half the body width in diameter and about as long as the body is deep, so the combination looks small and stubby.",
+      "exploded_parts": [
+        "Front lens cap (49 mm) and optional lens hood",
+        "Front filter thread ring (49 mm)",
+        "Front lens element group",
+        "Focus ring and outer barrel",
+        "Aperture diaphragm (7 blades) and focus motor",
+        "Optical SteadyShot stabilisation unit",
+        "Rear lens group",
+        "E-mount ring and rear cap"
+      ],
+      "tier": "Enthusiast to prosumer: a good-quality consumer prime used as a lightweight secondary, not the studio's main professional glass",
+      "one_line_for_website": "A compact portrait prime on our lightweight Sony kit, built for soft backgrounds and natural-light portraits when we travel light.",
+      "uncertainties": [
+        "The real lens is not confirmed. The transcript '50-100 43, 5毫米定焦, f/1.8' is garbled; the dictated model and focal length must be confirmed by the owner (Jake Yang).",
+        "RANKING OF CANDIDATES. 1) Sony E 50mm F1.8 OSS (SEL50F18): best guess. It is the only APS-C native lens that matches both the '50' and 'f/1.8', it is made for the a6300 (APS-C), and it fits a lightweight secondary kit. 2) Sony FE 50mm F1.8 (SEL50F18F): second. Same digits and aperture and also works on the a6300 (as a full-frame lens it is bulkier, about 186 g and 68.6 x 59.5 mm, and gives a 75mm equivalent), but a photographer building an a6300 kit is more likely to have bought the APS-C one; also plausible if the owner plans to move to full frame. 3) Sony E 35mm F1.8 OSS (SEL35F18): third. Digits '35' appear in the transcript ('5毫米' may be a fragment of '35毫米'), and it is a very common a6300 lens (154 g, 63 x 45 mm, 52.5mm equivalent), so it is a strong rival; the garbled '43, 5' could be read as '35' or '50'. It ranks below the 50mm only because the transcript starts with '50'. 4) Sony FE 85mm F1.8 (SEL85F18): fourth. f/1.8 matches but focal length does not, and it is much larger (371 g, 67 mm filter), so poor fit for a portable kit. 5) Sigma 56mm F1.4 DC DN: last. Aperture is f/1.4, not f/1.8, and focal length is 56mm.",
+        "The ambiguity between 35mm and 50mm is real: the phrase '5毫米' ends in 5, which fits both '35' and '50'. If the owner says 35mm, the role, description and specs here change (wider, 52.5mm equivalent, shorter and lighter lens, closer focusing at 0.3 m).",
+        "Hood shape, switch placement and exact barrel taper for the SEL50F18 were not verified from a manufacturer image; confirm against a product photo before drawing.",
+        "Sony's own page was used for weight/size/filter figures; one source (Imaging Resource) gives the a6300 body dimensions and the 1.5x crop factor. Sony's equivalent focal length for the SEL50F18 (75mm) is derived from 1.5x crop, not read from a page.",
+        "Sigma 56mm filter thread (55 mm) rests on a single retailer listing."
+      ],
+      "sources": [
+        "https://www.sony.com.tw/en/electronics/camera-lenses/sel50f18/specifications",
+        "https://www.sony.co.uk/electronics/camera-lenses/sel50f18f/specifications",
+        "https://www.sony.co.uk/electronics/camera-lenses/sel35f18/specifications",
+        "https://www.dxomark.com/Lenses/Sony/Sony-E-50mm-F18-OSS---Specifications",
+        "https://www.imaging-resource.com/cameras/sony-a6300-review/specifications/",
+        "https://www.sony.co.uk/electronics/camera-lenses/sel85f18/specifications",
+        "https://www.sigma-global.com/en/lenses/cas/product/contemporary/c_56_14/specifications/",
+        "https://www.bhphotovideo.com/c/product/1436295-REG/sigma_56mm_f_1_4_dc_dn_f_sony.html"
+      ]
+    },
+    "check": {
+      "item": "Fast f/1.8 prime for the Sony kit (best guess: Sony E 50mm F1.8 OSS, SEL50F18)",
+      "corrections": [
+        "Release year is missing from the dossier. Sony announced the SEL50F18 on 24 Aug 2011 (DxOMark; DPReview launch coverage says it shipped that December; Wikipedia gives 2011). Add 'announced 2011' if a year is shown.",
+        "visual_description: 'a small OSS switch is on the barrel side' is very likely wrong. As far as I know the SEL50F18 has no OSS switch on the barrel; stabilisation is toggled in the camera menu. I could not confirm this from search results, but the dossier's own claim is also unsupported. Remove it.",
+        "visual_description: the ALC-SH116 hood is a round bayonet-type hood per Sony's support pages. The dossier says hood shape is unverified; this can now be stated, but check the product photo for how it looks.",
+        "visual_description: 'slightly tapered toward the front' and 'a single wide rubber-textured focus ring near the front half' are not verified. The lens has a manual focus ring, but its position and texture were not confirmed. 'Gold/white text cluster' and 'E-mount index dot' are generic and unverified.",
+        "the dossier hedges 'confirmed_model' as best guess. This is acceptable, but the lens identity is not confirmed by the owner. Do not publish the model name until the owner confirms it.",
+        "Numbers confirmed: 50mm, f/1.8, 202 g, 62 x 62 mm, 49 mm filter, 0.39 m minimum focus, 7-blade aperture, Optical SteadyShot, 9 elements in 8 groups (Sony Canada, Taiwan, India; Wikipedia). Competitor figures for the FE 50mm F1.8 (186 g, 68.6 x 59.5 mm) match the search results; its minimum focus is 0.45 m.",
+        "Sony's own page lists the 35mm-equivalent focal length (APS-C) for this lens; the 75mm figure is consistent with a 1.5x crop. The dossier says it is derived, not read, so this is a minor point."
+      ],
+      "unsupported_claims": [
+        "a6300 body dimensions of about 120 x 67 x 49 mm and the Imaging Resource citation (not searched; I recall about 120 x 66.9 x 48.8 mm, which is consistent)",
+        "Silver/metal-look mount ring, matte black finish and 'modest-sized recessed front element behind a plastic rim' (appearance details not confirmed; the SEL50F18 is sold in black and silver versions, so finish varies)",
+        "Focus ring position and texture, barrel taper (appearance details not confirmed)",
+        "Weight 'about 200 g' and lens being 'roughly half the body width' (derived: 62 mm vs 120 mm is about half, fine)",
+        "The 'aperture diaphragm (7 blades) and focus motor' parts list is plausible but an exploded view is invented; the lens uses a focus motor of unspecified type",
+        "'Works in dim rooms without flash' and 'flattering for headshots' are claims of use, not specs; fine as copy but unsupported by search",
+        "Rankings and specs for the SEL35F18, SEL85F18 and Sigma 56mm alternatives (154 g, 63 x 45 mm, 371 g, 55 mm filter) were not checked",
+        "Whether the owner actually has this lens; the user's transcript is garbled and the identity is a guess"
+      ],
+      "illustration_accuracy": "Dimensions, weight, filter size and the lack of a zoom ring are accurate enough to draw from. The OSS-switch claim should be removed, because the lens probably has no switch. The hood is round bayonet-type (ALC-SH116) if drawn. Finish is black or silver, so ask the owner which one. Focus ring and barrel taper need a product photo. The identity of the lens itself is unconfirmed, so do not draw it until the owner confirms the model.",
+      "corrected_one_liner": "A compact 50mm f/1.8 portrait prime with built-in stabilisation on our lightweight Sony kit, for soft backgrounds and natural-light portraits when we travel light. (Use only after the owner confirms the model.)",
+      "verdict": "NEEDS_FIXES",
+      "confidence": "Medium-high on the specs (confirmed against Sony and Wikipedia). Medium on the physical description (hood confirmed, switch and barrel details not). The lens identity remains an unconfirmed guess."
+    }
+  }
+]
