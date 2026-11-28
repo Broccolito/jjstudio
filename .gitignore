@@ -5,3 +5,6 @@ node_modules/
 # Full-resolution originals pulled from Drive — 205 MB, source of truth on disk,
 # never in git history. Web derivatives in assets/web/ are committed instead.
 assets/photos/
+
+# Build output — regenerate with `node src/build.mjs`
+dist/

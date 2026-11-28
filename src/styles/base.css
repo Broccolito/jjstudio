@@ -1,0 +1,220 @@
+/* ---- reset ------------------------------------------------------------- */
+*,*::before,*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img,svg,picture { display: block; max-inline-size: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+h1,h2,h3,p,figure,blockquote { margin: 0; }
+
+/* ---- page -------------------------------------------------------------- */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--wght-text);
+  font-variation-settings: "opsz" 16;
+  font-feature-settings: "onum","pnum";
+  text-wrap: pretty;
+  overflow-x: hidden;
+}
+:lang(zh-Hans) body,
+:lang(zh-Hans) .u-label { line-break: strict; overflow-wrap: anywhere; }
+:lang(zh-Hans) { text-autospace: normal; }
+/* Chinese has no case and no true italic, and tight tracking destroys the glyph rhythm. */
+:lang(zh-Hans) .u-label,
+:lang(zh-Hans) .chapter,
+:lang(zh-Hans) .cover-h { text-transform: none; font-style: normal; }
+
+/* ---- grid -------------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+  column-gap: var(--gutter);
+  max-inline-size: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+@media (max-width: 899px) { .grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+
+.section { padding-block: var(--gap-section); position: relative; }
+.rule { block-size: 1px; background: var(--rule); border: 0; inline-size: 100%; }
+
+/* ---- type -------------------------------------------------------------- */
+.u-label {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  font-weight: 500;
+  font-feature-settings: "lnum","tnum","cv11";
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+:lang(zh-Hans) .u-label { text-transform: none; }
+
+.cover-h {
+  font-size: var(--fs-cover); line-height: var(--lh-cover);
+  letter-spacing: var(--tr-cover); font-weight: var(--wght-display);
+  font-variation-settings: "opsz" 72; text-wrap: balance;
+}
+h2, .h2 {
+  font-size: var(--fs-h2); line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2); font-weight: 350;
+  font-variation-settings: "opsz" 60; text-wrap: balance;
+}
+.lede {
+  font-size: var(--fs-lede); line-height: var(--lh-lede);
+  letter-spacing: var(--tr-lede); font-weight: var(--wght-lede);
+  font-variation-settings: "opsz" 36; max-inline-size: var(--measure);
+}
+.body { max-inline-size: var(--measure); color: var(--ink-soft); }
+.voice {
+  font-family: var(--font-voice); font-style: italic;
+  font-size: var(--fs-voice); line-height: var(--lh-voice);
+  font-variation-settings: "opsz" 28; max-inline-size: var(--measure-voice);
+  color: var(--ink);
+}
+:lang(zh-Hans) .voice { font-style: normal; }
+.caption { font-family: var(--font-label); font-size: var(--fs-label);
+  line-height: var(--lh-label); color: var(--ink-faint);
+  font-feature-settings: "lnum","tnum"; margin-block-start: var(--s-3); }
+
+/* ---- masthead ---------------------------------------------------------- */
+.masthead {
+  position: sticky; inset-block-start: 0; z-index: 50;
+  block-size: var(--masthead-h);
+  display: flex; align-items: center; gap: var(--s-5);
+  padding-inline: var(--margin);
+  background: var(--paper); border-block-end: 1px solid var(--rule);
+  transition: background .3s linear, color .3s linear;
+}
+.masthead__name { font-family: var(--font-label); font-weight: 500;
+  letter-spacing: .08em; font-size: var(--fs-label); text-transform: uppercase; }
+.masthead__nav { margin-inline-start: auto; display: flex; gap: var(--s-5); align-items: center; }
+.masthead__nav a, .masthead__nav button { font-family: var(--font-label);
+  font-size: var(--fs-label); letter-spacing: .06em; color: var(--ink-soft);
+  text-decoration: none; }
+.masthead__nav a:hover { color: var(--ink); text-decoration: underline;
+  text-underline-offset: .35em; text-decoration-color: var(--accent); }
+@media (max-width: 899px) { .masthead__nav .is-wide { display: none; } }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset-inline-start: -9999px; }
+.skip:focus { position: static; }
+
+/* ---- photographs ------------------------------------------------------- */
+/* LQIP sits underneath as a background so nothing ever pops in against bare paper. */
+.ph { position: relative; background: var(--paper-deep) center/cover no-repeat; overflow: hidden; }
+.ph picture { display: block; }
+/* Descendant, not child: the <picture> wrapper sits between .ph and the <img>, and a
+   child selector here silently loses to the img's own width/height attributes — which
+   makes a portrait frame render at its full intrinsic height inside a cropped box. */
+.ph img { inline-size: 100%; block-size: auto; }
+.ph--mat { padding: 6%; background-color: var(--paper-deep); }
+
+/* The develop: a paper-coloured sheet lifting off an already-opaque photograph.
+   The image itself is never transparent and never scaled, so LCP is not delayed. */
+.develop::after {
+  content: ""; position: absolute; inset: 0; background: var(--paper);
+  opacity: 0; pointer-events: none;
+}
+.js .develop::after { opacity: 1; }
+.js .develop.is-developed::after { opacity: 0; transition: opacity .9s cubic-bezier(.33,1,.68,1); }
+
+/* ---- figures ----------------------------------------------------------- */
+.plate { border: 1px solid var(--rule); padding: 24px; position: relative; }
+@media (max-width: 899px) { .plate { padding: 16px; } }
+
+.fig { position: relative; }
+.fig svg { inline-size: 100%; block-size: auto; overflow: visible; }
+.fig .t0 { fill: var(--tone-0); }
+.fig .t1 { fill: var(--tone-1); }
+.fig .t2 { fill: var(--tone-2); }
+.fig .t3 { fill: var(--tone-3); }
+.fig .lit      { fill: var(--accent); }
+.fig .lit-side { fill: var(--accent-lo); }
+.fig .lit-top  { fill: var(--accent-hi); }
+.fig .ln { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke;
+  stroke-linejoin: round; stroke-linecap: round; }
+.fig .cr { fill: none; stroke: var(--ink); stroke-width: .75; opacity: .55;
+  vector-effect: non-scaling-stroke; }
+.fig .lead { fill: none; stroke: var(--rule-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fig .pc { transition: none; }
+.fig .ghost { opacity: .10; }
+
+/* HTML labels positioned from the figure's own anchors, so one drawing serves both languages */
+.fig__labels { position: absolute; inset: 0; pointer-events: none; }
+.fig__label {
+  position: absolute; transform: translate(-50%, -50%);
+  font-family: var(--font-label); font-size: var(--fs-label);
+  letter-spacing: var(--tr-label); color: var(--ink-soft);
+  background: var(--paper); padding: 2px 6px; white-space: nowrap;
+}
+.legend { list-style: none; margin: 0; padding: 0; }
+.legend li { display: grid; grid-template-columns: 2.2em 1fr; gap: var(--s-3);
+  margin-block-end: var(--s-5); align-items: baseline; }
+.legend .n { font-family: var(--font-label); font-size: var(--fs-label);
+  font-feature-settings: "lnum","tnum"; color: var(--accent); }
+.legend .t { color: var(--ink-soft); }
+.legend li[aria-current="true"] .t { color: var(--ink); }
+
+/* ---- services ---------------------------------------------------------- */
+.svc { border-block-start: 1px solid var(--rule); padding-block: var(--s-7); }
+.svc__title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 350;
+  font-variation-settings: "opsz" 60; letter-spacing: var(--tr-h2); }
+.svc__price { font-family: var(--font-label); font-size: var(--fs-body);
+  font-feature-settings: "lnum","tnum"; color: var(--ink); letter-spacing: .01em; }
+.svc__incl { color: var(--ink-faint); font-size: var(--fs-label);
+  font-family: var(--font-label); line-height: var(--lh-label); }
+
+/* ---- motion ------------------------------------------------------------ */
+/* Hidden initial states are gated on .js so a JS failure, a crawler or a reduced-motion
+   visitor still gets the whole page. Nothing is ever hidden by default. */
+.js [data-rise] { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .js .develop::after { opacity: 0 !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
+
+/* ---- Jake's figure -----------------------------------------------------
+   The source is already a silhouette, so it is used as an alpha mask rather than as a
+   photograph. The shape is then filled with --ink, which means it is drawn in the same
+   colour as the type and the figure strokes, and it inverts on the Ink stock for free.
+   It bleeds off the container's leading edge, because the source frame cut off his back
+   and that flat edge must never be visible. */
+.jake-figure {
+  --jake-h: clamp(160px, 26svh, 300px);
+  block-size: var(--jake-h);
+  inline-size: calc(var(--jake-h) * 1.0965);
+  background-color: var(--ink);
+  -webkit-mask: url(/assets/brand/jake-figure-1000.png) no-repeat left bottom / contain;
+          mask: url(/assets/brand/jake-figure-1000.png) no-repeat left bottom / contain;
+  transform: scaleX(-1);
+  margin-inline-start: calc(var(--jake-h) * -0.22);
+  margin-block-start: calc(var(--s-6) * -1);
+}
+.cover__figure { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
+
+/* ---- the light scene ---------------------------------------------------
+   Tall enough to scrub the studio-to-field build, capped so the scroll is never trapped. */
+#light { min-block-size: 300svh; }
+#light .light__stage { position: sticky; inset-block-start: var(--masthead-h);
+  padding-block: var(--s-7); }
+#light [data-state], #light [data-role] { transition: opacity .28s cubic-bezier(.33,1,.68,1); }
+@media (max-width: 1099px) {
+  #light { min-block-size: auto; }
+  #light .light__stage { position: static; }
+}
+
+/* ---- contact ----------------------------------------------------------- */
+.contact-list { list-style: none; margin: var(--s-7) 0 0; padding: 0; }
+.contact-list li { border-block-start: 1px solid var(--rule); padding-block: var(--s-5);
+  display: grid; grid-template-columns: 10em 1fr; gap: var(--s-4); align-items: baseline; }
+.contact-list a { font-size: var(--fs-lede); text-decoration: none;
+  text-underline-offset: .2em; text-decoration-color: var(--accent); }
+.contact-list a:hover { text-decoration: underline; }
+@media (max-width: 599px) { .contact-list li { grid-template-columns: 1fr; gap: var(--s-2); } }

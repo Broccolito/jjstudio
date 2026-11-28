@@ -7,18 +7,61 @@
   },
   "site": {
     "domain": "https://jjstudio.example",
-    "locales": ["en", "zh"],
+    "locales": [
+      "en",
+      "zh"
+    ],
     "default": "en"
   },
   "gear": {
-    "r5":        { "label": "Canon EOS R5",            "short": "EOS R5",    "confidence": "confirmed" },
-    "r6ii":      { "label": "Canon EOS R6 Mark II",    "short": "EOS R6 II", "confidence": "stated" },
-    "rf2470":    { "label": "RF 24-70mm F2.8 L IS USM","short": "24-70 f/2.8","confidence": "confirmed" },
-    "rf70200":   { "label": "RF 70-200mm F2.8 L IS USM","short": "70-200 f/2.8","confidence": "derived" },
-    "rf85":      { "label": "RF 85mm F2 Macro IS STM", "short": "85 f/2",    "confidence": "confirmed" },
-    "a6300":     { "label": "Sony a6300",              "short": "a6300",     "confidence": "confirmed" },
-    "tamron18300":{"label": "Tamron 18-300mm F3.5-6.3","short": "18-300",    "confidence": "confirmed" },
-    "lightroom": { "label": "Lightroom Classic",       "short": "Lightroom", "confidence": "confirmed" },
-    "pixcake":   { "label": "PixCake",                 "short": "PixCake",   "confidence": "stated" }
+    "r5": {
+      "label": "Canon EOS R5",
+      "short": "EOS R5",
+      "confidence": "confirmed"
+    },
+    "r6ii": {
+      "label": "Canon EOS R6 Mark II",
+      "short": "EOS R6 II",
+      "confidence": "stated"
+    },
+    "rf2470": {
+      "label": "RF 24-70mm F2.8 L IS USM",
+      "short": "24-70 f/2.8",
+      "confidence": "confirmed"
+    },
+    "rf70200": {
+      "label": "RF 70-200mm F2.8 L IS USM",
+      "short": "70-200 f/2.8",
+      "confidence": "derived"
+    },
+    "rf85": {
+      "label": "RF 85mm F2 Macro IS STM",
+      "short": "85 f/2",
+      "confidence": "confirmed"
+    },
+    "a6300": {
+      "label": "Sony a6300",
+      "short": "a6300",
+      "confidence": "confirmed"
+    },
+    "tamron18300": {
+      "label": "Tamron 18-300mm F3.5-6.3",
+      "short": "18-300",
+      "confidence": "confirmed"
+    },
+    "lightroom": {
+      "label": "Lightroom Classic",
+      "short": "Lightroom",
+      "confidence": "confirmed"
+    },
+    "pixcake": {
+      "label": "PixCake",
+      "short": "PixCake",
+      "confidence": "stated"
+    }
+  },
+  "contact": {
+    "instagram": "https://www.instagram.com/jjstudio.photography",
+    "form": ""
   }
 }

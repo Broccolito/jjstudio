@@ -27,29 +27,57 @@
     "headline": "A photograph is not found. It is built.",
     "body": "Light is shaped before it reaches you. A lens decides what stays sharp and what falls away. Colour is graded frame by frame so a whole gallery holds together. None of it is visible in the result, which is the point.",
     "stages": {
-      "light": { "title": "Light", "line": "Shaped before it reaches the subject." },
-      "lens": { "title": "Lens", "line": "Chooses what stays sharp." },
-      "sensor": { "title": "Sensor", "line": "Forty-five million points of measurement." },
-      "grade": { "title": "Grade", "line": "Colour made consistent across the set." }
+      "light": {
+        "title": "Light",
+        "line": "Shaped before it reaches the subject."
+      },
+      "lens": {
+        "title": "Lens",
+        "line": "Chooses what stays sharp."
+      },
+      "sensor": {
+        "title": "Sensor",
+        "line": "Forty-five million points of measurement."
+      },
+      "grade": {
+        "title": "Grade",
+        "line": "Colour made consistent across the set."
+      }
     }
   },
   "services": {
     "eyebrow": "What we shoot",
-    "headline": "Three things, done properly.",
+    "headline": "Four things, done properly.",
     "graduation": {
       "title": "Graduation",
       "line": "The photograph that ends up framed.",
-      "body": "Shot at the longest focal length available and wide open, so you stand clear of the background. One afternoon, and the picture your family keeps."
+      "body": "Shot at the longest focal length available and wide open, so you stand clear of the background. One afternoon, and the picture your family keeps.",
+      "price": "$100 one person · $180 two · less per person in a group",
+      "included": "About an hour. 8-10 retouched frames, and every original file."
     },
     "wedding": {
       "title": "Weddings",
       "line": "One day, photographed so it keeps.",
-      "body": "Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. A day that cannot be reshot is not a day to be casual about."
+      "body": "Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. A day that cannot be reshot is not a day to be casual about.",
+      "price": "$999",
+      "included": "40 retouched frames, and every original file."
     },
     "portrait": {
       "title": "Portraits",
       "line": "Clean, clear, and elegant.",
-      "body": "For the profile, the application, the wall. Most people dislike photographs of themselves. The job is to make one they do not."
+      "body": "For the profile, the application, the wall. Most people dislike photographs of themselves. The job is to make one they do not.",
+      "price": "Quoted on request",
+      "included": "Tell me what the photograph is for and I will quote it."
+    },
+    "price_note": "Reference prices. Anything outside these is quoted on its own.",
+    "included_label": "Included",
+    "from_label": "from",
+    "family": {
+      "title": "Family",
+      "line": "Everyone in one frame, which is harder than it sounds.",
+      "body": "Priced by time rather than by head, because a family is one group and counting people is a strange way to treat it.",
+      "price": "$100 per 20 minutes · one hour minimum",
+      "included": "One hour, 15 retouched frames. Two hours, 30."
     }
   },
   "studio": {
@@ -92,7 +120,12 @@
     "eyebrow": "Enquire",
     "headline": "Tell me what you need photographed.",
     "body": "Dates fill up, particularly around graduation season and weekends. Earlier is better.",
-    "cta": "Get in touch"
+    "cta": "Get in touch",
+    "instagram_label": "Instagram",
+    "instagram_handle": "@jjstudio.photography",
+    "form_label": "Booking form",
+    "form_help": "Tell me what you need and how to reach you.",
+    "or": "or"
   },
   "footer": {
     "rights": "All photographs © Jake Yang.",
@@ -103,5 +136,39 @@
     "skip_to_content": "Skip to content",
     "figure_label": "Technical figure",
     "photo_of": "Photograph by Jake Yang"
+  },
+  "proof": {
+    "as_found": "As found",
+    "the_photograph": "The photograph",
+    "note": "Thirty-nine seconds apart. Same hut, same couple, same flat grey light. The only things that changed were where I stood and what I left out."
+  },
+  "kit": {
+    "fig1": {
+      "legend": {
+        "sensor": "The sensor",
+        "mount": "The mount",
+        "glass": "The glass",
+        "cards": "Two card slots",
+        "ibis": "Stabilisation"
+      }
+    },
+    "fig3": {
+      "legend": {
+        "flashTube": "The flash tube",
+        "frontDiffusion": "Front diffusion",
+        "innerDiffusion": "Inner baffle",
+        "speedRing": "Speed ring",
+        "modelling": "Modelling lamp"
+      }
+    }
+  },
+  "light": {
+    "legend": {
+      "key": "Key",
+      "fill": "Fill",
+      "rim": "Rim",
+      "sitter": "The sitter",
+      "camera": "Camera"
+    }
   }
 }

@@ -3,6 +3,23 @@
 Distilled from [`raw/2026-11-27-owner-briefs.md`](raw/2026-11-27-owner-briefs.md).
 Where this file and the raw briefs disagree, **the raw briefs win**.
 
+## The four objectives
+
+Stated by the owner as the governing aims. Everything below serves these; where a design
+decision and an objective conflict, the objective wins.
+
+1. **Present Jake as a good character** — charismatic, and professional. A person, not a
+   portfolio.
+2. **Show JJ Studio's personality, equipment and setups**, and establish it as a genuinely
+   professional studio. People must come away with **something concrete to go on about
+   pricing** and the next step in the service model.
+3. **Let people see the portfolio** — presented in a visually appealing, dynamic and
+   astonishing way. **Smooth is the key term**: clean presentation, elegant transitions, a
+   seamless scrolling experience, with visual separation between categories so a visitor can
+   move through the work and see the studio's range.
+4. **Leave the visitor with a clear action** — how to book, how to reach Jake. *(The owner
+   is supplying this content next.)*
+
 ## What the page has to prove
 
 Two things, in the owner's own framing:
@@ -34,7 +51,9 @@ transformation, so the page has to *show a transformation*, not assert one.
 | Studio anatomy | An **anatomical, surgical breakdown** of the studio and its equipment, in the manner of the [anatomy skill](https://github.com/wheresryan22/anatomy), driven by scroll. |
 | Equipment synergy | Scroll animation showing how the equipment **works together synergistically** to produce powerful images. Must cover the **studio setting** and the **field setting** as distinct configurations. |
 | About Jake | Simple, plain blurb. 15+ years of experience. |
-| Portfolio | **Deferred to a later brief.** Categories will mirror the services. |
+| Services + pricing | Each service described, carrying a **reference price** so a visitor knows roughly what they are getting into. Per the owner: **not a page called "Pricing"** — it lives inside *Services*. See [`pricing.md`](pricing.md). |
+| Portfolio | Photograph **selection** deferred to a later brief; the presentation is in scope now. Smooth, clean, elegant, with visual separation between categories. |
+| Booking / contact | **Content deferred** — the owner is supplying it. The slot is built. |
 
 ## Service categories
 

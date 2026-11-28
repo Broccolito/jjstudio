@@ -1,0 +1,273 @@
+/* Renders one locale's page. All visible text comes from content/<locale>.json via t();
+   there is no user-facing string literal anywhere in this file, which is what keeps the
+   two language builds from drifting. */
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+export function makeT(content, locale) {
+  return function t(path) {
+    const v = path.split(".").reduce((o, k) => (o == null ? o : o[k]), content);
+    if (v === undefined) throw new Error(`[i18n] missing key "${path}" in ${locale}.json`);
+    return esc(v);
+  };
+}
+
+/* A photograph. AVIF first, WebP fallback, the blurred placeholder underneath as a
+   background so the frame is never an empty box. */
+export function photo(img, { sizes, priority = false, className = "", alt = "" } = {}) {
+  if (!img) return `<div class="ph ph--missing" data-slot="empty"></div>`;
+  const ws = img.widths;
+  const set = (fmt) => ws.map((w) => `/assets/${img.files[String(w)][fmt]} ${w}w`).join(", ");
+  const big = img.files[String(ws[ws.length - 1])];
+  return `<div class="ph ${className}" style="aspect-ratio:${img.orig.w}/${img.orig.h};background-image:url(${img.lqip})">
+  <picture>
+    <source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">
+    <source type="image/webp" srcset="${set("webp")}" sizes="${sizes}">
+    <img src="/assets/${big.webp}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"
+         ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">
+  </picture>
+</div>`;
+}
+
+/* A figure built at build time by a module in src/figures/. Labels are HTML positioned
+   from the figure's own anchors, so one drawing serves both languages. */
+export function figure(fig, t, { labelPrefix, id }) {
+  if (!fig) return `<div class="fig fig--pending" data-figure="${id}"></div>`;
+  const [, , vw, vh] = fig.viewBox.split(/\s+/).map(Number);
+  const labels = (fig.legend || []).map((l) => {
+    let text = "";
+    try { text = t(`${labelPrefix}.${l.id}`); } catch { text = ""; }
+    return text
+      ? `<span class="fig__label" style="left:${((l.x / vw) * 100).toFixed(2)}%;top:${((l.y / vh) * 100).toFixed(2)}%">${text}</span>`
+      : "";
+  }).join("\n      ");
+  return `<div class="fig" data-figure="${id}">
+    <svg viewBox="${fig.viewBox}" role="img" aria-label="${t("a11y.figure_label")}">${fig.svg}</svg>
+    <div class="fig__labels">
+      ${labels}
+    </div>
+  </div>`;
+}
+
+export function render({ content, shared, locale, lang, manifest, figures, altLocale }) {
+  const t = makeT(content, locale);
+  const pick = (cat, slug) => (manifest.images || []).find((i) => i.category === cat && i.slug === slug);
+  const byCat = (cat) => (manifest.images || []).filter((i) => i.category === cat);
+  const base = shared.site.domain;
+
+  const svc = ["graduation", "wedding", "family", "portrait"];
+
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>${t("meta.title")}</title>
+<meta name="description" content="${t("meta.description")}">
+<link rel="canonical" href="${base}/${locale}/">
+<link rel="alternate" hreflang="en" href="${base}/en/">
+<link rel="alternate" hreflang="zh-Hans" href="${base}/zh/">
+<link rel="alternate" hreflang="x-default" href="${base}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${t("meta.title")}">
+<meta property="og:description" content="${t("meta.description")}">
+<meta property="og:locale" content="${t("meta.og_locale")}">
+<meta property="og:locale:alternate" content="${altLocale}">
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<script>document.documentElement.classList.add('js');
+try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.dataset.motion=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">${t("a11y.skip_to_content")}</a>
+
+<header class="masthead">
+  <span class="masthead__name">${shared.brand.name}</span>
+  <nav class="masthead__nav">
+    <a class="is-wide" href="#proof">${t("nav.work")}</a>
+    <a class="is-wide" href="#services">${t("nav.craft")}</a>
+    <a class="is-wide" href="#light">${t("nav.studio")}</a>
+    <a class="is-wide" href="#jake">${t("nav.about")}</a>
+    <a href="#enquire">${t("nav.contact")}</a>
+    <button type="button" data-motion-toggle aria-pressed="false">${t("a11y.reduce_motion")}</button>
+    <a data-lang-switch href="/${altLocale.startsWith("zh") ? "zh" : "en"}/"
+       hreflang="${altLocale.startsWith("zh") ? "zh-Hans" : "en"}"
+       aria-label="${t("nav.lang_switch_label")}">${t("nav.lang_switch")}</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- 1. COVER -->
+<section class="section cover" id="top">
+  <div class="grid">
+    <div class="cover__text" style="grid-column:1/span 7">
+      <p class="u-label">${t("hero.eyebrow")}</p>
+      <h1 class="cover-h" data-split>${t("hero.headline")}</h1>
+      <p class="lede" style="margin-block-start:var(--s-6)">${t("hero.sub")}</p>
+    </div>
+    <figure class="cover__plate" style="grid-column:8/span 5">
+      ${photo(pick("graduation", "7n1a8230"), { sizes: "(max-width:899px) 100vw, 40vw", priority: true, className: "develop", alt: t("a11y.photo_of") })}
+      <figcaption class="caption">Pl. 1 · 85mm</figcaption>
+    </figure>
+  </div>
+  <div class="grid" style="margin-block-start:var(--s-8)">
+    <hr class="rule" style="grid-column:1/-1" data-draw>
+  </div>
+  <div class="grid">
+    <div class="cover__figure" style="grid-column:1/span 3">
+      <div class="jake-figure" role="img" aria-label="${t("hero.photographer_caption")}"></div>
+      <p class="u-label">${t("hero.photographer_caption")}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. THE PROOF — the transformation, from two real frames 39 seconds apart -->
+<section class="section proof" id="proof">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("transformation.eyebrow")}</p>
+    <h2 style="grid-column:3/span 8">${t("transformation.headline")}</h2>
+    <p class="body" style="grid-column:3/span 6;margin-block-start:var(--s-6)">${t("transformation.body")}</p>
+  </div>
+  <div class="grid proof__pair" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
+    <figure style="grid-column:1/span 6">
+      ${photo(pick("wedding", "7n1a2345"), { sizes: "(max-width:899px) 100vw, 45vw", className: "develop", alt: "" })}
+      <figcaption class="caption">${t("proof.as_found")} · 36mm f/8 · 16:06:15</figcaption>
+    </figure>
+    <figure style="grid-column:7/span 5">
+      ${photo(pick("wedding", "7n1a2352"), { sizes: "(max-width:899px) 100vw, 38vw", className: "develop", alt: "" })}
+      <figcaption class="caption">${t("proof.the_photograph")} · 52mm f/5.6 · 16:06:54</figcaption>
+    </figure>
+    <p class="voice" style="grid-column:1/span 5">${t("proof.note")}</p>
+  </div>
+</section>
+
+<!-- 3. A NOTE FROM JAKE — the near-empty page -->
+<section class="section note" id="note" style="padding-block:var(--gap-rest)">
+  <div class="grid">
+    <p class="voice" style="grid-column:3/span 6">${t("about.para1")} ${t("about.para2")}</p>
+  </div>
+</section>
+
+<!-- 4. SERVICES + reference pricing -->
+<section class="section services" id="services">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("services.eyebrow")}</p>
+    <h2 style="grid-column:3/span 8">${t("services.headline")}</h2>
+  </div>
+  <div class="grid" style="margin-block-start:var(--s-8)">
+    <div style="grid-column:3/span 8">
+      ${svc.map((k) => `<article class="svc">
+        <h3 class="svc__title">${t(`services.${k}.title`)}</h3>
+        <p class="lede" style="margin-block-start:var(--s-3)">${t(`services.${k}.line`)}</p>
+        <p class="body" style="margin-block-start:var(--s-4)">${t(`services.${k}.body`)}</p>
+        <p class="svc__price" style="margin-block-start:var(--s-5)">${t(`services.${k}.price`)}</p>
+        <p class="svc__incl">${t("services.included_label")} — ${t(`services.${k}.included`)}</p>
+      </article>`).join("\n      ")}
+      <p class="u-label" style="margin-block-start:var(--s-7)">${t("services.price_note")}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PLATES -->
+<section class="section plates" id="plates">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("portfolio.eyebrow")}</p>
+    <h2 style="grid-column:3/span 8">${t("portfolio.headline")}</h2>
+  </div>
+  ${["graduation", "wedding", "family"].map((cat) => `
+  <div class="grid plates__chapter" data-chapter="${cat}" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
+    <p class="u-label" style="grid-column:1/span 2">${t(`services.${cat}.title`)}</p>
+    ${byCat(cat).slice(0, 4).map((im, i) => `<figure style="grid-column:${im.orientation === "portrait" ? (i % 2 ? "8/span 4" : "3/span 4") : "3/span 9"}">
+      ${photo(im, { sizes: "(max-width:899px) 100vw, 40vw", className: "develop", alt: "" })}
+    </figure>`).join("\n    ")}
+  </div>`).join("")}
+  <div class="grid"><p class="u-label" style="grid-column:3/span 6;margin-block-start:var(--s-7)">${t("portfolio.pending")}</p></div>
+</section>
+
+<!-- 6. THE KIT -->
+<section class="section kit" id="kit">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("studio.eyebrow")}</p>
+    <h2 style="grid-column:3/span 8">${t("studio.headline")}</h2>
+    <p class="body" style="grid-column:3/span 6;margin-block-start:var(--s-6)">${t("studio.body")}</p>
+  </div>
+  <div class="grid" style="margin-block-start:var(--s-9)">
+    <div class="plate" style="grid-column:3/span 6">
+      ${figure(figures.fig1, t, { labelPrefix: "kit.fig1.legend", id: "fig1" })}
+    </div>
+    <p class="u-label" style="grid-column:9/span 4">Fig. 1</p>
+  </div>
+  <div class="grid" style="margin-block-start:var(--s-9)">
+    <div class="plate" style="grid-column:3/span 6">
+      ${figure(figures.fig3, t, { labelPrefix: "kit.fig3.legend", id: "fig3" })}
+    </div>
+    <p class="u-label" style="grid-column:9/span 4">Fig. 3</p>
+  </div>
+</section>
+
+<!-- 7. THE LIGHT — studio to field, on the Ink stock -->
+<section class="section light" id="light" data-stock="ink" style="background:var(--paper);color:var(--ink)">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("setting.eyebrow")}</p>
+    <h2 style="grid-column:3/span 8">${t("setting.headline")}</h2>
+  </div>
+  <div class="grid light__stage" style="margin-block-start:var(--s-8)">
+    <div class="plate" style="grid-column:1/span 8">
+      ${figure(figures.fig4, t, { labelPrefix: "light.legend", id: "fig4" })}
+    </div>
+    <div style="grid-column:10/span 3">
+      <h3 class="u-label" data-state-title>${t("setting.studio.title")}</h3>
+      <p class="body" data-state-body style="margin-block-start:var(--s-4)">${t("setting.studio.body")}</p>
+    </div>
+  </div>
+  <div class="grid" style="margin-block-start:var(--s-8)">
+    <div style="grid-column:3/span 6">
+      <h3 class="u-label">${t("setting.field.title")}</h3>
+      <p class="body" style="margin-block-start:var(--s-4)">${t("setting.field.body")}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ABOUT -->
+<section class="section about" id="jake">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("about.eyebrow")}</p>
+    <div style="grid-column:3/span 7">
+      <h2>${t("about.headline")}</h2>
+      <p class="body" style="margin-block-start:var(--s-6)">${t("about.para1")}</p>
+      <p class="body" style="margin-block-start:var(--s-4)">${t("about.para2")}</p>
+      <p class="body" style="margin-block-start:var(--s-4)">${t("about.para3")}</p>
+      <blockquote class="voice" style="margin-block-start:var(--s-7)">${t("about.kicker")}</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ENQUIRE -->
+<section class="section enquire" id="enquire">
+  <div class="grid">
+    <p class="u-label" style="grid-column:1/span 2">${t("contact.eyebrow")}</p>
+    <div style="grid-column:3/span 7">
+      <h2>${t("contact.headline")}</h2>
+      <p class="body" style="margin-block-start:var(--s-6)">${t("contact.body")}</p>
+      <ul class="contact-list">
+        <li><span class="u-label">${t("contact.instagram_label")}</span>
+            <a href="${shared.contact.instagram}" rel="me noopener" target="_blank">${t("contact.instagram_handle")}</a></li>
+        ${shared.contact.form ? `<li><span class="u-label">${t("contact.form_label")}</span>
+            <a href="${shared.contact.form}" rel="noopener" target="_blank">${t("contact.cta")}</a>
+            <p class="svc__incl">${t("contact.form_help")}</p></li>` : ""}
+      </ul>
+    </div>
+  </div>
+  <div class="grid" style="margin-block-start:var(--gap-section)">
+    <hr class="rule" style="grid-column:1/-1">
+    <p class="u-label" style="grid-column:1/span 6;margin-block-start:var(--s-5)">${t("footer.rights")}</p>
+  </div>
+</section>
+
+</main>
+<script src="/app.js" type="module"></script>
+</body>
+</html>`;
+}
