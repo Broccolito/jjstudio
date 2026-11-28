@@ -5,6 +5,13 @@ photography studio, fifteen years behind the camera.
 
 **中文版：[README.zh.md](README.zh.md)**
 
+> **Working on this site, or asking an AI assistant to?** Point it at
+> **[`CLAUDE.md`](CLAUDE.md)** first. That file holds the whole context of how this was
+> built — the rules the site is held to, how it deploys, and the mistakes already made so
+> they are not made twice. Claude Code reads it automatically on opening the repository.
+> Each assistant that works here is asked to add what it learned, so it stays useful for
+> the next one.
+
 ---
 
 ## The site is live
