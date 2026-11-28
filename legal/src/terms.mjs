@@ -218,7 +218,7 @@ export const OWNER_DECISIONS = [
   "A licensed California attorney must review this before anyone signs. Not optional.",
   "The retainer: 25% capped at $250 — $25 on a one-person graduation, $250 on the $999 wedding. Is $25 enough to deter a graduation no-show?",
   "The wedding cancellation window: Jake keeps the retainer inside 30 days. 60 days was the old English number and read harshly; 30 is the Chinese draft's.",
-  "Delivery windows — 14 days for a session, 21 for bridal, 6 weeks for a wedding — are now promises with money attached. Confirm they hold in graduation season.",
+  "Delivery windows — 14 days for a session, 21 for bridal, 42 for a wedding — are now promises with money attached. Confirm they hold in graduation season. The agreement says 42 days rather than six weeks because the term is a day count; if Jake would rather it read in weeks, deliver.wedding_days has to become a week count and the prose change with it.",
   "Sales tax: the agreement now adds tax only to physical goods. Whether California taxes delivered digital files is unresolved and belongs with CDTFA or an accountant.",
   "A Venmo business profile, or direct clients to Zelle. Venmo bars personal accounts from business use and can reverse a payment already paid out; Zelle payments cannot be reversed.",
   "The studio's legal details: exact business name, whether a fictitious business name statement is filed for \"JJ Studio\", the business address, and the number a client should call to verify a payment request.",
