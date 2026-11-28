@@ -24,25 +24,7 @@
   "transformation": {
     "eyebrow": "How a picture gets made",
     "headline": "The place is rarely the reason.",
-    "body": "Most of a photograph is decided before the shutter: where to stand, how close to get, how much of the place to keep in. Light is shaped on the way in, and colour is graded afterwards so a whole gallery holds together. Below is one example, with the timestamps left on.",
-    "stages": {
-      "light": {
-        "title": "Light",
-        "line": "Shaped before it reaches the subject."
-      },
-      "lens": {
-        "title": "Lens",
-        "line": "Chooses what stays sharp."
-      },
-      "sensor": {
-        "title": "Sensor",
-        "line": "Forty-five million points of measurement."
-      },
-      "grade": {
-        "title": "Grade",
-        "line": "Colour made consistent across the set."
-      }
-    }
+    "body": "Most of a photograph is decided before the shutter: where to stand, how close to get, how much of the place to keep in. Light is shaped on the way in, and colour is graded afterwards so a whole gallery holds together. Below is one example, with the timestamps left on."
   },
   "services": {
     "eyebrow": "Services",
@@ -86,36 +68,9 @@
       "included": "Two looks, 20 retouched frames, and every original file. Further looks quoted."
     }
   },
-  "studio": {
-    "eyebrow": "The studio",
-    "headline": "Taken apart.",
-    "body": "Every piece below does one job. Shown here the way a technical drawing shows a machine, because that is what it is.",
-    "lit_caption": "The one part that matters is lit.",
-    "readout_label": "Reading",
-    "explore_hint": "Scroll to take it apart"
-  },
   "setting": {
     "eyebrow": "Two settings",
-    "headline": "The room, and everywhere else.",
-    "studio": {
-      "title": "In the studio",
-      "line": "Everything controlled.",
-      "body": "Three mains-powered strobes, three softboxes, and a modelling lamp so the light can be seen before it is fired. Nothing is left to the weather, and the same portrait can be made twice."
-    },
-    "field": {
-      "title": "On location",
-      "line": "Everything carried.",
-      "body": "The kit shrinks to what fits in a bag and still lights a room. Three battery flashes on stands, two continuous lights for when the result has to be seen live, and fast glass for the light that is already there."
-    },
-    "fig4": {
-      "legend": {
-        "key": "Key light",
-        "fill": "Fill",
-        "rim": "Rim",
-        "mark": "The sitter",
-        "camera": "Camera"
-      }
-    }
+    "headline": "The room, and everywhere else."
   },
   "about": {
     "eyebrow": "The photographer",
@@ -128,8 +83,7 @@
   "portfolio": {
     "eyebrow": "Selected work",
     "headline": "Recent frames.",
-    "pending": "Still adding to this.",
-    "view_all": "See the full set"
+    "pending": "Still adding to this."
   },
   "contact": {
     "eyebrow": "Enquire",
@@ -150,41 +104,11 @@
   "a11y": {
     "reduce_motion": "Reduce motion",
     "skip_to_content": "Skip to content",
-    "figure_label": "Technical figure",
     "photo_of": "Photograph by Jake Yang"
   },
   "proof": {
     "as_found": "As found",
     "the_photograph": "The photograph",
     "note": "Thirty-nine seconds between these two. Same hut, same flat grey afternoon. For the second one I came in close and shot up from the sand, and the beach is gone. Their shoes are still on the deck behind them."
-  },
-  "kit": {
-    "fig1": {
-      "legend": {
-        "sensor": "The sensor",
-        "mount": "The mount",
-        "glass": "The glass",
-        "cards": "Two card slots",
-        "ibis": "Stabilisation"
-      }
-    },
-    "fig3": {
-      "legend": {
-        "flashTube": "The flash tube",
-        "frontDiffusion": "Front diffusion",
-        "innerDiffusion": "Inner baffle",
-        "speedRing": "Speed ring",
-        "modelling": "Modelling lamp"
-      }
-    }
-  },
-  "light": {
-    "legend": {
-      "key": "Key",
-      "fill": "Fill",
-      "rim": "Rim",
-      "sitter": "The sitter",
-      "camera": "Camera"
-    }
   }
 }

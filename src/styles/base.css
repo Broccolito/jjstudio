@@ -127,43 +127,6 @@ h2, .h2 {
 .js .develop::after { opacity: 1; }
 .js .develop.is-developed::after { opacity: 0; transition: opacity .9s cubic-bezier(.33,1,.68,1); }
 
-/* ---- figures ----------------------------------------------------------- */
-.plate { border: 1px solid var(--rule); padding: 24px; position: relative; }
-@media (max-width: 899px) { .plate { padding: 16px; } }
-
-.fig { position: relative; }
-.fig svg { inline-size: 100%; block-size: auto; overflow: visible; }
-.fig .t0 { fill: var(--tone-0); }
-.fig .t1 { fill: var(--tone-1); }
-.fig .t2 { fill: var(--tone-2); }
-.fig .t3 { fill: var(--tone-3); }
-.fig .lit      { fill: var(--accent); }
-.fig .lit-side { fill: var(--accent-lo); }
-.fig .lit-top  { fill: var(--accent-hi); }
-.fig .ln { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke;
-  stroke-linejoin: round; stroke-linecap: round; }
-.fig .cr { fill: none; stroke: var(--ink); stroke-width: .75; opacity: .55;
-  vector-effect: non-scaling-stroke; }
-.fig .lead { fill: none; stroke: var(--rule-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.fig .pc { transition: none; }
-.fig .ghost { opacity: .10; }
-
-/* HTML labels positioned from the figure's own anchors, so one drawing serves both languages */
-.fig__labels { position: absolute; inset: 0; pointer-events: none; }
-.fig__label {
-  position: absolute; transform: translate(-50%, -50%);
-  font-family: var(--font-label); font-size: var(--fs-label);
-  letter-spacing: var(--tr-label); color: var(--ink-soft);
-  background: var(--paper); padding: 2px 6px; white-space: nowrap;
-}
-.legend { list-style: none; margin: 0; padding: 0; }
-.legend li { display: grid; grid-template-columns: 2.2em 1fr; gap: var(--s-3);
-  margin-block-end: var(--s-5); align-items: baseline; }
-.legend .n { font-family: var(--font-label); font-size: var(--fs-label);
-  font-feature-settings: "tnum"; color: var(--accent); }
-.legend .t { color: var(--ink-soft); }
-.legend li[aria-current="true"] .t { color: var(--ink); }
-
 /* ---- services ---------------------------------------------------------- */
 .svc { border-block-start: 1px solid var(--rule); padding-block: var(--s-7); }
 .svc__title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 350;
@@ -199,17 +162,6 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
   transform: scaleX(-1);
   margin-inline-start: calc(var(--jake-h) * -0.22);
   margin-block-start: calc(var(--s-6) * -1);
-}
-
-/* ---- the light scene ---------------------------------------------------
-   Tall enough to scrub the studio-to-field build, capped so the scroll is never trapped. */
-#light { min-block-size: 300svh; }
-#light .light__stage { position: sticky; inset-block-start: var(--masthead-h);
-  padding-block: var(--s-7); }
-#light [data-state], #light [data-role] { transition: opacity .28s cubic-bezier(.33,1,.68,1); }
-@media (max-width: 1099px) {
-  #light { min-block-size: auto; }
-  #light .light__stage { position: static; }
 }
 
 /* ---- contact ----------------------------------------------------------- */
@@ -288,18 +240,3 @@ html[data-motion="reduce"] .progress { display: none; }
 html[data-motion="reduce"] .js [data-rise],
 html[data-motion="reduce"] .js [data-draw] { opacity: 1 !important; transform: none !important; }
 html[data-motion="reduce"] .js [data-split] .ln-inner { transform: none !important; }
-
-/* The field figure's sun. The one warm light source on the page, and the only place a
-   hue other than walnut appears — it is standing in for daylight, so it has to read as
-   a different kind of light from the strobes. */
-.fig [data-sun] { fill: var(--sun); }
-.fig [data-sun].ln { fill: none; stroke: var(--sun); }
-
-/* The panel beside the stage. Its text is swapped by the runtime at the studio/field
-   turn, so the swap gets a short fade rather than snapping. */
-.light__panel { align-self: start; }
-.light__panel.is-swapped > * { animation: panelIn .5s cubic-bezier(.22,1,.36,1) both; }
-.light__panel.is-swapped > :nth-child(2) { animation-delay: .05s; }
-.light__panel.is-swapped > :nth-child(3) { animation-delay: .1s; }
-@keyframes panelIn { from { opacity: 0; transform: translate3d(0,10px,0); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .light__panel.is-swapped > * { animation: none; } }

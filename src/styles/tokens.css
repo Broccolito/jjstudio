@@ -83,18 +83,8 @@
   --wght-display: 600; --wght-text: 400; --wght-lede: 400;
 }
 
-/* The Ink stock. One passage only — the light-build section — so the seam means something. */
-[data-stock="ink"] {
-  --paper:       #14120E;   /* the same walnut, taken down to near-black */
-  --paper-deep:  #1D1A15;
-  --ink:         #F1ECE1;
-  --ink-soft:    #A69D8D;
-  --ink-faint:   #8B8273;
-  --rule:        rgba(241,236,225,0.16);
-  --rule-strong: rgba(241,236,225,0.40);
-  --tone-0:      #2B2620;
-  --tone-1:      #363029;
-  --tone-2:      #423B32;
-  --tone-3:      #4E463B;
-  --focus:       #F1ECE1;
-}
+/* The Ink stock used to be one dark passage in a light document, and this block is what
+   made it dark. The owner has since made that ground the whole page, so every value here
+   either matched :root exactly or — in the case of --ink-soft and --ink-faint — sat two
+   steps darker, which quietly made secondary text inside #light harder to read than the
+   same text anywhere else. A section cannot stand out by being dimmer. Removed. */

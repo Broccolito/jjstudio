@@ -16,24 +16,6 @@ const LOCALES = [
   { locale: "zh", lang: "zh-Hans", alt: "en_US" },
 ];
 
-async function loadFigures() {
-  const out = {};
-  for (const id of ["fig1", "fig3", "fig4"]) {
-    const matches = { fig1: "fig1-camera.mjs", fig3: "fig3-strobe.mjs", fig4: "fig4-stage.mjs" };
-    const p = join(ROOT, "src/figures", matches[id]);
-    if (!existsSync(p)) { console.warn(`  figure ${id}: not built yet, slot left empty`); out[id] = null; continue; }
-    try {
-      const m = await import(p + `?v=${Date.now()}`);
-      out[id] = m.build();
-      console.log(`  figure ${id}: ${out[id].svg.length} chars, ${(out[id].legend || []).length} legend rows`);
-    } catch (e) {
-      console.warn(`  figure ${id}: FAILED (${e.message}) — slot left empty`);
-      out[id] = null;
-    }
-  }
-  return out;
-}
-
 function i18nLint(all) {
   const flat = (o, p = "", acc = {}) => {
     for (const [k, v] of Object.entries(o)) {
@@ -123,18 +105,28 @@ function fontCoverageLint(all) {
 
 const shared = read("content/shared.json");
 const content = Object.fromEntries(LOCALES.map(({ locale }) => [locale, read(`content/${locale}.json`)]));
+/* The browser-chrome colour on a phone has to match the page's ground, and a hex typed
+   into the <head> is a second copy of a value that already exists — it would sit there
+   looking right long after someone changed the palette. Read it out of tokens.css
+   instead, so there is only ever one. */
+const groundColour = (() => {
+  const css = readFileSync(join(ROOT, "src/styles/tokens.css"), "utf8");
+  const m = css.match(/^\s*--paper:\s*(#[0-9A-Fa-f]{3,8})\s*;/m);
+  if (!m) throw new Error("src/styles/tokens.css: no --paper value found — <meta name=\"theme-color\"> would be empty");
+  return m[1];
+})();
+
 const manifest = existsSync(join(ROOT, "assets/web/manifest.json")) ? read("assets/web/manifest.json") : { images: [] };
 
 console.log("building…");
 i18nLint(content);
 fontCoverageLint({ ...content, shared });
-const figures = await loadFigures();
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
 for (const { locale, lang, alt } of LOCALES) {
-  const html = render({ content: content[locale], shared, locale, lang, manifest, figures, altLocale: alt });
+  const html = render({ content: content[locale], shared, locale, lang, manifest, altLocale: alt, groundColour });
   mkdirSync(join(DIST, locale), { recursive: true });
   writeFileSync(join(DIST, locale, "index.html"), html);
   console.log(`  /${locale}/index.html  ${(html.length / 1024).toFixed(0)} KB`);

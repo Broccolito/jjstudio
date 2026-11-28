@@ -105,10 +105,10 @@ is instant, why CI needs no install step, and why this is still editable in five
 content/{en,zh}.json   every word, both locales
 content/shared.json    non-translatable values: brand, URLs, equipment labels, base path
 src/build.mjs          renders both locales, runs the i18n lint, writes sitemap + robots
-src/page.mjs           makeT / photo() / figure() / render() — the page itself
+src/page.mjs           makeT / photo() / render() — the page itself
 src/app.js             the scroll runtime, no dependencies
 src/styles/            tokens.css (palette, type scale), base.css, fonts.css
-src/figures/           the three isometric equipment diagrams
+src/scenes/            CONTRACT.md for the replacement equipment section (not built yet)
 assets/web/            responsive images + manifest.json
 assets/fonts/          subset woff2 + a codepoint manifest
 ```
@@ -125,28 +125,31 @@ almost always this.
 
 `src/app.js` is IntersectionObserver + sticky positioning + a single rAF loop, animating
 **transform and opacity only**. Wirings: `wireDevelop`, `wireReveals` (splits lines into
-overflow masks), `wireParallax`, `wireProgress`, `wireFigures`, `wireLightScene`,
-`wireMotionToggle`, `wireLangSwitch`. There is a motion toggle and `prefers-reduced-motion`
+overflow masks), `wireParallax`, `wireProgress`, `wireMotionToggle`, `wireLangSwitch`. There is a motion toggle and `prefers-reduced-motion`
 is respected; if you add motion, add it to both paths.
 
-### The equipment figures
+### The equipment section — deleted, being replaced
 
-`src/figures/fig1-camera.mjs`, `fig3-strobe.mjs`, `fig4-stage.mjs` — exploded isometric
-diagrams built on a vendored MIT anatomy kit in `vendor/`. The interface is
-[`src/figures/CONTRACT.md`](src/figures/CONTRACT.md) and it is strict: **no `<text>`
-elements, no colour literals**, only the classes `t0 t1 t2 t3 lit lit-side lit-top ln cr pc`,
-world-unit explode vectors in `data-m`, deterministic output. Labels are HTML positioned
-over the SVG, with a de-collision pass in `page.mjs`.
+There is no equipment section right now. `#light` renders a heading and nothing else, on
+purpose and temporarily.
 
-Isometric projection, for reference:
+What was there: two exploded isometric diagrams of a camera and a strobe, and a studio/field
+stage, drawn with a vendored anatomy kit. The owner rejected all three — "this is just an
+anatomy of a camera… the point is to show professionality" — because they labelled parts
+rather than showing decisions. The modules and the vendored kit are gone from the tree; git
+history has them.
 
-```
-sx = (dx - dy) · cos(az)
-sy = (dx + dy) · sin(az) · sin(el) − dz · cos(el)
-```
+**Do not rebuild anything isometric, and do not re-vendor the anatomy kit.** The replacement
+is specified in [`docs/design/equipment-and-scenarios.md`](docs/design/equipment-and-scenarios.md)
+and amended for the dark palette in [`docs/design/dark-and-type.md`](docs/design/dark-and-type.md):
+a plan-view stage on which the kit rearranges itself through five real shooting jobs, with
+every capture number read from EXIF rather than typed. Read both before touching this.
 
-**Each figure has its own fitted scale**, exported as `projection` and carried onto the
-`<svg>` as `data-scale`. The runtime must multiply by it. See trap 4 below.
+Two leftovers a rebuild must deal with, neither urgent:
+`src/scenes/CONTRACT.md` is still the old figure contract verbatim and needs rewriting for
+flat glyphs; and the `gear` block in `content/shared.json` is currently referenced by no
+source file, because the figure modules were its only consumer — the rebuild reads
+equipment names from it again, so leave the data alone.
 
 ### Images
 
@@ -240,9 +243,11 @@ Each of these cost real time. They are written down so they cost it once.
    rendered 3598px tall inside a 636px box showing only the top crop. Use descendant
    selectors around `<picture>`.
 
-4. **The explode ran about 10% short** because the runtime applied the isometric trig
-   without each figure's own fitted scale (0.909 for fig1, 0.326 for fig3). Caught from an
-   agent's numeric report, not from looking at the screen — it was far too subtle to see.
+4. **A figure's explode ran about 10% short** because the runtime applied isometric trig
+   without each figure's own fitted scale. The code is deleted, but the lesson is not: the
+   error was caught from an agent's *numeric* report, never from looking at the screen,
+   because a 10% error in a drawing is invisible. Check geometry by reading numbers.
+
 
 5. **A stale `flex-direction: column` from an earlier cover silently disabled the new
    cover's horizontal alignment**, exposing the silhouette's flat cut edge on phones. In a
@@ -283,6 +288,19 @@ Each of these cost real time. They are written down so they cost it once.
     work is split, have each side read the other's output and report on it — the overlap is
     the signal.
 
+13. **`git commit` commits the index, not the path you passed to `git add`.** A subagent had
+    staged 82 file deletions with `git rm`; I then ran `git add content/shared.json` and
+    committed what I believed was a two-line change. It carried all 24,393 deletions to
+    main, and the live site rendered two empty section shells for an hour. Nothing warned
+    me, because `loadFigures()` found no directory and returned empty instead of failing.
+    **Run `git status` or `git diff --cached --stat` and read it before every commit made
+    while a subagent is working in the same tree** — and prefer `git commit <paths>`, which
+    commits only those paths, over `git add <paths> && git commit`.
+
+14. **A loader that returns empty when its input is missing will ship.** `loadFigures()`
+    swallowing an absent directory is what let the above reach production. If something is
+    required to render, make its absence fail the build — the i18n lint and the font
+    coverage gate are the pattern to copy.
 ---
 
 ## 7. How the owner wants this work done

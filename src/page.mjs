@@ -29,47 +29,6 @@ export function photo(img, { sizes, priority = false, className = "", alt = "", 
 </div>`;
 }
 
-/* A figure built at build time by a module in src/figures/. Labels are HTML positioned
-   from the figure's own anchors, so one drawing serves both languages. */
-export function figure(fig, t, { labelPrefix, id }) {
-  if (!fig) return `<div class="fig fig--pending" data-figure="${id}"></div>`;
-  const [, , vw, vh] = fig.viewBox.split(/\s+/).map(Number);
-
-  /* A figure's explode vectors are in world units. The runtime cannot turn those into a
-     screen translation without the origin and scale the figure was fitted at, so a figure
-     that exports its own projection has it carried onto the <svg>. Without this the
-     explode runs at the wrong distance — roughly 10% short on Fig. 1. */
-  const pr = fig.projection;
-  const projAttrs = pr
-    ? ` data-scale="${pr.scale}" data-azimuth="${pr.azimuth}" data-elevation="${pr.elevation}"`
-    : "";
-
-  /* Labels are anchored at each part's position, and on a dense figure two anchors can land
-     within a few units of each other — the camera's sensor and stabiliser sit at opposite
-     corners of the same stack. Walk them in order and push any label that would collide
-     clear of the previous one. */
-  const MIN_Y = 34;
-  const placed = [];
-  const labels = (fig.legend || []).map((l) => {
-    let text = "";
-    try { text = t(`${labelPrefix}.${l.id}`); } catch { text = ""; }
-    if (!text) return "";
-    let y = l.y;
-    for (const q of placed) {
-      if (Math.abs(q.x - l.x) < 120 && Math.abs(q.y - y) < MIN_Y) y = q.y + MIN_Y;
-    }
-    placed.push({ x: l.x, y });
-    return `<span class="fig__label" style="left:${((l.x / vw) * 100).toFixed(2)}%;top:${((y / vh) * 100).toFixed(2)}%">${text}</span>`;
-  }).filter(Boolean).join("\n      ");
-
-  return `<div class="fig" data-figure="${id}">
-    <svg viewBox="${fig.viewBox}"${projAttrs} role="img" aria-label="${t("a11y.figure_label")}">${fig.svg}</svg>
-    <div class="fig__labels">
-      ${labels}
-    </div>
-  </div>`;
-}
-
 /* Which self-hosted faces the FIRST SCREEN actually sets, per locale. Everything else is
    left to normal discovery: a preload that the first paint does not need competes with the
    hero image for bandwidth, and over-preloading is the usual way this goes wrong.
@@ -87,7 +46,7 @@ const PRELOAD_FONTS = {
   zh: ["noto-serif-sc-subset.woff2", "inter-latin.woff2"],
 };
 
-export function render({ content, shared, locale, lang, manifest, figures, altLocale }) {
+export function render({ content, shared, locale, lang, manifest, altLocale, groundColour }) {
   const t = makeT(content, locale);
   const pick = (cat, slug) => (manifest.images || []).find((i) => i.category === cat && i.slug === slug);
   const byCat = (cat) => (manifest.images || []).filter((i) => i.category === cat);
@@ -105,6 +64,7 @@ export function render({ content, shared, locale, lang, manifest, figures, altLo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="${groundColour}">
 <title>${t("meta.title")}</title>
 <meta name="description" content="${t("meta.description")}">
 <link rel="canonical" href="${base}/${locale}/">
@@ -228,50 +188,19 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   <div class="grid"><p class="u-label" style="grid-column:3/span 6;margin-block-start:var(--s-7)">${t("portfolio.pending")}</p></div>
 </section>
 
-<!-- 6. THE KIT -->
-<section class="section kit" id="kit">
-  <div class="grid">
-    <p class="u-label" style="grid-column:1/span 2">${t("studio.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8" data-rise>${t("studio.headline")}</h2>
-    <p class="body" style="grid-column:3/span 6;margin-block-start:var(--s-6)">${t("studio.body")}</p>
-  </div>
-  <div class="grid" style="margin-block-start:var(--s-9)">
-    <div class="plate" style="grid-column:3/span 6">
-      ${figure(figures.fig1, t, { labelPrefix: "kit.fig1.legend", id: "fig1" })}
-    </div>
-    <p class="u-label" style="grid-column:9/span 4">Fig. 1</p>
-  </div>
-  <div class="grid" style="margin-block-start:var(--s-9)">
-    <div class="plate" style="grid-column:3/span 6">
-      ${figure(figures.fig3, t, { labelPrefix: "kit.fig3.legend", id: "fig3" })}
-    </div>
-    <p class="u-label" style="grid-column:9/span 4">Fig. 3</p>
-  </div>
-</section>
-
-<!-- 7. THE LIGHT — studio to field, on the Ink stock -->
-<section class="section light" id="light" data-stock="ink" style="background:var(--paper);color:var(--ink)">
+<!-- 6. THE LIGHT — head only. The exploded-anatomy figures and the studio/field stage that
+     used to fill this section were rejected and removed; the replacement ("the run", five
+     scenes on a plan-view stage) is specified in docs/design/equipment-and-scenarios.md and
+     reuses this id. The id and the head stay so the masthead "Studio" link still lands and
+     the rebuild has somewhere to land too. -->
+<section class="section light" id="light">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("setting.eyebrow")}</p>
     <h2 style="grid-column:3/span 8" data-rise>${t("setting.headline")}</h2>
   </div>
-  <div class="grid light__stage" style="margin-block-start:var(--s-8)">
-    <div class="plate" style="grid-column:1/span 8">
-      ${figure(figures.fig4, t, { labelPrefix: "setting.fig4.legend", id: "fig4" })}
-    </div>
-    <div class="light__panel" style="grid-column:10/span 3"
-         data-studio-title="${t("setting.studio.title")}" data-studio-line="${t("setting.studio.line")}"
-         data-studio-body="${t("setting.studio.body")}"
-         data-field-title="${t("setting.field.title")}" data-field-line="${t("setting.field.line")}"
-         data-field-body="${t("setting.field.body")}">
-      <p class="u-label" data-state-title>${t("setting.studio.title")}</p>
-      <p class="lede" data-state-line style="margin-block-start:var(--s-3)">${t("setting.studio.line")}</p>
-      <p class="body" data-state-body style="margin-block-start:var(--s-4)">${t("setting.studio.body")}</p>
-    </div>
-  </div>
 </section>
 
-<!-- 8. ABOUT -->
+<!-- 7. ABOUT -->
 <section class="section about" id="jake">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("about.eyebrow")}</p>
@@ -285,7 +214,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   </div>
 </section>
 
-<!-- 9. ENQUIRE -->
+<!-- 8. ENQUIRE -->
 <section class="section enquire" id="enquire">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("contact.eyebrow")}</p>
