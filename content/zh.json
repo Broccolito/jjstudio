@@ -1,0 +1,108 @@
+{
+  "_locale": "zh",
+  "_lang_attr": "zh-Hans",
+  "_note": "写作而非翻译。中文行文独立成文，不必与英文逐句对应。标题控制在 6-12 字。",
+  "meta": {
+    "title": "JJ Studio — Jake Yang 摄影工作室",
+    "description": "毕业照、婚礼摄影，以及你真正拿得出手的形象照。拍人十五年。",
+    "og_locale": "zh_CN"
+  },
+  "nav": {
+    "work": "作品",
+    "craft": "手艺",
+    "studio": "影棚",
+    "about": "关于",
+    "contact": "预约",
+    "lang_switch": "English",
+    "lang_switch_label": "切换到英文版"
+  },
+  "hero": {
+    "eyebrow": "JJ Studio",
+    "headline": "拍人十五年。",
+    "sub": "毕业照、婚礼，和你真正拿得出手的形象照。",
+    "scroll_hint": "向下",
+    "photographer_caption": "Jake Yang"
+  },
+  "transformation": {
+    "eyebrow": "照片是怎么来的",
+    "headline": "照片不是找到的，是做出来的。",
+    "body": "光在照到人之前就已经被塑形。镜头决定什么清楚、什么化开。颜色一张一张调过，整组片子才站得住。这些在成片里都看不见——而这正是目的。",
+    "stages": {
+      "light": { "title": "光", "line": "在照到人之前先被塑形。" },
+      "lens": { "title": "镜头", "line": "决定什么留在清晰里。" },
+      "sensor": { "title": "传感器", "line": "四千五百万个采样点。" },
+      "grade": { "title": "调色", "line": "整组片子的颜色对齐。" }
+    }
+  },
+  "services": {
+    "eyebrow": "我们拍什么",
+    "headline": "三件事，做到位。",
+    "graduation": {
+      "title": "毕业照",
+      "line": "最后会被裱起来的那一张。",
+      "body": "用手上最长的焦段、光圈开到最大，把人从背景里拎出来。一个下午，换一张家里会留着的照片。"
+    },
+    "wedding": {
+      "title": "婚礼摄影",
+      "line": "一天的时间，拍成留得住的样子。",
+      "body": "两台机身、两个焦段随时待命，每一张同时写进备份卡。不能重拍的一天，不该随便对待。"
+    },
+    "portrait": {
+      "title": "形象照 · 个人写真",
+      "line": "干净、清楚、好看。",
+      "body": "用在头像、简历，或者墙上。多数人不喜欢自己的照片。我们的活儿，就是拍一张你不排斥的。"
+    }
+  },
+  "studio": {
+    "eyebrow": "影棚",
+    "headline": "拆开来看。",
+    "body": "下面每一件器材只干一件事。用技术制图的方式画出来，因为它本来就是机器。",
+    "lit_caption": "只有关键的那一处亮着。",
+    "readout_label": "读数",
+    "explore_hint": "向下滚动，逐层拆开"
+  },
+  "setting": {
+    "eyebrow": "两种场合",
+    "headline": "影棚里，和影棚外。",
+    "studio": {
+      "title": "影棚里",
+      "line": "一切都在控制之内。",
+      "body": "三盏需要供电的影室灯、三套柔光箱，加上造型灯——光可以先看见，再打出去。不用看天气。同一张人像，可以拍第二次。"
+    },
+    "field": {
+      "title": "外拍",
+      "line": "一切都背在身上。",
+      "body": "器材压缩到一个包能装下，照样把一间屋子的光打好。三盏机顶闪上灯架，两盏常亮灯应付需要即时看效果的场合，再加大光圈镜头吃现场光。"
+    }
+  },
+  "about": {
+    "eyebrow": "摄影师",
+    "headline": "Jake Yang",
+    "para1": "Jake Yang 拍人超过十五年。",
+    "para2": "他经营 JJ Studio：毕业照、婚礼摄影，也拍那种需要干净、清楚、拿得出手的形象照。",
+    "para3": "影棚里是两台全画幅机身、恒定光圈变焦、一支 85mm 人像定焦，三盏需要供电的影室灯和三套柔光箱。出外拍时，器材压缩到一个包能装下，照样把光打好。",
+    "kicker": "器材是容易的部分。知道光该放在哪里，才是剩下的功夫。"
+  },
+  "portfolio": {
+    "eyebrow": "部分作品",
+    "headline": "近期片子。",
+    "pending": "更多作品陆续上线。",
+    "view_all": "看全部"
+  },
+  "contact": {
+    "eyebrow": "预约",
+    "headline": "说说你想拍什么。",
+    "body": "档期会满，毕业季和周末尤其紧。早一点联系更好。",
+    "cta": "联系我们"
+  },
+  "footer": {
+    "rights": "全部照片版权归 Jake Yang 所有。",
+    "built": "JJ Studio"
+  },
+  "a11y": {
+    "reduce_motion": "减少动效",
+    "skip_to_content": "跳到正文",
+    "figure_label": "技术图",
+    "photo_of": "Jake Yang 摄"
+  }
+}

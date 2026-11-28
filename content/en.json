@@ -1,0 +1,107 @@
+{
+  "_locale": "en",
+  "_lang_attr": "en",
+  "meta": {
+    "title": "JJ Studio — Photography by Jake Yang",
+    "description": "Graduation portraits, weddings, and portraits worth using. Fifteen years behind the camera.",
+    "og_locale": "en_US"
+  },
+  "nav": {
+    "work": "Work",
+    "craft": "Craft",
+    "studio": "Studio",
+    "about": "About",
+    "contact": "Enquire",
+    "lang_switch": "中文",
+    "lang_switch_label": "View this page in Chinese"
+  },
+  "hero": {
+    "eyebrow": "JJ Studio",
+    "headline": "Fifteen years behind the camera.",
+    "sub": "Graduation, weddings, and portraits worth using.",
+    "scroll_hint": "Scroll",
+    "photographer_caption": "Jake Yang"
+  },
+  "transformation": {
+    "eyebrow": "What actually happens",
+    "headline": "A photograph is not found. It is built.",
+    "body": "Light is shaped before it reaches you. A lens decides what stays sharp and what falls away. Colour is graded frame by frame so a whole gallery holds together. None of it is visible in the result, which is the point.",
+    "stages": {
+      "light": { "title": "Light", "line": "Shaped before it reaches the subject." },
+      "lens": { "title": "Lens", "line": "Chooses what stays sharp." },
+      "sensor": { "title": "Sensor", "line": "Forty-five million points of measurement." },
+      "grade": { "title": "Grade", "line": "Colour made consistent across the set." }
+    }
+  },
+  "services": {
+    "eyebrow": "What we shoot",
+    "headline": "Three things, done properly.",
+    "graduation": {
+      "title": "Graduation",
+      "line": "The photograph that ends up framed.",
+      "body": "Shot at the longest focal length available and wide open, so you stand clear of the background. One afternoon, and the picture your family keeps."
+    },
+    "wedding": {
+      "title": "Weddings",
+      "line": "One day, photographed so it keeps.",
+      "body": "Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. A day that cannot be reshot is not a day to be casual about."
+    },
+    "portrait": {
+      "title": "Portraits",
+      "line": "Clean, clear, and elegant.",
+      "body": "For the profile, the application, the wall. Most people dislike photographs of themselves. The job is to make one they do not."
+    }
+  },
+  "studio": {
+    "eyebrow": "The studio",
+    "headline": "Taken apart.",
+    "body": "Every piece below does one job. Shown here the way a technical drawing shows a machine, because that is what it is.",
+    "lit_caption": "The one part that matters is lit.",
+    "readout_label": "Reading",
+    "explore_hint": "Scroll to take it apart"
+  },
+  "setting": {
+    "eyebrow": "Two settings",
+    "headline": "The room, and everywhere else.",
+    "studio": {
+      "title": "In the studio",
+      "line": "Everything controlled.",
+      "body": "Three mains-powered strobes, three softboxes, and a modelling lamp so the light can be seen before it is fired. Nothing is left to the weather. The same portrait can be made twice."
+    },
+    "field": {
+      "title": "On location",
+      "line": "Everything carried.",
+      "body": "The kit shrinks to what fits in a bag and still lights a room. Three battery flashes on stands, two continuous lights for when the result has to be seen live, and fast glass for the light that is already there."
+    }
+  },
+  "about": {
+    "eyebrow": "The photographer",
+    "headline": "Jake Yang",
+    "para1": "Jake Yang has photographed people for more than fifteen years.",
+    "para2": "He runs JJ Studio: graduation portraits, wedding photography, and portraits for the times a picture has to be clean, clear and genuinely good.",
+    "para3": "The studio runs on two full-frame bodies, constant-aperture zooms, an 85mm portrait prime, three mains-powered strobes and three softboxes. On location it shrinks to what fits in a bag and still lights a room.",
+    "kicker": "Good equipment is the easy part. Knowing where to put the light is the rest."
+  },
+  "portfolio": {
+    "eyebrow": "Selected work",
+    "headline": "Recent frames.",
+    "pending": "More coming soon.",
+    "view_all": "See the full set"
+  },
+  "contact": {
+    "eyebrow": "Enquire",
+    "headline": "Tell me what you need photographed.",
+    "body": "Dates fill up, particularly around graduation season and weekends. Earlier is better.",
+    "cta": "Get in touch"
+  },
+  "footer": {
+    "rights": "All photographs © Jake Yang.",
+    "built": "JJ Studio"
+  },
+  "a11y": {
+    "reduce_motion": "Reduce motion",
+    "skip_to_content": "Skip to content",
+    "figure_label": "Technical figure",
+    "photo_of": "Photograph by Jake Yang"
+  }
+}
