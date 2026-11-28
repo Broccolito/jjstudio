@@ -14,16 +14,16 @@ export function makeT(content, locale) {
 
 /* A photograph. AVIF first, WebP fallback, the blurred placeholder underneath as a
    background so the frame is never an empty box. */
-export function photo(img, { sizes, priority = false, className = "", alt = "" } = {}) {
+export function photo(img, { sizes, priority = false, className = "", alt = "", base = "" } = {}) {
   if (!img) return `<div class="ph ph--missing" data-slot="empty"></div>`;
   const ws = img.widths;
-  const set = (fmt) => ws.map((w) => `/assets/${img.files[String(w)][fmt]} ${w}w`).join(", ");
+  const set = (fmt) => ws.map((w) => `${base}/assets/${img.files[String(w)][fmt]} ${w}w`).join(", ");
   const big = img.files[String(ws[ws.length - 1])];
   return `<div class="ph ${className}" style="aspect-ratio:${img.orig.w}/${img.orig.h};background-image:url(${img.lqip})">
   <picture>
     <source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">
     <source type="image/webp" srcset="${set("webp")}" sizes="${sizes}">
-    <img src="/assets/${big.webp}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"
+    <img src="${base}/assets/${big.webp}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"
          ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">
   </picture>
 </div>`;
@@ -53,9 +53,13 @@ export function render({ content, shared, locale, lang, manifest, figures, altLo
   const t = makeT(content, locale);
   const pick = (cat, slug) => (manifest.images || []).find((i) => i.category === cat && i.slug === slug);
   const byCat = (cat) => (manifest.images || []).filter((i) => i.category === cat);
-  const base = shared.site.domain;
+  const origin = shared.site.domain;
+  const B = shared.site.base || "";          // GitHub Pages project sites live under a path
+  const base = origin + B;
 
-  const svc = ["graduation", "wedding", "family", "portrait"];
+  // Wedding day coverage and studio bridal are separate services: Chinese has always
+  // had two words for them, and they are bought differently.
+  const svc = ["graduation", "wedding", "bridal", "family", "portrait"];
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -74,8 +78,8 @@ export function render({ content, shared, locale, lang, manifest, figures, altLo
 <meta property="og:description" content="${t("meta.description")}">
 <meta property="og:locale" content="${t("meta.og_locale")}">
 <meta property="og:locale:alternate" content="${altLocale}">
-<link rel="stylesheet" href="/styles/tokens.css">
-<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="${B}/styles/tokens.css">
+<link rel="stylesheet" href="${B}/styles/base.css">
 <script>document.documentElement.classList.add('js');
 try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.dataset.motion=m}catch(e){}</script>
 </head>
@@ -91,7 +95,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
     <a class="is-wide" href="#jake">${t("nav.about")}</a>
     <a href="#enquire">${t("nav.contact")}</a>
     <button type="button" data-motion-toggle aria-pressed="false">${t("a11y.reduce_motion")}</button>
-    <a data-lang-switch href="/${altLocale.startsWith("zh") ? "zh" : "en"}/"
+    <a data-lang-switch href="${B}/${altLocale.startsWith("zh") ? "zh" : "en"}/"
        hreflang="${altLocale.startsWith("zh") ? "zh-Hans" : "en"}"
        aria-label="${t("nav.lang_switch_label")}">${t("nav.lang_switch")}</a>
   </nav>
@@ -108,7 +112,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
       <p class="lede" style="margin-block-start:var(--s-6)">${t("hero.sub")}</p>
     </div>
     <figure class="cover__plate" style="grid-column:8/span 5">
-      ${photo(pick("graduation", "7n1a8230"), { sizes: "(max-width:899px) 100vw, 40vw", priority: true, className: "develop", alt: t("a11y.photo_of") })}
+      ${photo(pick("graduation", "7n1a8230"), { base: B, sizes: "(max-width:899px) 100vw, 40vw", priority: true, className: "develop", alt: t("a11y.photo_of") })}
       <figcaption class="caption">Pl. 1 · 85mm</figcaption>
     </figure>
   </div>
@@ -132,11 +136,11 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   </div>
   <div class="grid proof__pair" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
     <figure style="grid-column:1/span 6">
-      ${photo(pick("wedding", "7n1a2345"), { sizes: "(max-width:899px) 100vw, 45vw", className: "develop", alt: "" })}
+      ${photo(pick("wedding", "7n1a2345"), { base: B, sizes: "(max-width:899px) 100vw, 45vw", className: "develop", alt: "" })}
       <figcaption class="caption">${t("proof.as_found")} · 36mm f/8 · 16:06:15</figcaption>
     </figure>
     <figure style="grid-column:7/span 5">
-      ${photo(pick("wedding", "7n1a2352"), { sizes: "(max-width:899px) 100vw, 38vw", className: "develop", alt: "" })}
+      ${photo(pick("wedding", "7n1a2352"), { base: B, sizes: "(max-width:899px) 100vw, 38vw", className: "develop", alt: "" })}
       <figcaption class="caption">${t("proof.the_photograph")} · 52mm f/5.6 · 16:06:54</figcaption>
     </figure>
     <p class="voice" style="grid-column:1/span 5">${t("proof.note")}</p>
@@ -180,7 +184,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   <div class="grid plates__chapter" data-chapter="${cat}" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
     <p class="u-label" style="grid-column:1/span 2">${t(`services.${cat}.title`)}</p>
     ${byCat(cat).slice(0, 4).map((im, i) => `<figure style="grid-column:${im.orientation === "portrait" ? (i % 2 ? "8/span 4" : "3/span 4") : "3/span 9"}">
-      ${photo(im, { sizes: "(max-width:899px) 100vw, 40vw", className: "develop", alt: "" })}
+      ${photo(im, { base: B, sizes: "(max-width:899px) 100vw, 40vw", className: "develop", alt: "" })}
     </figure>`).join("\n    ")}
   </div>`).join("")}
   <div class="grid"><p class="u-label" style="grid-column:3/span 6;margin-block-start:var(--s-7)">${t("portfolio.pending")}</p></div>
@@ -267,7 +271,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 </section>
 
 </main>
-<script src="/app.js" type="module"></script>
+<script src="${B}/app.js" type="module"></script>
 </body>
 </html>`;
 }

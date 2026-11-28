@@ -47,19 +47,19 @@
   },
   "services": {
     "eyebrow": "What we shoot",
-    "headline": "Four things, done properly.",
+    "headline": "What we shoot, and what it costs.",
     "graduation": {
       "title": "Graduation",
       "line": "The photograph that ends up framed.",
       "body": "Shot at the longest focal length available and wide open, so you stand clear of the background. One afternoon, and the picture your family keeps.",
-      "price": "$100 one person · $180 two · less per person in a group",
+      "price": "from $100 one person · $180 two · less per person in a group",
       "included": "About an hour. 8-10 retouched frames, and every original file."
     },
     "wedding": {
-      "title": "Weddings",
+      "title": "Wedding day",
       "line": "One day, photographed so it keeps.",
-      "body": "Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. A day that cannot be reshot is not a day to be casual about.",
-      "price": "$999",
+      "body": "Coverage of the day itself. Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. A day that cannot be reshot is not a day to be casual about.",
+      "price": "from $999",
       "included": "40 retouched frames, and every original file."
     },
     "portrait": {
@@ -69,15 +69,22 @@
       "price": "Quoted on request",
       "included": "Tell me what the photograph is for and I will quote it."
     },
-    "price_note": "Reference prices. Anything outside these is quoted on its own.",
+    "price_note": "Starting prices. Anything outside these is quoted on its own.",
     "included_label": "Included",
     "from_label": "from",
     "family": {
       "title": "Family",
       "line": "Everyone in one frame, which is harder than it sounds.",
       "body": "Priced by time rather than by head, because a family is one group and counting people is a strange way to treat it.",
-      "price": "$100 per 20 minutes · one hour minimum",
+      "price": "from $100 per 20 minutes · one hour minimum",
       "included": "One hour, 15 retouched frames. Two hours, 30."
+    },
+    "bridal": {
+      "title": "Bridal portraits",
+      "line": "The two of you, before the day.",
+      "body": "A posed session rather than event coverage — studio, on location, or both. Priced by looks rather than by the hour, because a change of outfit is what actually changes the pictures.",
+      "price": "from $599",
+      "included": "Two looks, 20 retouched frames, and every original file. Further looks quoted."
     }
   },
   "studio": {

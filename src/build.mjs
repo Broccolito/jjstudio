@@ -86,29 +86,30 @@ for (const { locale, lang, alt } of LOCALES) {
 
 /* The root is the hreflang x-default page and the ONLY page that redirects. A visitor who
    opens /en/ or /zh/ directly, or who has just clicked the language toggle, must stay put. */
+const B = shared.site.base || "";
 writeFileSync(join(DIST, "index.html"), `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>${shared.brand.name}</title>
-<link rel="alternate" hreflang="en" href="${shared.site.domain}/en/">
-<link rel="alternate" hreflang="zh-Hans" href="${shared.site.domain}/zh/">
-<link rel="alternate" hreflang="x-default" href="${shared.site.domain}/">
+<link rel="alternate" hreflang="en" href="${shared.site.domain}${B}/en/">
+<link rel="alternate" hreflang="zh-Hans" href="${shared.site.domain}${B}/zh/">
+<link rel="alternate" hreflang="x-default" href="${shared.site.domain}${B}/">
 <script>
-(function(){try{var s=localStorage.getItem('jj-lang');if(s==='en'||s==='zh'){location.replace('/'+s+'/'+location.hash);return}}catch(e){}
+(function(){try{var s=localStorage.getItem('jj-lang');if(s==='en'||s==='zh'){location.replace('${B}/'+s+'/'+location.hash);return}}catch(e){}
 var l=(navigator.languages||[navigator.language||'en']);
-for(var i=0;i<l.length;i++){if(/^zh/i.test(l[i])){location.replace('/zh/'+location.hash);return}}
-location.replace('/en/'+location.hash);})();
+for(var i=0;i<l.length;i++){if(/^zh/i.test(l[i])){location.replace('${B}/zh/'+location.hash);return}}
+location.replace('${B}/en/'+location.hash);})();
 </script></head>
-<body><noscript><ul><li><a href="/en/">English</a></li><li><a href="/zh/">中文</a></li></ul></noscript></body>
+<body><noscript><ul><li><a href="${B}/en/">English</a></li><li><a href="${B}/zh/">中文</a></li></ul></noscript></body>
 </html>`);
 
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LOCALES.map(({ locale }) => `  <url><loc>${shared.site.domain}/${locale}/</loc>
-${LOCALES.map((o) => `    <xhtml:link rel="alternate" hreflang="${o.lang}" href="${shared.site.domain}/${o.locale}/"/>`).join("\n")}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${shared.site.domain}/"/>
+${LOCALES.map(({ locale }) => `  <url><loc>${shared.site.domain}${B}/${locale}/</loc>
+${LOCALES.map((o) => `    <xhtml:link rel="alternate" hreflang="${o.lang}" href="${shared.site.domain}${B}/${o.locale}/"/>`).join("\n")}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${shared.site.domain}${B}/"/>
   </url>`).join("\n")}
 </urlset>`);
-writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${shared.site.domain}/sitemap.xml\n`);
+writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${shared.site.domain}${B}/sitemap.xml\n`);
 
 cpSync(join(ROOT, "src/styles"), join(DIST, "styles"), { recursive: true });
 cpSync(join(ROOT, "src/app.js"), join(DIST, "app.js"));

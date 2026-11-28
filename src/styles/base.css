@@ -191,8 +191,8 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
   block-size: var(--jake-h);
   inline-size: calc(var(--jake-h) * 1.0965);
   background-color: var(--ink);
-  -webkit-mask: url(/assets/brand/jake-figure-1000.png) no-repeat left bottom / contain;
-          mask: url(/assets/brand/jake-figure-1000.png) no-repeat left bottom / contain;
+  -webkit-mask: url(../assets/brand/jake-figure-1000.png) no-repeat left bottom / contain;
+          mask: url(../assets/brand/jake-figure-1000.png) no-repeat left bottom / contain;
   transform: scaleX(-1);
   margin-inline-start: calc(var(--jake-h) * -0.22);
   margin-block-start: calc(var(--s-6) * -1);

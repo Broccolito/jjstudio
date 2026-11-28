@@ -134,10 +134,20 @@ copies — the `_副本` suffix means "copy".
 The brief asks the hero to carry "some sort of silhouette or some sort of basic image of the
 photographer himself", and this is a placeholder standing in for that.
 
-The hero will be built to accept it, but **a real photograph of Jake is needed** — and at
-500 × 750 this file is far too small for a full-bleed hero in any case. Options: a real
-silhouette or portrait of Jake, or a hero built so the photographer's presence is implied
-rather than shown.
+**Decision (2026-11-27): kept as a stand-in, to be swapped before launch.** The owner
+confirmed it is a placeholder and asked that the caption and layout stay as they are.
+
+It is now a **design element rather than a photograph**: because it was already a silhouette,
+`tools/build-silhouette.py` extracts it as an alpha mask, which the page fills with `--ink`.
+The figure is therefore drawn in the same colour as the type and the figure strokes, and it
+inverts on the Ink stock without a second asset. A ledge at his feet is removed; the flat
+edge where the source frame cut off his back is kept, and the figure bleeds off the container
+edge so that edge is never visible.
+
+**Still outstanding: a real photograph of Jake.** At 500 × 750 this file is adequate at the
+cover size (clamp 160-300px tall) but cannot go larger. A replacement should be a
+side-on silhouette of similar posture, at least 1500px tall; drop it at
+`assets/brand/source/jake-silhouette.avif`, rerun the script, and nothing else changes.
 
 ### 2. 全家福 (family portraits) is a fourth service
 

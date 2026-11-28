@@ -6,12 +6,13 @@
     "years": 15
   },
   "site": {
-    "domain": "https://jjstudio.example",
+    "domain": "https://broccolito.github.io",
     "locales": [
       "en",
       "zh"
     ],
-    "default": "en"
+    "default": "en",
+    "base": "/jjstudio"
   },
   "gear": {
     "r5": {

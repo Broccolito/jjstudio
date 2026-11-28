@@ -7,10 +7,13 @@ All figures below are what the discussion **landed on**, not what was proposed a
 > be adjusted, not a final rate card. The site presents these as *reference* prices so a
 > client knows roughly what they are getting into, which is exactly what the owner asked for.
 
-## The three rate structures
+## The four rate structures
 
 Each service is priced by a **different unit**, and that is deliberate — each matches how a
 client actually thinks about that job.
+
+**All prices are published as "from" prices**, at the owner's instruction, so figures can be
+adjusted without the page reading as a price cut.
 
 ### Graduation — per person, cheaper as the group grows
 
@@ -38,7 +41,7 @@ friends booking together. Jake was explicit that he had no prior instinct for th
 Per-person pricing was rejected outright as strange for a family — "全家福你按人定价还有点
 怪". A family is one group, so it is sold as one block of time.
 
-### Weddings — one flat price, with no hours shown
+### Wedding day coverage (婚礼跟拍) — one flat price, with no hours shown
 
 | | |
 |---|---|
@@ -64,6 +67,46 @@ force or bulk out a number. 40 is the honest maximum, so 40 is what is published
 This second rule is worth more than the price itself. Retouching counts are where
 photographers routinely overpromise, and a studio that publishes a number it can actually
 hit is making a quiet claim about its professionalism.
+
+### Bridal portraits (婚纱摄影) — PROPOSED, not yet decided
+
+> **This tier is my recommendation, not Jake's decision.** The owner confirmed that bridal
+> portraits and wedding-day coverage are two separate services, that the $999 covers the day
+> coverage only, and asked me to propose a pricing strategy for bridal. Everything in this
+> subsection needs Jake's approval before it is treated as settled. It is live on the site as
+> a "from" price, so it can be changed in one line of `content/*.json`.
+
+| | |
+|---|---|
+| Price | **from $599** |
+| Unit | **looks (outfit changes)** — not hours |
+| Included | **2 looks · 20 retouched · all originals** |
+| Further looks | quoted |
+
+**Why $599.** It has to sit clearly below the $999 day coverage, or the flagship stops
+reading as the flagship — a posed session cannot cost more than covering the whole wedding
+day. It also has to sit well above graduation ($100-180), because bridal clients buy
+differently and bridal retouching is the slowest work in the studio. $599 is roughly 60% of
+the day rate, which is the usual relationship between a session and full-day coverage.
+
+**Why "looks" and not hours.** This applies Jake's own rule — never publish an hourly rate
+for wedding work, because clients do the division and the result reads badly. Looks are also
+the unit the Chinese market actually compares on (套系 are sold by 服装套数), so pricing by
+outfit change is both familiar to the client and immune to the arithmetic problem. It has a
+second advantage: the natural upsell is another look, which is a real cost to Jake, rather
+than another hour, which is not cleanly billable.
+
+**Why 20 retouched.** It follows the same honesty rule that drove the wedding count from 100
+down to 40. Twenty sits between graduation's 8-10 and the wedding's 40, and bridal frames
+take longer per image than either. A number Jake can actually hit.
+
+**What is deliberately excluded.** No dresses, no hair and makeup, no album or print
+products. None of those are in the studio inventory, and a bridal package that implies them
+would be misread. This is photography only, and the price reflects that — which is also why
+it can undercut a traditional 婚纱照 studio.
+
+**Three things to decide:** whether $599 is right; whether a third look should be bundled
+rather than quoted; and whether location sessions carry a travel charge.
 
 ## Rules that apply across all three
 
