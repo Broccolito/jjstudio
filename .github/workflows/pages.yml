@@ -18,15 +18,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       # No dependencies to install: the build is plain Node reading JSON and writing HTML.
       # The i18n lint runs inside it and fails the build if the two locales drift.
       - name: Build
         run: node src/build.mjs
+
+      # The agreement renders from one source into both languages. Running its lint
+      # here keeps a clause that exists in only one language, or a number typed into
+      # prose, from reaching main — the failure mode that made the first pair of
+      # drafts promise different money in English and Chinese.
+      - name: Check the agreement's two language versions still agree
+        run: node legal/build-agreement.mjs --check
       - uses: actions/configure-pages@v5
+        with:
+          # Turn Pages on if it is off. Every deploy before this failed here: the
+          # workflow was correct but Pages had never been enabled on the repo, so
+          # this step had nothing to configure and died on a 404.
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

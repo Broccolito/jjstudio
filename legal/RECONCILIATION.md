@@ -1,9 +1,23 @@
-# Reconciliation — what must be fixed before this contract is used
+# Reconciliation — what three reviews found wrong with the first drafts
 
-Three independent reviews were run on the drafts: one on enforceability, one on fairness
-and tone, one on whether the two language versions agree. The parity review returned
-**UNSAFE**. Nothing below has been applied to the drafts — they are recorded here so the
-attorney reviewing them sees exactly what review saw.
+**Historical record. Read [`src/RESOLUTIONS.md`](src/RESOLUTIONS.md) for what was done about it.**
+
+Three independent reviews were run on the first pair of drafts: one on enforceability, one
+on fairness and tone, one on whether the two language versions agree. The parity review
+returned **UNSAFE**. This file is what those reviews said, kept verbatim and unedited, so
+the attorney reviewing the agreement can see exactly what review saw rather than only the
+account of it.
+
+Since it was written, the drafts have been rebuilt. Both languages now render from a single
+source (`src/terms.mjs`, `src/clauses.mjs`), every number is defined once, and
+`build-agreement.mjs` fails if a clause is missing a language, if a number is typed into
+prose, or if a cross-reference dangles. Each of the 45 parity findings below has a decision
+recorded against it in `src/RESOLUTIONS.md`.
+
+What that does **not** mean: the structural guarantee says the two versions share one set of
+numbers. It cannot say the Chinese prose means what the English prose means. That still
+needs a bilingual reader, and the agreement still needs a licensed California attorney
+before anyone signs it.
 
 | Review | Verdict |
 |---|---|
