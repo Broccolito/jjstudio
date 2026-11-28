@@ -60,9 +60,13 @@ function wireFigures() {
     if (!svg) return;
     const el = Number(svg.dataset.elevation || 30);
     const az = Number(svg.dataset.azimuth || 45);
+    /* The figure was fitted at its own scale; without it the explode travels the wrong
+       distance, since data-m is in world units and the drawing is in viewBox units. */
+    const k = Number(svg.dataset.scale || 1);
     const parts = [...svg.querySelectorAll(".pc[data-m]")].map((g) => {
       const [dx, dy, dz] = g.dataset.m.split(",").map(Number);
-      return { g, v: project(dx || 0, dy || 0, dz || 0, az, el) };
+      const v = project(dx || 0, dy || 0, dz || 0, az, el);
+      return { g, v: { x: v.x * k, y: v.y * k } };
     });
     if (!parts.length) return;
     const apply = (p) => {

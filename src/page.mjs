@@ -34,15 +34,36 @@ export function photo(img, { sizes, priority = false, className = "", alt = "", 
 export function figure(fig, t, { labelPrefix, id }) {
   if (!fig) return `<div class="fig fig--pending" data-figure="${id}"></div>`;
   const [, , vw, vh] = fig.viewBox.split(/\s+/).map(Number);
+
+  /* A figure's explode vectors are in world units. The runtime cannot turn those into a
+     screen translation without the origin and scale the figure was fitted at, so a figure
+     that exports its own projection has it carried onto the <svg>. Without this the
+     explode runs at the wrong distance — roughly 10% short on Fig. 1. */
+  const pr = fig.projection;
+  const projAttrs = pr
+    ? ` data-scale="${pr.scale}" data-azimuth="${pr.azimuth}" data-elevation="${pr.elevation}"`
+    : "";
+
+  /* Labels are anchored at each part's position, and on a dense figure two anchors can land
+     within a few units of each other — the camera's sensor and stabiliser sit at opposite
+     corners of the same stack. Walk them in order and push any label that would collide
+     clear of the previous one. */
+  const MIN_Y = 34;
+  const placed = [];
   const labels = (fig.legend || []).map((l) => {
     let text = "";
     try { text = t(`${labelPrefix}.${l.id}`); } catch { text = ""; }
-    return text
-      ? `<span class="fig__label" style="left:${((l.x / vw) * 100).toFixed(2)}%;top:${((l.y / vh) * 100).toFixed(2)}%">${text}</span>`
-      : "";
-  }).join("\n      ");
+    if (!text) return "";
+    let y = l.y;
+    for (const q of placed) {
+      if (Math.abs(q.x - l.x) < 120 && Math.abs(q.y - y) < MIN_Y) y = q.y + MIN_Y;
+    }
+    placed.push({ x: l.x, y });
+    return `<span class="fig__label" style="left:${((l.x / vw) * 100).toFixed(2)}%;top:${((y / vh) * 100).toFixed(2)}%">${text}</span>`;
+  }).filter(Boolean).join("\n      ");
+
   return `<div class="fig" data-figure="${id}">
-    <svg viewBox="${fig.viewBox}" role="img" aria-label="${t("a11y.figure_label")}">${fig.svg}</svg>
+    <svg viewBox="${fig.viewBox}"${projAttrs} role="img" aria-label="${t("a11y.figure_label")}">${fig.svg}</svg>
     <div class="fig__labels">
       ${labels}
     </div>

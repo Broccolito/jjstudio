@@ -27,7 +27,6 @@ import {
   pathOf,
   planOutline,
   ringOf,
-  ringSeam,
   segment,
   sideSeam,
   slabOf,
@@ -169,7 +168,7 @@ const BOXES = {
   mountRing: [-MOUNT.rOut, MOUNT.rOut, MOUNT.s0, MOUNT.s1, AXIS_Z - MOUNT.rOut, AXIS_Z + MOUNT.rOut],
   bodyShell: [BODY.x, GRIP.x + GRIP.w, HUMP.y, GRIP.y + GRIP.d, 0, HUMP_Z + HUMP_H + 2],
   sensor: [IS_FRAME.x, IS_FRAME.x + IS_FRAME.w, IS_FRAME.y, COVER_Y + 1.2, IS_Z[0], IS_Z[1]],
-  cardDoor: [CFE.x, DOOR.x + DOOR.w, SDC.y, DOOR.y + DOOR.d, DOOR_Z[0], DOOR_Z[1]],
+  cardDoor: [CFE.x, DOOR.x + DOOR.w, CFE.y, DOOR.y + DOOR.d, DOOR_Z[0], DOOR_Z[1]],
   battery: [BATT.x, BATT.x + BATT.w, BATT.y, BATT.y + BATT.d, BATT_Z[0], BATT_Z[1]],
 };
 
@@ -355,6 +354,10 @@ export function build(opts = {}) {
       for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) extent.push([x + dx, y + dy, z + dz]);
   }
   const P = fitProjection(extent, WIDTH, HEIGHT, { pad, azimuth: AZIMUTH, elevation: ELEVATION });
+  // The explode is lopsided: the lens train travels twice as far down-left as
+  // the body parts travel up-right. Nudge the origin into the slack so the
+  // camera is not parked in a corner before the scroll opens it.
+  P.origin = [P.origin[0] - 20, P.origin[1] + 14];
 
   const F = frameAlong([0, 0, AXIS_Z], [0, 1, 0]);
   const at = (point) => iso(point, P);
@@ -562,7 +565,7 @@ export function build(opts = {}) {
   /* ------------------------------------------------------------- mount ring */
 
   const lugs = [0, 1, 2]
-    .map((index) => sector(F, MOUNT.s1 + 0.02, 23.2, MOUNT.rBore, index * (TAU / 3) + 0.3, index * (TAU / 3) + 1.58, P))
+    .map((index) => sector(F, MOUNT.s1 + 0.02, 24, MOUNT.rBore - 0.2, index * (TAU / 3) + 0.34, index * (TAU / 3) + 1.52, P))
     .join("");
   const mountRing = piece(
     "mountRing",
@@ -605,7 +608,7 @@ export function build(opts = {}) {
   // the concave face — the side turned toward the viewer.
   const glassStack = (dishes, dome) =>
     [
-      solid(darken(lathe(dome.meridian, F, P, { rims: "none" })), {
+      solid(darken(lathe(dome.meridian, F, P, { rims: "none" }), 2), {
         outline: false,
         extra: cr(circleOf(F, dome.rim[0], dome.rim[1], P)),
       }),
@@ -851,8 +854,8 @@ export function build(opts = {}) {
   const shift = (point, id) => point.map((value, index) => value + TRAVEL[id][index]);
 
   const legend = [
-    { id: "sensor", labelKey: "kit.fig1.legend.sensor", ...anchor(shift([DIE.x + DIE.w, DIE.y + DIE.d, DIE_Z[1]], "sensor")) },
-    { id: "ibis", labelKey: "kit.fig1.legend.ibis", ...anchor(shift([IS_FRAME.x + 2, IS_FRAME.y, IS_Z[0] + 1], "sensor")) },
+    { id: "sensor", labelKey: "kit.fig1.legend.sensor", ...anchor(shift([DIE.x + DIE.w + 1, DIE.y + DIE.d, DIE_Z[1] + 1], "sensor")) },
+    { id: "ibis", labelKey: "kit.fig1.legend.ibis", ...anchor(shift([IS_FRAME.x - 1, IS_FRAME.y, IS_Z[0] - 1], "sensor")) },
     { id: "cards", labelKey: "kit.fig1.legend.cards", ...anchor(shift([CFE.x + 4, CFE.y + CFE.d, CFE_Z[0] - 1], "cardDoor")) },
     { id: "mount", labelKey: "kit.fig1.legend.mount", ...anchor(pointOf(F, MOUNT.s1 + TRAVEL.mountRing[1], MOUNT.rOut, 1.95)) },
     { id: "glass", labelKey: "kit.fig1.legend.glass", ...anchor(pointOf(F, 116 + TRAVEL.frontGroup[1], 30, 1.5)) },
