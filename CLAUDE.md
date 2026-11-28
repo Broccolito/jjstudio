@@ -260,6 +260,24 @@ Each of these cost real time. They are written down so they cost it once.
    the page emitted them without the prefix. Always check a built page against the live base
    path, not just locally.
 
+10. **Restructuring content silently dropped a term that only existed in prose.** Moving the
+    agreement to a single source meant every number had to come from `terms.mjs` — and the
+    old refund deadline ("within 14 days") had never been a term, just a phrase. Two
+    drafters working in parallel both hit the gap, and both wrote "promptly" rather than
+    inventing a number. The result was a rebuild that was *weaker* than what it replaced.
+    When you move content into a stricter structure, the things the structure has no slot
+    for are the things that vanish. List them before you start.
+
+11. **`font-feature-settings: "onum"` and `"lnum"` were in `base.css` from the beginning and
+    had never done anything** — none of the vendored faces has either feature. A CSS
+    declaration that names a missing OpenType feature fails silently. `tools/build-fonts.py`
+    prints the features each face actually carries; check there before adding one.
+
+12. **Two agents reviewing each other's half of one document found more than either found
+    alone**, and the most important finding was the one they reported independently. When
+    work is split, have each side read the other's output and report on it — the overlap is
+    the signal.
+
 ---
 
 ## 7. How the owner wants this work done
