@@ -12,4 +12,6 @@ dist/
 # Upstream variable fonts, 26 MB of which 25 MB is Noto Serif SC's full CJK set.
 # Re-download with `python3 tools/build-fonts.py`; the subset woff2 files it emits
 # alongside are committed instead, the same trade as assets/photos/.
-assets/fonts/source/
+# No trailing slash: with one, the pattern matches a directory but not a symlink, and a
+# symlink here is the natural way to share one copy between worktrees.
+assets/fonts/source

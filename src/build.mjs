@@ -55,7 +55,7 @@ function i18nLint(all) {
      copy-paste. Values that are purely numeric or symbolic ("$999") are language-neutral
      and legitimately identical in both locales, so the test is for Latin letters rather
      than for the absence of Han. Proper nouns that stay Latin are allowlisted by key. */
-  const ALLOW_LATIN = /^(meta\.og_locale|nav\.lang_switch|hero\.eyebrow|hero\.photographer_caption|about\.headline|footer\.built|contact\.instagram_label|contact\.instagram_handle)$/;
+  const ALLOW_LATIN = /^(meta\.og_locale|nav\.lang_switch|hero\.photographer_caption|about\.headline|footer\.built|contact\.instagram_label|contact\.instagram_handle)$/;
   for (const [k, v] of Object.entries(maps.zh || {})) {
     if (typeof v !== "string" || ALLOW_LATIN.test(k)) continue;
     const hasHan = /[\u4e00-\u9fff]/.test(v);

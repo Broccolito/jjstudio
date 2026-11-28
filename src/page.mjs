@@ -151,7 +151,6 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 <section class="section cover" id="top">
   <div class="grid cover__grid">
     <div class="cover__text" style="grid-column:1/span 7">
-      <p class="u-label" data-rise>${t("hero.eyebrow")}</p>
       <h1 class="cover-h" data-split>${t("hero.headline")}</h1>
       <p class="lede cover__sub" data-rise>${t("hero.sub")}</p>
     </div>
