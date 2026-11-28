@@ -217,17 +217,16 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   </div>
   <div class="grid light__stage" style="margin-block-start:var(--s-8)">
     <div class="plate" style="grid-column:1/span 8">
-      ${figure(figures.fig4, t, { labelPrefix: "light.legend", id: "fig4" })}
+      ${figure(figures.fig4, t, { labelPrefix: "setting.fig4.legend", id: "fig4" })}
     </div>
-    <div style="grid-column:10/span 3">
-      <h3 class="u-label" data-state-title>${t("setting.studio.title")}</h3>
+    <div class="light__panel" style="grid-column:10/span 3"
+         data-studio-title="${t("setting.studio.title")}" data-studio-line="${t("setting.studio.line")}"
+         data-studio-body="${t("setting.studio.body")}"
+         data-field-title="${t("setting.field.title")}" data-field-line="${t("setting.field.line")}"
+         data-field-body="${t("setting.field.body")}">
+      <p class="u-label" data-state-title>${t("setting.studio.title")}</p>
+      <p class="lede" data-state-line style="margin-block-start:var(--s-3)">${t("setting.studio.line")}</p>
       <p class="body" data-state-body style="margin-block-start:var(--s-4)">${t("setting.studio.body")}</p>
-    </div>
-  </div>
-  <div class="grid" style="margin-block-start:var(--s-8)">
-    <div style="grid-column:3/span 6">
-      <h3 class="u-label">${t("setting.field.title")}</h3>
-      <p class="body" style="margin-block-start:var(--s-4)">${t("setting.field.body")}</p>
     </div>
   </div>
 </section>

@@ -23,9 +23,9 @@
     "photographer_caption": "Jake Yang"
   },
   "transformation": {
-    "eyebrow": "What actually happens",
-    "headline": "A photograph is not found. It is built.",
-    "body": "Light is shaped before it reaches you. A lens decides what stays sharp and what falls away. Colour is graded frame by frame so a whole gallery holds together. None of it is visible in the result, which is the point.",
+    "eyebrow": "How a picture gets made",
+    "headline": "The place is rarely the reason.",
+    "body": "Most of a photograph is decided before the shutter: where to stand, how close to get, how much of the place to keep in. Light is shaped on the way in, and colour is graded afterwards so a whole gallery holds together. Below is one example, with the timestamps left on.",
     "stages": {
       "light": {
         "title": "Light",
@@ -46,26 +46,26 @@
     }
   },
   "services": {
-    "eyebrow": "What we shoot",
+    "eyebrow": "Services",
     "headline": "What we shoot, and what it costs.",
     "graduation": {
       "title": "Graduation",
       "line": "The photograph that ends up framed.",
-      "body": "Shot at the longest focal length available and wide open, so you stand clear of the background. One afternoon, and the picture your family keeps.",
+      "body": "Shot at the longest focal length available and wide open, so you stand clear of the background. An hour, and the picture your family keeps.",
       "price": "from $100 one person · $180 two · less per person in a group",
       "included": "About an hour. 8-10 retouched frames, and every original file."
     },
     "wedding": {
       "title": "Wedding day",
       "line": "One day, photographed so it keeps.",
-      "body": "Coverage of the day itself. Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. A day that cannot be reshot is not a day to be casual about.",
+      "body": "Coverage of the day itself. Two bodies, two focal lengths ready, every frame written to a backup card as it is taken. None of it happens twice.",
       "price": "from $999",
       "included": "40 retouched frames, and every original file."
     },
     "portrait": {
       "title": "Portraits",
       "line": "Clean, clear, and elegant.",
-      "body": "For the profile, the application, the wall. Most people dislike photographs of themselves. The job is to make one they do not.",
+      "body": "For the profile, the application, the wall. Most people dislike photographs of themselves, so the job is to make one you will use.",
       "price": "Quoted on request",
       "included": "Tell me what the photograph is for and I will quote it."
     },
@@ -74,7 +74,7 @@
     "from_label": "from",
     "family": {
       "title": "Family",
-      "line": "Everyone in one frame, which is harder than it sounds.",
+      "line": "Everyone in the same frame, looking the same way.",
       "body": "Priced by time rather than by head, because a family is one group and counting people is a strange way to treat it.",
       "price": "from $100 per 20 minutes · one hour minimum",
       "included": "One hour, 15 retouched frames. Two hours, 30."
@@ -82,7 +82,7 @@
     "bridal": {
       "title": "Bridal portraits",
       "line": "The two of you, before the day.",
-      "body": "A posed session rather than event coverage — studio, on location, or both. Priced by looks rather than by the hour, because a change of outfit is what actually changes the pictures.",
+      "body": "A posed session rather than coverage of the day. Studio, on location, or both. Priced by looks instead of by the hour, because changing outfit is what changes the pictures.",
       "price": "from $599",
       "included": "Two looks, 20 retouched frames, and every original file. Further looks quoted."
     }
@@ -101,12 +101,21 @@
     "studio": {
       "title": "In the studio",
       "line": "Everything controlled.",
-      "body": "Three mains-powered strobes, three softboxes, and a modelling lamp so the light can be seen before it is fired. Nothing is left to the weather. The same portrait can be made twice."
+      "body": "Three mains-powered strobes, three softboxes, and a modelling lamp so the light can be seen before it is fired. Nothing is left to the weather, and the same portrait can be made twice."
     },
     "field": {
       "title": "On location",
       "line": "Everything carried.",
       "body": "The kit shrinks to what fits in a bag and still lights a room. Three battery flashes on stands, two continuous lights for when the result has to be seen live, and fast glass for the light that is already there."
+    },
+    "fig4": {
+      "legend": {
+        "key": "Key light",
+        "fill": "Fill",
+        "rim": "Rim",
+        "mark": "The sitter",
+        "camera": "Camera"
+      }
     }
   },
   "about": {
@@ -120,18 +129,18 @@
   "portfolio": {
     "eyebrow": "Selected work",
     "headline": "Recent frames.",
-    "pending": "More coming soon.",
+    "pending": "Still adding to this.",
     "view_all": "See the full set"
   },
   "contact": {
     "eyebrow": "Enquire",
     "headline": "Tell me what you need photographed.",
-    "body": "Dates fill up, particularly around graduation season and weekends. Earlier is better.",
-    "cta": "Get in touch",
+    "body": "Graduation season and weekends go first. Earlier is better.",
+    "cta": "Open the form",
     "instagram_label": "Instagram",
     "instagram_handle": "@jjstudio.photography",
     "form_label": "Booking form",
-    "form_help": "Tell me what you need and how to reach you.",
+    "form_help": "What you want photographed, roughly when, and how to reach you.",
     "or": "or"
   },
   "footer": {
@@ -147,7 +156,7 @@
   "proof": {
     "as_found": "As found",
     "the_photograph": "The photograph",
-    "note": "Thirty-nine seconds apart. Same hut, same couple, same flat grey light. The only things that changed were where I stood and what I left out."
+    "note": "Thirty-nine seconds between these two. Same hut, same flat grey afternoon. For the second one I came in close and shot up from the sand, and the beach is gone. Their shoes are still on the deck behind them."
   },
   "kit": {
     "fig1": {

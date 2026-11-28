@@ -278,3 +278,18 @@ html[data-motion="reduce"] .progress { display: none; }
 html[data-motion="reduce"] .js [data-rise],
 html[data-motion="reduce"] .js [data-draw] { opacity: 1 !important; transform: none !important; }
 html[data-motion="reduce"] .js [data-split] .ln-inner { transform: none !important; }
+
+/* The field figure's sun. The one warm light source on the page, and the only place a
+   hue other than walnut appears — it is standing in for daylight, so it has to read as
+   a different kind of light from the strobes. */
+.fig [data-sun] { fill: var(--sun); }
+.fig [data-sun].ln { fill: none; stroke: var(--sun); }
+
+/* The panel beside the stage. Its text is swapped by the runtime at the studio/field
+   turn, so the swap gets a short fade rather than snapping. */
+.light__panel { align-self: start; }
+.light__panel.is-swapped > * { animation: panelIn .5s cubic-bezier(.22,1,.36,1) both; }
+.light__panel.is-swapped > :nth-child(2) { animation-delay: .05s; }
+.light__panel.is-swapped > :nth-child(3) { animation-delay: .1s; }
+@keyframes panelIn { from { opacity: 0; transform: translate3d(0,10px,0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .light__panel.is-swapped > * { animation: none; } }

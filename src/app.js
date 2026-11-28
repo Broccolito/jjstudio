@@ -95,14 +95,21 @@ function wireLightScene() {
 
   const roleAt = { key: 0.10, fill: 0.22, rim: 0.34 };
   const TURN = 0.56;
-  const titleEl = section.querySelector("[data-state-title]");
-  const bodyEl = section.querySelector("[data-state-body]");
-  const studioTitle = titleEl && titleEl.textContent;
-  const studioBody = bodyEl && bodyEl.textContent;
-  const fieldTitle = section.querySelector("#light .grid:last-of-type h3");
-  const ft = fieldTitle && fieldTitle.textContent;
-  const fb = section.querySelector("#light .grid:last-of-type .body");
-  const fbt = fb && fb.textContent;
+
+  /* The panel beside the stage is one element whose text swaps at the turn, rather than a
+     second block further down the page. A second block would scroll up over the sticky
+     figure, which is exactly what it did before this was fixed. */
+  const panel = section.querySelector(".light__panel");
+  const els = {
+    title: section.querySelector("[data-state-title]"),
+    line: section.querySelector("[data-state-line]"),
+    body: section.querySelector("[data-state-body]"),
+  };
+  const copy = panel ? {
+    studio: { title: panel.dataset.studioTitle, line: panel.dataset.studioLine, body: panel.dataset.studioBody },
+    field: { title: panel.dataset.fieldTitle, line: panel.dataset.fieldLine, body: panel.dataset.fieldBody },
+  } : null;
+  let shown = null;
 
   const set = (sel, fn) => svg.querySelectorAll(sel).forEach(fn);
   const apply = (p) => {
@@ -113,14 +120,18 @@ function wireLightScene() {
     });
     set("[data-state='field']", (g) => { g.style.opacity = field ? "1" : "0"; });
     for (const [role, at] of Object.entries(roleAt)) {
-      const on = p >= at && !field;
-      set(`[data-role='${role}']`, (g) => { g.style.opacity = on ? "1" : field ? "0.10" : "0"; });
+      set(`[data-state='studio'][data-role='${role}']`, (g) => {
+        g.style.opacity = field ? "0.10" : p >= at ? "1" : "0";
+      });
     }
-    if (field) {
-      set("[data-role='key'][data-state='field'],[data-role='fill'][data-state='field']", (g) => { g.style.opacity = "1"; });
+    const want = field ? "field" : "studio";
+    if (copy && want !== shown) {
+      shown = want;
+      if (els.title) els.title.textContent = copy[want].title;
+      if (els.line) els.line.textContent = copy[want].line;
+      if (els.body) els.body.textContent = copy[want].body;
+      if (panel) { panel.classList.remove("is-swapped"); void panel.offsetWidth; panel.classList.add("is-swapped"); }
     }
-    if (titleEl && studioTitle && ft) titleEl.textContent = field ? ft : studioTitle;
-    if (bodyEl && studioBody && fbt) bodyEl.textContent = field ? fbt : studioBody;
   };
 
   if (reduced()) { apply(1); return; }

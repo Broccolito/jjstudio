@@ -27,6 +27,7 @@ import {
   pathOf,
   planOutline,
   ringOf,
+  ringSeam,
   segment,
   sideSeam,
   slabOf,
@@ -70,9 +71,14 @@ const AXIS_Z = 43;
 // Body shell.
 const BODY = { x: -69, y: -66, w: 137, d: 66, r: 7 };
 const BODY_H = 80;
-const GRIP = { x: 31, y: -30, w: 38.25, d: 40, r: 13 };
-const GRIP_H = 76;
-const PANEL_Z = [6, 62];
+// The grip is a forward bulge of the same shell: its outer cheek is flush with
+// the body side, so only its front swell and its rear edge draw.
+const GRIP = { x: 31, y: -66, w: 37, d: 84 };
+const GRIP_R = [0, 17, 17, 0];
+const GRIP_H = BODY_H;
+const PANEL = { x: 33.2, y: -26, w: 32.8, d: 41.5 };
+const PANEL_R = [2, 15, 15, 2];
+const PANEL_Z = [6, 64];
 const HUMP = { x: -20, y: -70, w: 40, d: 50, r: 7 };
 const HUMP_Z = 78;
 const HUMP_H = 17.5;
@@ -95,13 +101,14 @@ const COVER = [
   { x: 17.5, w: 2.5, z: [31.5, 54.5] },
 ];
 
-// Card bay: door panel on the grip side, CFexpress ahead of SD.
-const DOOR = { x: 66.8, y: -60, w: 2.6, d: 38, r: 2 };
-const DOOR_Z = [12, 58];
-const CFE = { x: 30, y: -34, w: 38.5, d: 3.8, r: 0.8 };
-const CFE_Z = [22, 51.8];
-const SDC = { x: 36, y: -55, w: 32, d: 2.1, r: 0.5 };
-const SDC_Z = [17, 41];
+// Card bay behind the grip: door panel flush with the body side, the two
+// slots stacked so both cards stay visible when the door swings clear.
+const DOOR = { x: 65.4, y: -62, w: 2.6, d: 30, r: 2 };
+const DOOR_Z = [4, 64];
+const CFE = { x: 29, y: -58, w: 38.5, d: 3.8, r: 0.8 };
+const CFE_Z = [34, 60.8];
+const SDC = { x: 34, y: -57.2, w: 32, d: 2.1, r: 0.5 };
+const SDC_Z = [6, 26];
 
 // Battery, standing in the grip.
 const BATT = { x: 32, y: -26, w: 33, d: 21, r: 2.5 };
@@ -113,7 +120,7 @@ const REAR = { s0: 6, s1: 26, rOut: 33, rBore: 29 };
 const BARREL = { s0: 26, s1: 86, rCollar: 43.4, rFocus: 43.9, rInner: 38.2 };
 const ZOOM = { s0: 56, s1: 84, rIn: 38.2, rOut: 44.25 };
 const FRONT = { s0: 86, s1: 126, rOut: 43.2, rThread: 41, rBore: 38.6, step: 119.4 };
-const HOOD = { s0: 122, sFlare: 132, rCollar: 46.6, rBore: 43.6, lip: 158, petal: 15, taper: 0.3, wall: 1.8 };
+const HOOD = { s0: 122, sFlare: 132, rCollar: 46.6, rBore: 43.6, lip: 156, petal: 14, taper: 0.26, wall: 1.8 };
 
 const hoodRadius = (s) => HOOD.rCollar + (s - HOOD.sFlare) * HOOD.taper;
 // Two long petals top and bottom, two short at the sides: the petal cut.
@@ -126,16 +133,16 @@ const HOOD_MAX_R = hoodRadius(HOOD_MAX_S);
 // that match how the parts actually come out — the sensor back out of the
 // chassis, the card door sideways off the grip, the battery down out of it.
 const TRAVEL = {
-  hood: [0, 150, 0],
-  frontGroup: [0, 118, 0],
-  zoomRing: [0, 106, 0],
-  barrel: [0, 46, 0],
-  rearGroup: [0, 22, 0],
-  mountRing: [0, 6, 0],
-  bodyShell: [0, -12, 0],
-  sensor: [0, -104, 24],
-  cardDoor: [80, -6, 0],
-  battery: [4, -6, -98],
+  hood: [0, 224, 0],
+  frontGroup: [0, 184, 0],
+  zoomRing: [0, 152, 0],
+  barrel: [0, 82, 0],
+  rearGroup: [0, 46, 0],
+  mountRing: [0, 18, 0],
+  bodyShell: [0, -14, 0],
+  sensor: [0, -118, 14],
+  cardDoor: [86, -10, 0],
+  battery: [20, -28, -64],
 };
 
 export const PARTS = [
@@ -198,6 +205,17 @@ function solid(paths, { lit = false, mask = true, outline = true, crease = true,
   if (extra) out.push(extra);
   return out.join("");
 }
+
+// Push a solid one band darker, keeping its brightest highlight. Cavities and
+// glass read wrong at the tone their own normals ask for.
+const darken = (paths, by = 1) => {
+  const shades = ["", "", "", ""];
+  [...paths.shades, paths.top].forEach((d, index) => {
+    if (!d) return;
+    shades[Math.max(0, Math.min(3, index - by))] += d;
+  });
+  return { ...paths, shades, top: "" };
+};
 
 const dots = (points, { radius = 0.85, cls = "t0" } = {}) =>
   points.length
@@ -286,6 +304,33 @@ function shellBands(rows, P, refOf) {
   return { fill: shades.join(""), shades, top: "", crease: "", outline: edges.join("") };
 }
 
+// roundedPlan with a radius per corner, in its corner order: +x-y, +x+y, -x+y,
+// -x-y. The grip needs a swelling front and square shoulders where it runs
+// into the body.
+function cornerRing({ x, y, w, d }, radii, steps = 8) {
+  const out = [];
+  const spots = [
+    [x + w, y, -90, radii[0]],
+    [x + w, y + d, 0, radii[1]],
+    [x, y + d, 90, radii[2]],
+    [x, y, 180, radii[3]],
+  ];
+  for (const [cx, cy, start, asked] of spots) {
+    const r = Math.max(0, Math.min(asked, w / 2, d / 2));
+    if (r <= 0) {
+      out.push([cx, cy]);
+      continue;
+    }
+    const sx = cx === x ? x + r : x + w - r;
+    const sy = cy === y ? y + r : y + d - r;
+    for (let step = 0; step <= steps; step++) {
+      const angle = ((start + (90 * step) / steps) * Math.PI) / 180;
+      out.push([sx + r * Math.cos(angle), sy + r * Math.sin(angle)]);
+    }
+  }
+  return out;
+}
+
 // An annular sector drawn flat on a radial face: bayonet lugs.
 function sector(F, s, rIn, rOut, from, to, P, steps = 14) {
   const outer = Array.from({ length: steps + 1 }, (_, i) => iso(pointOf(F, s, rOut, from + ((to - from) * i) / steps), P));
@@ -358,15 +403,14 @@ export function build(opts = {}) {
 
   /* -------------------------------------------------------------- card door */
 
-  // Contact fingers on the buried end of a card, drawn on its forward face.
-  const fingers = (plan, zs, count, pitch) =>
-    Array.from({ length: count }, (_, index) =>
-      segment(
-        [plan.x + 2.4 + index * pitch, plan.y + plan.d, zs[0] + 3],
-        [plan.x + 2.4 + index * pitch, plan.y + plan.d, zs[1] - 3],
-        P,
-      ),
-    ).join("");
+  // Contact comb on the buried end of a card, drawn on its forward face.
+  const fingers = (plan, zs, count, reach) => {
+    const span = zs[1] - zs[0] - 5;
+    return Array.from({ length: count }, (_, index) => {
+      const z = zs[0] + 2.5 + (span * index) / (count - 1);
+      return segment([plan.x + 1.4, plan.y + plan.d, z], [plan.x + 1.4 + reach, plan.y + plan.d, z], P);
+    }).join("");
+  };
   const faceRect = (plan, zs, from, inset) =>
     pathOf(
       [
@@ -380,8 +424,8 @@ export function build(opts = {}) {
   const cardDoor = piece(
     "cardDoor",
     [
-      pane({ ...SDC, z: SDC_Z }, { inner: cr(fingers(SDC, SDC_Z, 8, 2)) + cr(faceRect(SDC, SDC_Z, 20, 3)) }),
-      pane({ ...CFE, z: CFE_Z }, { inner: cr(fingers(CFE, CFE_Z, 9, 2)) + cr(faceRect(CFE, CFE_Z, 23, 4)) }),
+      pane({ ...SDC, z: SDC_Z }, { inner: cr(fingers(SDC, SDC_Z, 9, 7)) + cr(faceRect(SDC, SDC_Z, 13, 3)) }),
+      pane({ ...CFE, z: CFE_Z }, { inner: cr(fingers(CFE, CFE_Z, 13, 9)) + cr(faceRect(CFE, CFE_Z, 16, 4)) }),
       pane({ ...DOOR, z: DOOR_Z }, {
         bevel: 0.9,
         inner: cr(planOutline(insetPlan(DOOR, 0.9), DOOR_Z[1], P, 5)) + cr(sideSeam(DOOR, DOOR_Z[0] + 23, P, 5)),
@@ -390,12 +434,12 @@ export function build(opts = {}) {
         .map((z) => solid(cylinder(DOOR.x + 1.3, DOOR.y + 2.6, 2.6, z, 6, P, 20), { crease: false }))
         .join(""),
     ].join(""),
-    at([CFE.x + 8 + TRAVEL.cardDoor[0], CFE.y + CFE.d + TRAVEL.cardDoor[1], CFE_Z[1]]),
+    at([CFE.x + 4 + TRAVEL.cardDoor[0], CFE.y + CFE.d + TRAVEL.cardDoor[1], CFE_Z[0] - 1]),
   );
 
   /* ----------------------------------------------------------------- sensor */
 
-  const actuators = [-26, 26].map((x) => {
+  const actuators = [-22, 22].map((x) => {
     const A = frameAlong([x, IS_FRAME.y, AXIS_Z], [0, 1, 0]);
     return solid(disc(-3.4, 0, 6.4, A, P, { steps: 28 }), { crease: false });
   });
@@ -434,9 +478,9 @@ export function build(opts = {}) {
 
   /* ------------------------------------------------------------- body shell */
 
-  const gripPanelPlan = insetPlan(GRIP, 2.8);
+  const gripRing = cornerRing(GRIP, GRIP_R, 9);
+  const panelRing = cornerRing(PANEL, PANEL_R, 9);
   // Fine stipple on the inset rubber panel: one dot column per visible facet.
-  const panelRing = ringOf(gripPanelPlan, 8);
   const stipple = [];
   for (let index = 0; index < panelRing.length; index += 2) {
     const [ax, ay] = panelRing[index];
@@ -444,8 +488,8 @@ export function build(opts = {}) {
     const dx = bx - ax;
     const dy = by - ay;
     const length = Math.hypot(dx, dy) || 1;
-    if ((dy / length) * vx + (-dx / length) * vy <= 0.25) continue;
-    for (let z = PANEL_Z[0] + 5; z <= PANEL_Z[1] - 5; z += 8) stipple.push(at([ax + dx * 0.5, ay + dy * 0.5, z]));
+    if ((dy / length) * vx + (-dx / length) * vy <= 0.3) continue;
+    for (let z = PANEL_Z[0] + 6; z <= PANEL_Z[1] - 6; z += 9) stipple.push(at([ax + dx * 0.5, ay + dy * 0.5, z]));
   }
 
   const releaseFrame = frameAlong([-43, 0, 54], [0, 1, 0]);
@@ -456,19 +500,6 @@ export function build(opts = {}) {
         inner: [
           cr(sideSeam(BODY, BODY_H - 8, P, 8)),
           cr(sideSeam(BODY, 4.5, P, 8)),
-          // Card-door seam and its thumb lip on the grip-side plate.
-          cr(
-            pathOf(
-              [
-                at([BODY.x + BODY.w + 0.15, -60, 12]),
-                at([BODY.x + BODY.w + 0.15, -22, 12]),
-                at([BODY.x + BODY.w + 0.15, -22, 58]),
-                at([BODY.x + BODY.w + 0.15, -60, 58]),
-              ],
-              true,
-            ),
-          ),
-          cr(segment([BODY.x + BODY.w + 0.15, -26, 20], [BODY.x + BODY.w + 0.15, -26, 50], P)),
           dots(
             [
               [-62, 0.25, 7],
@@ -481,16 +512,41 @@ export function build(opts = {}) {
         ].join(""),
       }),
       solid(disc(0, 3.2, 5.6, releaseFrame, P, { steps: 24 }), { crease: false }),
+      solid(disc(0, 2.2, 3.4, frameAlong([-45, 0, 30], [0, 1, 0]), P, { steps: 20 }), { crease: false }),
+      solid(disc(0, 1.6, 4.6, frameAlong([-58, 0, 66], [0, 1, 0]), P, { steps: 20 }), { crease: false }),
+      // The grip is the same shell swelling forward: drawn over the body side,
+      // so its cheek and the body plate are one plane.
+      solid(extrude(gripRing, 0, GRIP_H, P, { convex: true, bevel: 1.2 }), { crease: false }),
+      solid(extrude(panelRing, PANEL_Z[0], PANEL_Z[1] - PANEL_Z[0], P, { convex: true, bevel: 0.8 }), {
+        inner: cr(onTop(panelRing, PANEL_Z[1], P, true)) + dots(stipple, { radius: 0.5 }),
+      }),
+      // Card-door seam and its thumb lip, on the cheek the grip just laid down.
+      cr(
+        pathOf(
+          [
+            at([BODY.x + BODY.w + 0.2, DOOR.y, DOOR_Z[0]]),
+            at([BODY.x + BODY.w + 0.2, DOOR.y + DOOR.d, DOOR_Z[0]]),
+            at([BODY.x + BODY.w + 0.2, DOOR.y + DOOR.d, DOOR_Z[1]]),
+            at([BODY.x + BODY.w + 0.2, DOOR.y, DOOR_Z[1]]),
+          ],
+          true,
+        ),
+      ) +
+        cr(segment([BODY.x + BODY.w + 0.2, DOOR.y + DOOR.d - 4, 22], [BODY.x + BODY.w + 0.2, DOOR.y + DOOR.d - 4, 48], P)),
       solid(slabOf(SHOULDER, BODY_H, 1.4, P, 6), {
         inner: dots(corners(insetPlan(SHOULDER, 3.4)).map(([x, y]) => at([x, y, BODY_H + 1.5])), { radius: 0.8 }),
       }),
       [
-        [28, -22, 3.2],
-        [37, -22, 3.2],
-        [46, -22, 3.2],
+        [26, -24, 3.2],
+        [35, -24, 3.2],
+        [44, -24, 3.2],
       ]
         .map(([cx, cy, r]) => solid(cylinder(cx, cy, r, BODY_H, 1.6, P, 16), { crease: false }))
         .join(""),
+      solid(cylinder(48, 2, 9.5, GRIP_H - 3.6, 3.6, P, 24), { crease: false }),
+      solid(cylinder(50, 0, 7, GRIP_H, 3.2, P, 24, 0.7), {
+        inner: cr(onTop(circleRing(50, 0, 3.4, 24), GRIP_H + 3.2, P, true)),
+      }),
       solid(slabOf(HUMP, HUMP_Z, HUMP_H, P, 8, 1.2), {
         inner: [
           cr(sideSeam(HUMP, HUMP_Z + 2.5, P, 8)),
@@ -499,14 +555,6 @@ export function build(opts = {}) {
       }),
       solid(slabOf(SHOE, HUMP_Z + HUMP_H, 2, P, 6), {
         inner: cr(onTop(ringOf(insetPlan(SHOE, 2.2), 4), HUMP_Z + HUMP_H + 2, P, true)),
-      }),
-      solid(slabOf(GRIP, 0, GRIP_H, P, 10, 1.2), { inner: cr(sideSeam(GRIP, GRIP_H - 7, P, 10)) }),
-      solid(slabOf(gripPanelPlan, PANEL_Z[0], PANEL_Z[1] - PANEL_Z[0], P, 10, 0.8), {
-        inner: cr(planOutline(gripPanelPlan, PANEL_Z[1], P, 10)) + dots(stipple, { radius: 0.5 }),
-      }),
-      solid(cylinder(48, -4, 9.5, GRIP_H - 3.6, 3.6, P, 24), { crease: false }),
-      solid(cylinder(50, -6, 7, GRIP_H, 3.2, P, 24, 0.7), {
-        inner: cr(onTop(circleRing(50, -6, 3.4, 24), GRIP_H + 3.2, P, true)),
       }),
     ].join(""),
   );
@@ -557,9 +605,12 @@ export function build(opts = {}) {
   // the concave face — the side turned toward the viewer.
   const glassStack = (dishes, dome) =>
     [
-      solid(lathe(dome.meridian, F, P, { rims: "none" }), { outline: false, extra: cr(circleOf(F, dome.rim[0], dome.rim[1], P)) }),
-      ...dishes.map(({ meridian, rim }) =>
-        solid(lathe(meridian, F, P, { fill: "mask", rims: "none" }), {
+      solid(darken(lathe(dome.meridian, F, P, { rims: "none" })), {
+        outline: false,
+        extra: cr(circleOf(F, dome.rim[0], dome.rim[1], P)),
+      }),
+      ...dishes.map(({ meridian, rim }, index) =>
+        solid(darken(lathe(meridian, F, P, { fill: "mask", rims: "none" }), index ? 1 : 2), {
           outline: false,
           extra: cr(circleOf(F, rim[0], rim[1], P)),
         }),
@@ -645,7 +696,7 @@ export function build(opts = {}) {
       {
         inner: [
           cr(arcOf(F, 41.6, BARREL.rFocus, P, { slope: 0 }) + arcOf(F, 54.4, BARREL.rFocus, P, { slope: 0 })),
-          faded(ribsOf(F, 41.6, 54.4, BARREL.rFocus, 76, P, { fade: [0.1, 0.55] })),
+          faded(ribsOf(F, 41.6, 54.4, BARREL.rFocus, 60, P, { fade: [0.1, 0.55] })),
           switchPlate,
         ].join(""),
       },
@@ -673,7 +724,7 @@ export function build(opts = {}) {
       {
         outline: false,
         inner: [
-          faded(ribsOf(F, ZOOM.s0 + 3.4, ZOOM.s1 - 3.4, ZOOM.rOut, 96, P, { fade: [0.08, 0.5] })),
+          faded(ribsOf(F, ZOOM.s0 + 3.4, ZOOM.s1 - 3.4, ZOOM.rOut, 104, P, { fade: [0.08, 0.5] })),
           cr(arcOf(F, ZOOM.s0 + 3.4, ZOOM.rOut, P, { slope: 0 }) + arcOf(F, ZOOM.s1 - 3.4, ZOOM.rOut, P, { slope: 0 })),
         ].join(""),
         extra: [
@@ -717,11 +768,11 @@ export function build(opts = {}) {
           outline: false,
           inner: [
             // Control ring knurl, its end grooves, and the filter thread.
-            faded(ribsOf(F, 92.4, 100.6, FRONT.rOut, 104, P, { fade: [0.12, 0.6] })),
+            faded(ribsOf(F, 92.4, 100.6, FRONT.rOut, 132, P, { fade: [0.12, 0.6] })),
             cr(
               [88.6, 91, 92.4, 100.6]
                 .map((s) => arcOf(F, s, FRONT.rOut, P, { slope: 0 }))
-                .join("") + [121, 122.4, 123.8, 125.2].map((s) => arcOf(F, s, FRONT.rThread, P, { slope: 0 })).join(""),
+                .join("") + [121.4, 123.2, 125].map((s) => arcOf(F, s, FRONT.rThread, P, { slope: 0 })).join(""),
             ),
           ].join(""),
           extra: [
@@ -777,7 +828,7 @@ export function build(opts = {}) {
         },
       ),
       solid(outerFlare, { outline: false }),
-      solid(innerFlare, { outline: false }),
+      solid(darken(innerFlare), { outline: false }),
       solid(lipFace, { outline: false }),
       ln(outerFlare.outline),
       ln(closedRing(lipRing(0), P)),
@@ -801,8 +852,8 @@ export function build(opts = {}) {
 
   const legend = [
     { id: "sensor", labelKey: "kit.fig1.legend.sensor", ...anchor(shift([DIE.x + DIE.w, DIE.y + DIE.d, DIE_Z[1]], "sensor")) },
-    { id: "ibis", labelKey: "kit.fig1.legend.ibis", ...anchor(shift([IS_FRAME.x + 6, IS_FRAME.y, IS_Z[0] + 3], "sensor")) },
-    { id: "cards", labelKey: "kit.fig1.legend.cards", ...anchor(shift([CFE.x + 6, CFE.y + CFE.d, CFE_Z[1]], "cardDoor")) },
+    { id: "ibis", labelKey: "kit.fig1.legend.ibis", ...anchor(shift([IS_FRAME.x + 2, IS_FRAME.y, IS_Z[0] + 1], "sensor")) },
+    { id: "cards", labelKey: "kit.fig1.legend.cards", ...anchor(shift([CFE.x + 4, CFE.y + CFE.d, CFE_Z[0] - 1], "cardDoor")) },
     { id: "mount", labelKey: "kit.fig1.legend.mount", ...anchor(pointOf(F, MOUNT.s1 + TRAVEL.mountRing[1], MOUNT.rOut, 1.95)) },
     { id: "glass", labelKey: "kit.fig1.legend.glass", ...anchor(pointOf(F, 116 + TRAVEL.frontGroup[1], 30, 1.5)) },
   ];

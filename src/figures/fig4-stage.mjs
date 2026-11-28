@@ -24,13 +24,14 @@ const MARK = [-3, -3];                      // the sitter's mark, on the floor
 const AIM = [MARK[0], MARK[1], 1.2 * M];    // every light points at chest height
 const CAMERA = [15.6, 16.6];                // on the camera axis, 2.7 m from the mark
 const JAKE = [20.0, 13.0];                  // standing at the camera, to its side
-const BAG = [21.5, 16.0];                   // open bag at Jake's feet
+const BAG = [22.3, 8.5];                    // open bag on the floor at Jake's feet
 const SUN_AT = 160;                         // degrees round the mark: behind camera-right
+const FLASH = { top: 1.15 * M, head: 1.15 * M + 3.3 }; // compact stand, speedlight head
 
 const UNITS = [
   { role: "key", at: [19, -3], h: 18.5, slide: [16, 0, 0] },
   { role: "fill", at: [-3, 22], h: 17.5, slide: [0, 16, 0] },
-  { role: "rim", at: [-19, -3], h: 17.5, slide: [-14, 0, 0] },
+  { role: "rim", at: [-17, -3], h: 16.5, slide: [-14, 0, 0] },
 ];
 
 /* ------------------------------------------------------------------ geometry */
@@ -160,7 +161,7 @@ function rod(from, to, radius, P, options = {}) {
 }
 
 // three-leg stand: splayed legs, collar, column, spigot
-function standParts(at, columnTop, P, { legR = 4.8, legRadius = 0.32, hub = 3.6, column = 0.6, phase = 0 } = {}) {
+function standParts(at, columnTop, P, { legR = 5.6, legRadius = 0.26, hub = 5.5, column = 0.42, phase = 0 } = {}) {
   const base = [at[0], at[1], 0];
   const out = [];
   const legs = [];
@@ -211,27 +212,26 @@ function studioUnit(unit, P) {
 
   // strobe body behind the ring, plus the speed ring itself
   const body = G.lathe(
-    [[-6.6, 0], [-6.6, 1.15], [-6.1, 1.72], [-1.9, 1.72], [-1.4, 2.35], [-0.2, 2.35], [-0.2, 0]],
+    [[-7.0, 0], [-7.0, 0.8], [-6.6, 1.3], [-6.2, 1.72], [-1.9, 1.72], [-1.4, 2.35], [-0.2, 2.35], [-0.2, 0]],
     F, P, { rims: "all" },
   );
-  const ribs = G.ribsOf(F, -5.9, -2.2, 1.72, 12, P, { least: 0.2 });
+  const ribs = G.ribsOf(F, -6.0, -2.2, 1.72, 12, P, { least: 0.2 });
   const seam = G.arcOf(F, -3.9, 1.72, P, { slope: 0 });
 
-  const standTop = unit.h - 1.4;
+  const standTop = unit.h - 1.7;
   return (
     standParts(unit.at, standTop, P, { phase: Math.atan2(-axis[1], -axis[0]) }) +
-    solid(rod([unit.at[0], unit.at[1], standTop - 0.4], [unit.at[0], unit.at[1], unit.h - 0.2], 0.95, P), { base: 2 }) +
+    solid(rod([unit.at[0], unit.at[1], standTop - 0.5], [unit.at[0], unit.at[1], unit.h - 0.2], 0.95, P), { base: 2 }) +
     solid(body, { base: 1 }) + CR(ribs) + CR(seam) +
     solid(box, { base: 1 }) + lit
   );
 }
 
-// hairline fan from a softbox face to the mark
-function fanOf(unit, P, { spread = 0.5 * M, from = null, height = null } = {}) {
-  const origin = from ?? [unit.at[0], unit.at[1], height ?? unit.h];
+// hairline fan from an emitting face to the mark
+function fanOf(unit, P, { spread = 0.5 * M, reach = 5.5, height = null } = {}) {
+  const origin = [unit.at[0], unit.at[1], height ?? unit.h];
   const axis = G.unit3(G.sub3(AIM, origin));
   const F = frameTo(origin, axis);
-  const reach = from ? 0 : 5.5;
   const target = [MARK[0], MARK[1], 0];
   const lines = [-1, 0, 1].map((side) => {
     const start = G.add3(origin, G.add3(G.mul3(axis, reach), G.mul3(F.u, side * spread)));
@@ -287,8 +287,9 @@ function cameraRig(P) {
   const basis = basisOf(forward);
   const out = [];
   const legs = [];
+  const away = Math.atan2(JAKE[1] - CAMERA[1], JAKE[0] - CAMERA[0]) + Math.PI / 3;
   for (let index = 0; index < 3; index++) {
-    const angle = Math.atan2(-basis.f[1], -basis.f[0]) + (index / 3) * Math.PI * 2;
+    const angle = away + (index / 3) * Math.PI * 2;
     const tip = [CAMERA[0] + 6 * Math.cos(angle), CAMERA[1] + 6 * Math.sin(angle), 0];
     legs.push({ tip, depth: depthOf(tip, P) });
   }
@@ -302,15 +303,15 @@ function cameraRig(P) {
 
   // body, finder hump, lens
   const bodyCentre = G.add3([CAMERA[0], CAMERA[1], 15.6], G.mul3(basis.f, -0.2));
-  const bodyVerts = boxVerts(bodyCentre, basis, [1.35, 0.85, 0.95]);
+  const bodyVerts = boxVerts(bodyCentre, basis, [1.55, 1.0, 1.1]);
   out.push(solid(poly3(bodyVerts, BOX_FACES, P), { base: 1 }));
-  const hump = G.add3(bodyCentre, G.add3(G.mul3(UP, 1.2), G.mul3(basis.f, -0.1)));
+  const hump = G.add3(bodyCentre, G.add3(G.mul3(UP, 1.35), G.mul3(basis.f, -0.1)));
   out.push(solid(poly3(boxVerts(hump, basis, [0.5, 0.5, 0.3]), BOX_FACES, P), { base: 2 }));
-  const lensBase = G.add3(bodyCentre, G.mul3(basis.f, 0.8));
+  const lensBase = G.add3(bodyCentre, G.mul3(basis.f, 0.95));
   const lensF = frameTo(lensBase, basis.f);
-  out.push(solid(G.lathe([[0, 0], [0, 0.8], [1.5, 0.8], [1.7, 0.72], [2.3, 0.72], [2.3, 0]], lensF, P), { base: 1 }));
-  out.push(CR(G.arcOf(lensF, 0.9, 0.8, P, { slope: 0 })));
-  out.push(CR(pathOf([iso(G.add3(lensBase, G.mul3(basis.f, 2.3)), P), iso([MARK[0], MARK[1], 0], P)])));
+  out.push(solid(G.lathe([[0, 0], [0, 0.95], [1.7, 0.95], [1.9, 0.85], [2.7, 0.85], [2.7, 0]], lensF, P), { base: 1 }));
+  out.push(CR(G.arcOf(lensF, 1.0, 0.95, P, { slope: 0 })));
+  out.push(CR(pathOf([iso(G.add3(lensBase, G.mul3(basis.f, 2.7)), P), iso([MARK[0], MARK[1], 0], P)])));
   return out.join("");
 }
 
@@ -350,10 +351,10 @@ function figureOf(at, facing, P) {
   for (const foot of legs) out.push(solid(rod(foot, G.add3(foot, [0, 0, hip]), 0.78, P), { base: 1 }));
   const torso = G.solidOf([[0, 1.55], [1.8, 2.05], [5.2, 1.95], [6.4, 1.5]], frameTo(lift(at, hip), UP), P);
   out.push(solid(torso, { base: 1 }));
-  const shoulder = hip + 6.0;
-  const arms = [-1, 1].map((side) => G.add3(lift(at, shoulder), G.mul3(basis.r, side * 2.05)));
+  const shoulder = hip + 5.5;
+  const arms = [-1, 1].map((side) => G.add3(lift(at, shoulder), G.mul3(basis.r, side * 2.0)));
   arms.sort((a, b) => depthOf(a, P) - depthOf(b, P));
-  for (const top of arms) out.push(solid(rod(top, G.add3(top, [0, 0, -5.2]), 0.55, P), { base: 0 }));
+  for (const top of arms) out.push(solid(rod(top, G.add3(top, [0, 0, -5.0]), 0.55, P), { base: 0 }));
   out.push(solid(rod(lift(at, hip + 6.4), lift(at, hip + 7.3), 0.62, P), { base: 2 }));
   out.push(solid(G.sphereOf(lift(at, hip + 8.3), 1.12, P), { base: 1 }));
   return out.join("");
@@ -361,12 +362,12 @@ function figureOf(at, facing, P) {
 
 // bare speedlight on a compact stand, head tilted at the mark
 function speedlightRig(unit, P) {
-  const top = 1.15 * M;
-  const out = [standParts(unit.at, top, P, { legR: 3.2, legRadius: 0.24, hub: 2.8, column: 0.45, phase: 0.6 })];
+  const top = FLASH.top;
+  const out = [standParts(unit.at, top, P, { legR: 3.4, legRadius: 0.22, hub: 3.4, column: 0.34, phase: 0.6 })];
   const basis = basisOf(G.sub3(AIM, lift(unit.at, top)));
   const bodyCentre = [unit.at[0], unit.at[1], top + 1.3];
   out.push(solid(poly3(boxVerts(bodyCentre, basis, [0.62, 0.48, 1.3]), BOX_FACES, P), { base: 1 }));
-  const headCentre = [unit.at[0], unit.at[1], top + 3.3];
+  const headCentre = [unit.at[0], unit.at[1], FLASH.head];
   const axis = G.unit3(G.sub3(AIM, headCentre));
   const right = G.unit3(G.cross3(axis, UP));
   const headBasis = { f: axis, r: right, u: G.unit3(G.cross3(right, axis)) };
@@ -384,7 +385,7 @@ function bagOf(P) {
   const [bx, by] = BAG;
   const out = [];
   const wall = (plan, z0, z1, base) => solid(slabOf(plan, z0, z1 - z0, P, 3), { base });
-  out.push(wall({ x: bx - 2.75, y: by - 2.0, w: 5.5, d: 4.0, r: 0.4 }, 0, 0.35, 1));
+  out.push(wall({ x: bx - 2.6, y: by - 2.0, w: 5.2, d: 4.0, r: 0.4 }, 0, 0.35, 1));
 
   // lid, hinged on the far wall and thrown back
   const angle = (115 * Math.PI) / 180;
@@ -392,23 +393,25 @@ function bagOf(P) {
   const normal = [0, -Math.sin(angle), Math.cos(angle)];
   const hinge = [bx, by - 2.0, 3.0];
   const lidCentre = G.add3(hinge, G.add3(G.mul3(along, 2.0), G.mul3(normal, 0.16)));
-  out.push(solid(poly3(boxVerts(lidCentre, { r: [1, 0, 0], f: along, u: normal }, [2.6, 2.0, 0.16]), BOX_FACES, P), { base: 2 }));
+  out.push(solid(poly3(boxVerts(lidCentre, { r: [1, 0, 0], f: along, u: normal }, [2.45, 2.0, 0.16]), BOX_FACES, P), { base: 2 }));
 
   // the far and side walls, then the contents, then the near wall over them
-  out.push(wall({ x: bx - 2.4, y: by - 2.0, w: 4.8, d: 0.35, r: 0.1 }, 0.35, 3.0, 0));
-  out.push(wall({ x: bx - 2.75, y: by - 2.0, w: 0.35, d: 4.0, r: 0.1 }, 0.35, 3.0, 1));
-  out.push(wall({ x: bx + 2.4, y: by - 2.0, w: 0.35, d: 4.0, r: 0.1 }, 0.35, 3.0, 2));
+  out.push(wall({ x: bx - 2.25, y: by - 2.0, w: 4.5, d: 0.35, r: 0.1 }, 0.35, 3.0, 0));
+  out.push(wall({ x: bx - 2.6, y: by - 2.0, w: 0.35, d: 4.0, r: 0.1 }, 0.35, 3.0, 1));
+  out.push(wall({ x: bx + 2.25, y: by - 2.0, w: 0.35, d: 4.0, r: 0.1 }, 0.35, 3.0, 2));
 
   const panel = (cx, base) => {
     const verts = boxVerts([cx, by - 0.1, 2.5], { f: [0, 1, 0], r: [1, 0, 0], u: UP }, [1.15, 0.26, 2.15]);
     return solid(poly3(verts, BOX_FACES, P), { base });
   };
   out.push(panel(bx - 1.2, 1), panel(bx + 0.25, 2));
-  const spare = boxVerts([bx + 1.75, by - 0.2, 2.3], { f: [0, 1, 0], r: [1, 0, 0], u: UP }, [0.52, 0.4, 1.95]);
-  out.push(solid(poly3(spare, BOX_FACES, P), { base: 1 }));
+  // the third speedlight, standing in the bag: body and the wider head on top
+  const upright = { f: [0, 1, 0], r: [1, 0, 0], u: UP };
+  out.push(solid(poly3(boxVerts([bx + 1.75, by - 0.2, 2.0], upright, [0.5, 0.38, 1.65]), BOX_FACES, P), { base: 1 }));
+  out.push(solid(poly3(boxVerts([bx + 1.75, by - 0.2, 4.1], upright, [0.72, 0.5, 0.62]), BOX_FACES, P), { base: 2 }));
 
-  out.push(wall({ x: bx - 2.4, y: by + 1.65, w: 4.8, d: 0.35, r: 0.1 }, 0.35, 3.0, 3));
-  out.push(CR(lineOnTop([bx - 2.4, by + 1.82], [bx + 2.4, by + 1.82], 3.0, P)));
+  out.push(wall({ x: bx - 2.25, y: by + 1.65, w: 4.5, d: 0.35, r: 0.1 }, 0.35, 3.0, 3));
+  out.push(CR(lineOnTop([bx - 2.25, by + 1.82], [bx + 2.25, by + 1.82], 3.0, P)));
   return out.join("");
 }
 
@@ -417,6 +420,7 @@ function bagOf(P) {
 const WIDTH = 800;
 const HEIGHT = 520;
 const PAD = 20;
+const SKY = 56; // band kept clear above the drawing: the field state puts the sun there
 
 // bounding box of every drawn coordinate: all path data here is M/L pairs
 function boxOf(markup) {
@@ -453,10 +457,10 @@ function scene(P) {
   // of sky the horizon opens up, which an axonometric cannot give it by height.
   const bearing = (SUN_AT * Math.PI) / 180;
   const sunCentre = [
-    iso([MARK[0] + 35 * Math.cos(bearing), MARK[1] + 35 * Math.sin(bearing), 0], P)[0],
-    horizonY - 44,
+    iso([MARK[0] + 28 * Math.cos(bearing), MARK[1] + 28 * Math.sin(bearing), 0], P)[0],
+    round1(horizonY - 34),
   ];
-  const sunRadius = 15;
+  const sunRadius = 14;
   const disc = pathOf(
     Array.from({ length: 48 }, (_, step) => {
       const angle = (step / 48) * Math.PI * 2;
@@ -464,7 +468,7 @@ function scene(P) {
     }),
     true,
   );
-  const markScreen = iso([MARK[0], MARK[1], 0.6 * M], P);
+  const markScreen = iso([MARK[0], MARK[1], 0], P);
   const towardMark = [markScreen[0] - sunCentre[0], markScreen[1] - sunCentre[1]];
   const rayLength = Math.hypot(towardMark[0], towardMark[1]) || 1;
   const rayStart = [
@@ -477,7 +481,7 @@ function scene(P) {
   const routes = {
     key: [[21.5, -7.5], [23.5, -11], [PLATE.x1, -12.5]],
     fill: [[-5, 25.5], [-7.5, 28.5], [-8.5, PLATE.y1]],
-    rim: [[-23, -7], [-24.2, -10.5], [PLATE.x0, -12]],
+    rim: [[-20, 1.5], [-23, 6], [PLATE.x0, 8.5]],
   };
 
   /* layers ------------------------------------------------------------------ */
@@ -507,7 +511,7 @@ function scene(P) {
     add(3, 0, "studio", piece(`fan-${unit.role}`, "studio", CR(fanOf(unit, P)), { "data-role": unit.role }));
   }
   for (const unit of UNITS.filter((item) => item.role !== "rim")) {
-    add(3, 1, "field", piece(`fan-${unit.role}-field`, "field", CR(fanOf(unit, P, { spread: 1.1, height: 1.45 * M })), {
+    add(3, 1, "field", piece(`fan-${unit.role}-field`, "field", CR(fanOf(unit, P, { spread: 0.95, reach: 1.1, height: FLASH.head })), {
       "data-role": unit.role,
     }));
   }
@@ -540,14 +544,14 @@ export function build() {
     WIDTH, HEIGHT, { pad: PAD, azimuth: 45, elevation: 38 },
   );
   const measured = boxOf(scene(rough).filter((item) => item.state !== "field").map((item) => item.svg).join(""));
-  const span = Math.min((WIDTH - PAD * 2) / (measured[2] - measured[0]), (HEIGHT - PAD * 2) / (measured[3] - measured[1]));
+  const span = Math.min((WIDTH - PAD * 2) / (measured[2] - measured[0]), (HEIGHT - SKY - PAD) / (measured[3] - measured[1]));
   const P = {
     azimuth: rough.azimuth,
     elevation: rough.elevation,
     scale: rough.scale * span,
     origin: [
       WIDTH / 2 - span * ((measured[0] + measured[2]) / 2 - rough.origin[0]),
-      HEIGHT / 2 - span * ((measured[1] + measured[3]) / 2 - rough.origin[1]),
+      SKY + (HEIGHT - SKY - PAD) / 2 - span * ((measured[1] + measured[3]) / 2 - rough.origin[1]),
     ],
   };
 
@@ -569,7 +573,7 @@ export function build() {
       { id: "fill", labelKey: "setting.fig4.legend.fill", ...anchor([UNITS[1].at[0], UNITS[1].at[1] + 4, UNITS[1].h - 1]) },
       { id: "rim", labelKey: "setting.fig4.legend.rim", ...anchor([UNITS[2].at[0] - 3, UNITS[2].at[1], UNITS[2].h + 2]) },
       { id: "mark", labelKey: "setting.fig4.legend.mark", ...anchor([MARK[0], MARK[1], 0]) },
-      { id: "camera", labelKey: "setting.fig4.legend.camera", ...anchor([CAMERA[0], CAMERA[1], 1.62 * M]) },
+      { id: "camera", labelKey: "setting.fig4.legend.camera", ...anchor([CAMERA[0] - 3, CAMERA[1] + 3, 1.2 * M]) },
     ],
     parts: [
       "floor", "mark", "camera", "jake",
