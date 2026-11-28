@@ -218,6 +218,7 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
   display: grid; grid-template-columns: 10em 1fr; gap: var(--s-4); align-items: baseline; }
 .contact-list a { font-size: var(--fs-lede); text-decoration: none;
   text-underline-offset: .2em; text-decoration-color: var(--accent); }
+.contact-list a[href^="mailto:"] { overflow-wrap: anywhere; }
 .contact-list a:hover { text-decoration: underline; }
 @media (max-width: 599px) { .contact-list li { grid-template-columns: 1fr; gap: var(--s-2); } }
 

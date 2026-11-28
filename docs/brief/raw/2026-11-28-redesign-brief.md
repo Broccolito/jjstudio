@@ -66,3 +66,7 @@ read as a labelled diagram rather than as equipment being used.
 
 **Standing instruction, recorded:** planning on Fable 5.2, implementation and everything
 else on Opus 5.5, Sonnet nowhere — including verification passes.
+
+## Follow-up — email contact
+
+> 增加一个邮箱的联系方式，邮箱地址是 **jkl7843216@gmail.com**

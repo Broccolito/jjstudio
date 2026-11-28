@@ -295,6 +295,8 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
       <ul class="contact-list">
         <li><span class="u-label">${t("contact.instagram_label")}</span>
             <a href="${shared.contact.instagram}" rel="me noopener" target="_blank">${t("contact.instagram_handle")}</a></li>
+        <li><span class="u-label">${t("contact.email_label")}</span>
+            <a href="mailto:${esc(shared.contact.email)}">${esc(shared.contact.email)}</a></li>
         ${shared.contact.form ? `<li><span class="u-label">${t("contact.form_label")}</span>
             <a href="${shared.contact.form}" rel="noopener" target="_blank">${t("contact.cta")}</a>
             <p class="svc__incl">${t("contact.form_help")}</p></li>` : ""}

@@ -10,14 +10,14 @@
       "source": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/newsreader/Newsreader%5Bopsz%2Cwght%5D.ttf",
       "axes": {
         "opsz": [
-          6.0,
-          18.0,
-          72.0
+          6,
+          18,
+          72
         ],
         "wght": [
-          200.0,
-          400.0,
-          800.0
+          200,
+          400,
+          800
         ]
       },
       "features": [
@@ -238,14 +238,14 @@
       "source": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/newsreader/Newsreader-Italic%5Bopsz%2Cwght%5D.ttf",
       "axes": {
         "opsz": [
-          6.0,
-          18.0,
-          72.0
+          6,
+          18,
+          72
         ],
         "wght": [
-          200.0,
-          400.0,
-          800.0
+          200,
+          400,
+          800
         ]
       },
       "features": [
@@ -466,14 +466,14 @@
       "source": "https://raw.githubusercontent.com/google/fonts/0b58fb370093f9a9f4ff785d94405710b79de67c/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
       "axes": {
         "opsz": [
-          14.0,
-          14.0,
-          32.0
+          14,
+          14,
+          32
         ],
         "wght": [
-          100.0,
-          400.0,
-          900.0
+          100,
+          400,
+          900
         ]
       },
       "features": [
@@ -694,9 +694,9 @@
       "source": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
       "axes": {
         "wght": [
-          200.0,
-          200.0,
-          900.0
+          200,
+          200,
+          900
         ]
       },
       "features": [
@@ -706,15 +706,14 @@
         "kern",
         "liga",
         "locl",
-        "palt",
         "vchw",
         "vert",
         "vhal",
         "vpal",
         "vrt2"
       ],
-      "glyphs": 917,
-      "bytes": 217704,
+      "glyphs": 918,
+      "bytes": 217380,
       "src_bytes": 25125512,
       "reachable": [
         [
@@ -1972,6 +1971,10 @@
         [
           37027,
           37027
+        ],
+        [
+          37038,
+          37038
         ],
         [
           37096,
@@ -3574,6 +3577,10 @@
     [
       37027,
       37027
+    ],
+    [
+      37038,
+      37038
     ],
     [
       37096,
