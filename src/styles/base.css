@@ -215,9 +215,15 @@ html[data-motion="reduce"] .js .develop::after { opacity: 0 !important; }
   .cover__grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
   .cover__text { grid-column: 1/-1 !important; }
   .cover__figure { grid-column: 1/-1 !important; justify-content: flex-start; }
-  /* The source frame cut off his back, leaving a flat vertical edge. On desktop the figure
-     is wide enough to run past the layout edge and hide it; on a phone it is not, so pull
-     it out through the page margin instead. An exposed straight cut reads as a mistake. */
+  /* The source frame cut off his back, leaving a flat vertical edge, and this pulls the
+     figure out through the page margin so the cut leaves the canvas.
+     NOT TRUE ON DESKTOP, despite what this comment used to claim. `scaleX(-1)` above
+     mirrors the figure, which moves the cut to its LEFT side, and the left side is open
+     canvas — so at 1440 the straight edge sits in the middle of the cover, measured at
+     x≈915 and identical in Chromium and WebKit. Nothing hides it there.
+     The two real fixes both need a decision this file cannot make: drop the mirror, so the
+     cut returns to the right edge and he faces the headline instead of away from it, or
+     replace the asset. It is a stand-in either way — see CLAUDE.md §8. */
   .jake-figure--hero {
     --jake-h: clamp(200px, 32svh, 320px);
     margin-inline-start: calc(var(--margin) * -1 - 4vw);

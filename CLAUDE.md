@@ -879,7 +879,13 @@ the site, which is live and correct.
 - Equipment still *Unknown*: the brands of the speedlights, strobes, LED panels and softbox
   sets; the model of the f/1.8 Sony prime; how many tripods; whether the R6 Mark II and the
   70-200mm are still in use.
-- A real photograph of Jake to replace the stand-in silhouette.
+- A real photograph of Jake to replace the stand-in silhouette. **It has a visible defect
+  now, not only when it is swapped:** the source frame cut off his back, and `scaleX(-1)` on
+  `.jake-figure--hero` mirrors that cut onto the figure's left, where open canvas sits
+  behind it. At 1440 the straight edge is at x≈915, mid-cover, in both Chromium and WebKit.
+  The phone rule already bleeds it off the margin; desktop does not. Dropping the mirror
+  fixes it and turns him to face the headline rather than away from it, but that is a
+  composition decision for the owner.
 - Portfolio photograph selection, and the booking/contact copy — both deferred by the owner
   to a later brief. The 21 plates now on the page are §7.6's provisional sequence, and they
   live in `src/plates.mjs` precisely so that his selection is a data edit. Two things to put
@@ -895,7 +901,16 @@ the site, which is live and correct.
 - **Two real studio photographs.** There is no studio frame in the repository. Two would
   replace the egg at K1 and K2, supply real exposure numbers for them and turn the
   section's opening from plan into proof. The single most valuable thing he could send.
-- **The run's engine has not been seen in Safari.** Steps 4 to 7 of §8.3 are built and
+- ~~Safari.~~ **Checked 2026-11-28, no differences found.** Driven with Playwright's
+  WebKit 27.2 against the installed Safari 27.0 — the same engine generation, so this
+  covers engine-level rendering and script behaviour, but not Safari's own chrome or font
+  smoothing. Both locales on the live site: zero console errors, zero failed requests, the
+  variable axis moves (28.6px between wght 300 and 800), `mask-image` works unprefixed so
+  the cover silhouette is intact, both stages resolve to `position: sticky`, the clipped
+  accessible copy is 1440x1 as intended, and the ending holds at exactly 0.9 / 0.35 / 0.6
+  and fades over ten values with no upward step — identical to Chromium.
+  Driving Safari.app itself needs `safaridriver --enable`, which asks for an admin
+  password; that remains undone and is the only part of "Safari" not covered.
   measured in the built-in Chromium browser: across a scripted sweep of all of pin A the
   median frame was 10.0ms, the 95th 10.1ms, the worst 11.7ms, and there were no long
   tasks; the per-frame cost of the pose function plus about 94 host writes is 0.02–0.05ms.
@@ -941,6 +956,12 @@ the site, which is live and correct.
 ---
 
 ## 9. Keeping this file current
+
+**`AGENTS.md` is a pointer to this file, not a second copy.** Two agents have now written a
+full duplicate of this document there; the second was already 21 lines stale within the
+session that wrote it, missing exactly the traps recorded that afternoon. If a tool you use
+looks for `AGENTS.md`, it will find the pointer and arrive here. Do not expand it.
+
 
 **This file is the handover. If you learn something here that the next agent would otherwise
 have to rediscover, write it down before you finish.**
