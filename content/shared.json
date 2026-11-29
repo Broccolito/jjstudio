@@ -66,5 +66,14 @@
     "email": "jkl7843216@gmail.com",
     "form": "https://docs.google.com/forms/d/e/1FAIpQLSdT6kRanEdZ5n9sV-91C6wjmnZ5gq8GBcxObiBsZE6QMEY49w/viewform",
     "form_edit": "https://docs.google.com/forms/d/1p0zWKrf4XohtRgcniN4l1li7M0IaewkmMixEIYgnd_c/edit"
+  },
+  "run": {
+    "_comment": "Build gates, docs/design/equipment-and-scenarios.md §8.2 gate 4. Each one withholds a claim until Jake confirms it. src/build.mjs prints their state on every run.",
+    "flags": {
+      "dual_card_confirmed": false,
+      "r6ii_listed": true,
+      "long_zoom_listed": true,
+      "pixcake_listed": true
+    }
   }
 }

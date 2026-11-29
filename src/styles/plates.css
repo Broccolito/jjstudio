@@ -1,0 +1,295 @@
+/* The portfolio, "Spreads" — docs/design/equipment-and-scenarios.md §7, on the dark
+   palette of docs/design/dark-and-type.md.
+
+   Its own file, for the same reason the stage has scene.css: base.css is held by one agent
+   at a time, and nothing here is wanted anywhere else on the page.
+
+   ============================================================================
+   WHAT SEPARATES ONE PLATE FROM THE NEXT
+
+   On the old paper ground the answer was a mat: .ph--mat is a 6% border of --paper-deep,
+   and it read as a card the photograph sat on. On #14120E that is over — --paper-deep on
+   --paper is 1.08:1, which is not a mat, it is a rendering fault. So the question is open
+   again, and there are three answers: whitespace, a hairline, or nothing.
+
+   It is whitespace, and ALIGNMENT is what makes the whitespace read as an interval rather
+   than as a hole. Measured, not assumed: every one of the 21 plates was sampled around its
+   whole perimeter in the built page and the luminance compared with the ground. The
+   weakest plate averages 3.5:1 around its edge and the set averages about 6:1, so a plate
+   announces itself. But 19% of all that perimeter IS under 1.5:1 — dusk grass, tree
+   canopy, a dark foreground — and on the worst frame (Pl. 20, the dusk lift) 89% of the
+   bottom edge is invisible against the page. That is the honest case for drawing a line,
+   and it is the reason the layout cannot lean on the photographs alone.
+
+   What carries it instead is §7.2's one rule: the plates in a row share one exact height
+   and both ends of the row are flush. Two shared edges per row, repeated down a chapter,
+   draw the rectangle that any one plate's dark side stops drawing — and the caption sits
+   at a fixed offset under every plate, so the bottom edge is marked by type where the
+   photograph gives up. Checked pair by pair: the worst boundary in the section (Pl. 20 to
+   Pl. 21) has both facing edges below 1.5:1 along 19% of its height and seven of the nine
+   boundaries along 6% or less, so a gutter never actually closes.
+
+   Both hairlines were tried on screen at 1:1 and both were rejected. --rule (0.16 cream)
+   inset on a plate composites to 1.6:1 over a dark edge: it cannot be seen, and a
+   declaration that looks like a decision and does nothing is trap 11. --rule-strong (0.40)
+   can be seen — and then it is 21 drawn rectangles on near-black, which reads as a table,
+   competes with the chapter hairline, and is the "overly fancy" half of the brief.
+   dark-and-type §3.4 refuses a glow behind a photograph for the same family of reasons.
+
+   So: no mat, no border, no glow. One hairline per chapter, whitespace in three sizes
+   (§7.5: --gutter inside a spread, --s-7 between spreads, --s-10 between chapters), and
+   alignment doing the rest. If the owner wants the edges drawn, the change is one rule
+   here — `.plate > .ph { box-shadow: inset 0 0 0 1px var(--rule-strong) }` — and it should
+   be shown to him next to this, not argued about.
+   ============================================================================ */
+
+/* ---- the book -----------------------------------------------------------
+
+   The plates are wider than the text block, as in a plate book: spreads run the full
+   twelve columns while the section's own head keeps the label-in-1-2, content-from-3 axis
+   that every other section uses.
+
+   .plates__book is .grid's box without .grid's columns — the same max width, the same
+   auto margins, the same page margin — because the vertical rhythm between spreads and
+   chapters is margins, and a grid's row-gap would add itself to every one of them. */
+.plates__book {
+  max-inline-size: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  /* The caption's exact block size, which the mosaic needs as a number (see below). One
+     line of label type and the --s-3 that sets it below the image. */
+  --cap-h: calc(var(--fs-label) * var(--lh-label) + var(--s-3));
+}
+
+/* The three anchor links under the section head. Separated by space alone — a typed
+   middot would be a word in the markup, and no word on this page lives outside the
+   locale files. */
+.plates__index {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-block-start: var(--s-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+}
+:lang(zh-Hans) .plates__index { text-transform: none; }
+.plates__index a { color: var(--ink-faint); text-decoration: none; }
+.plates__index a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .4em;
+  text-decoration-color: var(--accent);
+}
+
+/* Section headline to first chapter (§7.5). */
+.plates__book > .chapter:first-child { margin-block-start: var(--s-9); }
+.chapter + .chapter { margin-block-start: var(--s-10); }
+
+/* The closing hairline, and the one line that says the selection is not final. */
+.plates__close { margin-block-start: var(--s-10); }
+.plates__close .u-label { margin-block-start: var(--s-5); }
+
+/* ---- the chapter head ---------------------------------------------------
+
+   §7.4. A hairline across all twelve columns, then one baseline-aligned row: the numeral
+   in label type in columns 1-2, the chapter title in 3-8, the service line end-aligned in
+   9-12. Full width, never in the margin — the stranded 12px label in the margin is one of
+   the things §7.1 lists as wrong with the old layout.
+
+   The head carries its own twelve columns rather than a subgrid. They are the same
+   columns: the parent box is the same width with the same gutter, so twelve equal
+   fractions of it are the twelve the rest of the page uses. */
+.chapter__rule {
+  block-size: 1px;
+  inline-size: 100%;
+  border: 0;
+  background: var(--rule);
+}
+.chapter__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: baseline;
+  margin-block-start: var(--s-5);
+}
+.chapter__num { grid-column: 1 / span 2; color: var(--ink-faint); }
+.chapter__title {
+  grid-column: 3 / span 6;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-weight: 350;
+}
+/* The service line is Jake's own phrase about the category, so it is the voice and not the
+   title's continuation: light roman, --ink-soft, set against the title's --ink. In English
+   the italic does the separating as well; dark-and-type §4 asks for this one to be checked
+   on screen, and it is. */
+.chapter__line {
+  grid-column: 9 / span 4;
+  font-family: var(--font-voice);
+  font-style: italic;
+  font-size: var(--fs-voice);
+  line-height: var(--lh-voice);
+  font-weight: 300;
+  color: var(--ink-soft);
+  text-align: end;
+  text-wrap: pretty;
+}
+:lang(zh-Hans) .chapter__line { font-style: normal; }
+/* Head to first spread (§7.5). */
+.chapter__head + .spread { margin-block-start: var(--s-7); }
+
+/* §7.7. The four-column grid arrives at 899px, and the head follows it: numeral and title
+   on one line, the service line on the next, both from column 1. */
+@media (max-width: 899px) {
+  .chapter__head { grid-template-columns: auto 1fr; column-gap: var(--s-4); }
+  .chapter__num { grid-column: 1; }
+  .chapter__title { grid-column: 2; }
+  .chapter__line {
+    grid-column: 1 / -1;
+    text-align: start;
+    margin-block-start: var(--s-4);
+    max-inline-size: var(--measure-voice);
+  }
+}
+
+/* ---- the spread ---------------------------------------------------------
+
+   §7.2, the one rule. Every portfolio frame is exactly 3:2 or 2:3, so a landscape beside a
+   portrait is exactly 2.25× its width and the row needs no cropping and no JavaScript:
+   each figure takes `flex: var(--a) 1 0` with --a its own aspect, and the row height is
+   (width − gaps) ÷ Σaspect. Equal heights are not enforced anywhere — they are what
+   proportional widths on a fixed aspect ratio MEAN, which is why they hold at every window
+   width and in both locales.
+
+   The height cap. --sum is written inline per spread, so `82svh * var(--sum)` is the row
+   width at which the row would be 82svh tall; above it the spread narrows and centres, so
+   a plate is always visible whole on a short window. At 1440×800 and 1920×1080 it never
+   bites. */
+.spread {
+  display: flex;
+  gap: var(--gutter);
+  align-items: flex-start;
+  max-inline-size: calc(82svh * var(--sum));
+  margin-inline: auto;
+}
+.spread + .spread { margin-block-start: var(--s-7); }
+
+.plate {
+  flex: var(--a) 1 0;
+  /* One number does both jobs: a plate's aspect is its share of the row AND the shape of
+     its box, so the ratio is not written a second time on every photograph. */
+  /* Trap 2's cousin: a flex item's default min-inline-size is its content's, and a
+     photograph's content is 2400px wide. Without this the row refuses to be narrower than
+     the sum of its images and the spread overflows the page. */
+  min-inline-size: 0;
+  margin: 0;
+}
+.plate > .ph { aspect-ratio: var(--a); }
+/* The plate number, start-aligned under its own photograph, numbered continuously down
+   the section. A fixed block size because the mosaic's geometry is solved in terms of it
+   — and because a plate number is one line of label type by construction. */
+.plate-cap {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  font-weight: 500;
+  font-feature-settings: "tnum";
+  color: var(--ink-faint);
+  block-size: var(--cap-h);
+  padding-block-start: var(--s-3);
+  overflow: hidden;
+}
+
+/* ---- the mosaic ---------------------------------------------------------
+
+   Graduation has six frames of one sitter from one afternoon, and six near-identical
+   portraits in a row — or worse, in the old zig-zag — read as a contact sheet. The mosaic
+   is the one spread that varies scale inside the row: big, a 2×2 of small, big.
+
+   §7.3 builds it on a twelve-column grid and lets the two big plates stretch to the row
+   with `object-fit: cover`, a crop it estimates at under 2%. The crop is really 3.1%, and
+   it is also avoidable, so this is built as nested flex instead and crops nothing.
+
+   The arithmetic. Three cells, two gaps. Each big plate's height is (W − 2g) ÷ Σ--a
+   whatever its own aspect — proportional width on a fixed aspect ratio cancels. The middle
+   cell grows as if it were one more portrait (--a is the mean aspect of its four plates),
+   so its width is that same height times that aspect, and each of its two rows comes out
+   at (w − g) ÷ Σ--a of the row. Stack the two rows and the column is one gutter ÷ aspect
+   SHORT of a big plate — so the gap between them is exactly that, less the caption line
+   each row carries:
+
+       row-gap = gutter ÷ --a − --cap-h
+
+   which is why --cap-h is a number in this stylesheet and why .plate-cap has a fixed block
+   size. Everything is still a width-driven aspect-ratio box, which is trap 16's rule, and
+   no plate is cropped by a pixel. max(0px, …) is there for the narrow window where the
+   caption is taller than the gutter wants to be; the sub-pixel mismatch that leaves is
+   invisible, and under 600px the phone rules take the gap over anyway. */
+.mosaic__col {
+  flex: var(--a) 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: max(0px, calc(var(--gutter) / var(--a) - var(--cap-h)));
+}
+.mosaic__row { display: flex; gap: var(--gutter); }
+
+/* ---- the phone, under 600px ---------------------------------------------
+
+   §7.7. Plates switch later than the rest of the grid, which goes to four columns at
+   899px: a full-width portrait on a tablet would be over 1000px tall, so between 600 and
+   899px the spreads stay as flex rows and only the chapter head reflows.
+
+   Under 600px the row wraps and every edge stays flush. The build writes data-phone per
+   plate: "full" is a landscape, or a portrait whose only neighbours in the row are
+   landscapes; "half" is a portrait that has another portrait to pair with. The 82svh cap
+   comes off — on a phone the limit is the width, and a capped row would float in the
+   middle of the page. */
+@media (max-width: 599px) {
+  .spread {
+    flex-wrap: wrap;
+    row-gap: var(--s-4);
+    max-inline-size: none;
+  }
+  .plate[data-phone="full"] { flex: 1 0 100%; }
+  .plate[data-phone="half"] { flex: 1 0 calc(50% - var(--gutter) / 2); }
+  .spread + .spread { margin-block-start: var(--s-6); }
+  .chapter + .chapter { margin-block-start: var(--s-9); }
+  .plates__book > .chapter:first-child { margin-block-start: var(--s-8); }
+  .plates__close { margin-block-start: var(--s-9); }
+  .chapter__head + .spread { margin-block-start: var(--s-6); }
+  /* The mosaic's three cells each take the full width, so its middle column no longer has
+     to meet a big plate's bottom edge: the gap becomes the same interval as any other pair
+     of stacked plates. */
+  .mosaic__col { flex: 1 0 100%; row-gap: var(--s-4); }
+}
+
+/* ---- motion -------------------------------------------------------------
+
+   §7.8: nothing moves position. No pin, parallax, offset, carousel, lightbox or hover
+   zoom, and no new JavaScript — the chapter hairline rides the existing [data-draw]
+   reveal and the chapter title the existing [data-rise], both already gated on .js and
+   already neutralised by both reduced-motion paths in base.css.
+
+   The one addition is the stagger: --i is a plate's index in its spread, so a row develops
+   left to right in under half a second rather than all at once. Scoped to .plates, because
+   the Proof's two frames are an argument about 39 seconds and must not be staggered. */
+.js .plates .develop.is-developed::after { transition-delay: calc(var(--i) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  .js .plates .develop.is-developed::after { transition-delay: 0s; }
+}
+/* No `.js` in this one. base.css writes the motion-toggle half of every pair as
+   `html[data-motion="reduce"] .js …`, and `.js` is set on <html> itself — so that
+   descendant combinator cannot match and none of those rules has ever applied. Nothing is
+   visibly wrong, because the toggle reloads the page and wireDevelop/wireReveals then put
+   every element in its final state from JavaScript before CSS gets a say. It is still
+   trap 11's shape: a declaration that reads like a decision and does nothing. Reported
+   rather than fixed here — base.css is held by one agent at a time — and written
+   correctly for this stylesheet's own rule. */
+html[data-motion="reduce"] .plates .develop.is-developed::after { transition-delay: 0s; }

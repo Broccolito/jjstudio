@@ -2,6 +2,12 @@
    there is no user-facing string literal anywhere in this file, which is what keeps the
    two language builds from drifting. */
 
+import { renderRun } from "./scenes/run.mjs";
+/* The scrub edition. It reads run.mjs's pose table, so it imports run.mjs and run.mjs
+   must not import it back; this file holds both and hands the stage down, exactly as it
+   already hands down photo(). */
+import * as stage from "./scenes/stage.mjs";
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export function makeT(content, locale) {
@@ -13,17 +19,27 @@ export function makeT(content, locale) {
 }
 
 /* A photograph. AVIF first, WebP fallback, the blurred placeholder underneath as a
-   background so the frame is never an empty box. */
-export function photo(img, { sizes, priority = false, className = "", alt = "", base = "" } = {}) {
+   background so the frame is never an empty box.
+
+   `widths` narrows the srcset to the candidates a particular box can actually use. A
+   candidate wider than twice the widest CSS width an element ever takes can never be
+   chosen, so it is page weight and nothing else; src/plates.mjs works out the cap per
+   plate. Left out, every width in the manifest is offered, which is what the run and the
+   Proof want — those boxes are big and their widths are not known here. */
+export function photo(img, { sizes, priority = false, className = "", alt = "", base = "", widths, aspect = true } = {}) {
   if (!img) return `<div class="ph ph--missing" data-slot="empty"></div>`;
-  const ws = img.widths;
-  const set = (fmt) => ws.map((w) => `${base}/assets/${img.files[String(w)][fmt]} ${w}w`).join(", ");
+  const ws = widths && widths.length ? widths : img.widths;
+  const set = (fmt) => ws.map((w) => `${base}/assets/${img.files[String(w)][fmt]} ${w}w`).join(",");
   const big = img.files[String(ws[ws.length - 1])];
-  return `<div class="ph ${className}" style="aspect-ratio:${img.orig.w}/${img.orig.h};background-image:url(${img.lqip})">
+  /* One <source> and not two. The WebP ladder rides the <img> itself, which gets every
+     browser to the same file it got before — AVIF through the source, WebP through the
+     img's own srcset, and the src for anything that understands neither — with one tag
+     less per photograph and no behaviour to re-check. */
+  return `<div class="ph ${className}" style="${aspect ? `aspect-ratio:${img.orig.w}/${img.orig.h};` : ""}background-image:url(${img.lqip})">
   <picture>
     <source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">
-    <source type="image/webp" srcset="${set("webp")}" sizes="${sizes}">
-    <img src="${base}/assets/${big.webp}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"
+    <img src="${base}/assets/${big.webp}" srcset="${set("webp")}" sizes="${sizes}"
+         width="${big.w}" height="${big.h}" alt="${esc(alt)}"
          ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">
   </picture>
 </div>`;
@@ -46,15 +62,84 @@ export function photo(img, { sizes, priority = false, className = "", alt = "", 
         in the masthead is Latin, above the fold, and resolves to Plus Jakarta Sans roman,
         so both files are genuinely first-screen here. The italic is left out for the same
         reason as in English. */
+/* The two frames of the Proof, 39 seconds apart. Exported rather than inline so that the
+   portfolio can be told not to repeat them: src/build.mjs joins these to the run's slots
+   and hands the set to loadPlates, which refuses a sequence that reuses one (§8.2 gate 6).
+   Gate 5 then counts the built HTML, so the data check and the output check cannot
+   disagree about what is already spent. */
+export const PROOF_PAIR = [["wedding", "7n1a2345"], ["wedding", "7n1a2352"]];
+
 const PRELOAD_FONTS = {
   en: ["plus-jakarta-sans-latin-roman.woff2"],
   zh: ["noto-sans-sc-subset.woff2", "plus-jakarta-sans-latin-roman.woff2"],
 };
 
-export function render({ content, shared, locale, lang, manifest, altLocale, groundColour }) {
+/* ---- the portfolio, "Spreads" (§7) ---------------------------------------
+
+   One plate. `--a` is its aspect, which is its flex factor and therefore its share of the
+   row; `--i` is its index in the spread, which staggers the develop left to right;
+   `data-phone` is where it goes when the row wraps under 600px. All three are written here
+   because all three are properties of the photograph, and src/plates.mjs derives them from
+   the manifest rather than from anything typed.
+
+   The caption is the plate number and nothing else — numbered continuously down the whole
+   section, so an enquiry can say "like plate 12". */
+function plate(pl, { t, cat, base }) {
+  const num = (k) => t(k).replace("{n}", pl.n);
+  /* --a is both the flex factor and the .ph's aspect-ratio, so the ratio is not also
+     written inline on every box: one number, used twice, in CSS. */
+  return `<figure class="plate${pl.big ? " is-big" : ""}" style="--a:${pl.aspect.toFixed(4)};--i:${pl.i}" data-phone="${pl.phone}">
+${photo(pl.img, { base, sizes: pl.sizes, widths: pl.widths, aspect: false, className: "develop", alt: num(`portfolio.alt.${cat}`) })}
+<figcaption class="plate-cap">${num("portfolio.plate")}</figcaption>
+</figure>`;
+}
+
+/* One spread: a row of plates that share one exact height and fill all twelve columns
+   flush on both edges (§7.2). `--sum` is Σaspect, which the row height divides by and
+   which the 82svh cap multiplies, so a short window narrows the row instead of cropping it.
+
+   The mosaic is the one nested spread: big, a 2×2 column, big. Its middle cell grows as if
+   it were one more portrait, which is what makes all six plates resolve to the same height
+   with no crop — see src/styles/plates.css. */
+function spread(sp, ctx) {
+  const fig = (i) => plate(sp.plates[i], ctx);
+  const body = sp.kind === "mosaic"
+    ? `${fig(0)}
+<div class="mosaic__col" style="--a:${sp.mid.toFixed(4)}">
+<div class="mosaic__row">${fig(1)}${fig(2)}</div>
+<div class="mosaic__row">${fig(3)}${fig(4)}</div>
+</div>
+${fig(5)}`
+    : sp.plates.map((_, i) => fig(i)).join("\n");
+  return `<div class="spread${sp.kind === "mosaic" ? " spread--mosaic" : ""}" style="--sum:${sp.sum.toFixed(4)}">
+${body}
+</div>`;
+}
+
+/* One chapter: a hairline, a head, then its spreads. §7.4 — the head is full width and
+   never in the margin, and the numerals number this section's own chapters and claim
+   nothing else. Services prints no numerals, and Family is its fourth service, not its
+   third.
+
+   The hairline is the section's only drawn line, and it is drawn with the existing
+   [data-draw] reveal: scaleX from the inline-start edge, already gated on .js and already
+   handled by both reduced-motion paths, so the portfolio adds no JavaScript. */
+function chapter(ch, ctx) {
+  const { t } = ctx;
+  return `<section class="chapter" id="plates-${ch.cat}">
+<hr class="chapter__rule" data-draw>
+<div class="chapter__head">
+<p class="u-label chapter__num">${t(`portfolio.numeral.${ch.n}`)}</p>
+<h3 class="chapter__title" data-rise>${t(`services.${ch.cat}.title`)}</h3>
+<p class="chapter__line">${t(`services.${ch.cat}.line`)}</p>
+</div>
+${ch.spreads.map((sp) => spread(sp, { ...ctx, cat: ch.cat })).join("\n")}
+</section>`;
+}
+
+export function render({ content, shared, locale, lang, manifest, altLocale, groundColour, frames, plates, assetV }) {
   const t = makeT(content, locale);
   const pick = (cat, slug) => (manifest.images || []).find((i) => i.category === cat && i.slug === slug);
-  const byCat = (cat) => (manifest.images || []).filter((i) => i.category === cat);
   const origin = shared.site.domain;
   const B = shared.site.base || "";          // GitHub Pages project sites live under a path
   const base = origin + B;
@@ -86,6 +171,8 @@ ${(PRELOAD_FONTS[locale] || []).map((f) =>
 <link rel="stylesheet" href="${B}/styles/fonts.css">
 <link rel="stylesheet" href="${B}/styles/tokens.css">
 <link rel="stylesheet" href="${B}/styles/base.css">
+<link rel="stylesheet" href="${B}/styles/plates.css">
+<link rel="stylesheet" href="${B}/styles/scene.css?v=${assetV}">
 <script>document.documentElement.classList.add('js');
 try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.dataset.motion=m}catch(e){}</script>
 </head>
@@ -139,11 +226,11 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   </div>
   <div class="grid proof__pair" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
     <figure style="grid-column:1/span 6">
-      ${photo(pick("wedding", "7n1a2345"), { base: B, sizes: "(max-width:899px) 100vw, 45vw", className: "develop", alt: "" })}
+      ${photo(pick(...PROOF_PAIR[0]), { base: B, sizes: "(max-width:899px) 100vw, 45vw", className: "develop", alt: "" })}
       <figcaption class="caption">${t("proof.as_found")} · 36mm f/8 · 16:06:15</figcaption>
     </figure>
     <figure style="grid-column:7/span 5">
-      ${photo(pick("wedding", "7n1a2352"), { base: B, sizes: "(max-width:899px) 100vw, 38vw", className: "develop", alt: "" })}
+      ${photo(pick(...PROOF_PAIR[1]), { base: B, sizes: "(max-width:899px) 100vw, 38vw", className: "develop", alt: "" })}
       <figcaption class="caption">${t("proof.the_photograph")} · 52mm f/5.6 · 16:06:54</figcaption>
     </figure>
     <p class="voice" style="grid-column:1/span 5">${t("proof.note")}</p>
@@ -177,32 +264,39 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
   </div>
 </section>
 
-<!-- 5. PLATES -->
+<!-- 5. PLATES — spec §7: three chapters, nine spreads, 21 plates. src/plates.mjs holds the
+     sequence and every number; src/styles/plates.css holds the layout and says why
+     whitespace, not a mat, separates one plate from the next on a near-black ground. -->
 <section class="section plates" id="plates">
   <div class="grid">
     <p class="u-label" style="grid-column:1/span 2">${t("portfolio.eyebrow")}</p>
     <h2 style="grid-column:3/span 8" data-rise>${t("portfolio.headline")}</h2>
+    <p class="plates__index" style="grid-column:3/span 10">${plates.chapters.map((ch) =>
+      `<a href="#plates-${ch.cat}">${t(`services.${ch.cat}.title`)}</a>`).join("")}</p>
   </div>
-  ${["graduation", "wedding", "family"].map((cat) => `
-  <div class="grid plates__chapter" data-chapter="${cat}" style="margin-block-start:var(--s-9);row-gap:var(--s-8)">
-    <p class="u-label" style="grid-column:1/span 2">${t(`services.${cat}.title`)}</p>
-    ${byCat(cat).slice(0, 4).map((im, i) => `<figure style="grid-column:${im.orientation === "portrait" ? (i % 2 ? "8/span 4" : "3/span 4") : "3/span 9"}">
-      ${photo(im, { base: B, sizes: "(max-width:899px) 100vw, 40vw", className: "develop", alt: "" })}
-    </figure>`).join("\n    ")}
-  </div>`).join("")}
-  <div class="grid"><p class="u-label" style="grid-column:3/span 6;margin-block-start:var(--s-7)">${t("portfolio.pending")}</p></div>
+  <div class="plates__book">
+${plates.chapters.map((ch) => chapter(ch, { t, base: B })).join("\n")}
+<div class="plates__close">
+<hr class="chapter__rule" data-draw>
+<p class="u-label">${t("portfolio.pending")}</p>
+</div>
+  </div>
 </section>
 
-<!-- 6. THE LIGHT — head only. The exploded-anatomy figures and the studio/field stage that
-     used to fill this section were rejected and removed; the replacement ("the run", five
-     scenes on a plan-view stage) is specified in docs/design/equipment-and-scenarios.md and
-     reuses this id. The id and the head stay so the masthead "Studio" link still lands and
-     the rebuild has somewhere to land too. -->
-<section class="section light" id="light">
-  <div class="grid">
-    <p class="u-label" style="grid-column:1/span 2">${t("setting.eyebrow")}</p>
-    <h2 style="grid-column:3/span 8" data-rise>${t("setting.headline")}</h2>
-  </div>
+<!-- 6. THE LIGHT — "the run": one kit set up five times for five jobs, on a plan-view
+     stage, with every capture number read from EXIF at build time rather than typed.
+     Specified in docs/design/equipment-and-scenarios.md, amended for the dark palette by
+     docs/design/dark-and-type.md §3. The markup is src/scenes/run.mjs; the id is kept so
+     the masthead "Studio" link still lands.
+
+     What is here is the PLATES EDITION, which is the base HTML: five scene articles in
+     reading order, each holding its keyframes, each keyframe its static plan, its
+     photograph or egg, its readout as plain text and its sentences. It is what a crawler
+     reads, what a visitor without JavaScript gets and what prefers-reduced-motion gets.
+     The animated stage is step 4 and applies over this same DOM by adding one class; it
+     is not a second copy that can drift. -->
+<section class="section run" id="light" data-run-table="${B}/run-table.json">
+${renderRun({ t, shared, frames, photo, base: B, stage })}
 </section>
 
 <!-- 7. ABOUT -->
@@ -213,8 +307,17 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
       <h2>${t("about.headline")}</h2>
       <p class="body" style="margin-block-start:var(--s-6)">${t("about.para1")}</p>
       <p class="body" style="margin-block-start:var(--s-4)">${t("about.para2")}</p>
+      <!-- about.kicker used to close this section. It is now the last line of #light,
+           where it is the conclusion of what the visitor has just watched (§1), and it
+           is not printed twice.
+
+           about.para3 stays, against §1, and this is deliberate. Its new home is the kit
+           line in the interlude, which is a separate track and is not built yet; it is
+           the only place on the page that says there are two full-frame bodies,
+           constant-aperture zooms and an 85mm prime. Trap 10 is exactly this — the facts
+           that live only in prose are the ones a restructure loses — so it goes when the
+           interlude lands and not before. -->
       <p class="body" style="margin-block-start:var(--s-4)">${t("about.para3")}</p>
-      <blockquote class="voice" style="margin-block-start:var(--s-7)">${t("about.kicker")}</blockquote>
     </div>
   </div>
 </section>
@@ -244,7 +347,7 @@ try{var m=localStorage.getItem('jj-motion');if(m)document.documentElement.datase
 </section>
 
 </main>
-<script src="${B}/app.js" type="module"></script>
+<script src="${B}/app.js?v=${assetV}" type="module"></script>
 </body>
 </html>`;
 }

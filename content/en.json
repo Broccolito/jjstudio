@@ -68,9 +68,89 @@
       "included": "Two looks, 20 retouched frames, and every original file. Further looks quoted."
     }
   },
-  "setting": {
-    "eyebrow": "Two settings",
-    "headline": "The room, and everywhere else."
+  "run": {
+    "eyebrow": "The kit, at work",
+    "headline": "One kit, five jobs.",
+    "body": "A list of equipment proves very little. Below, the same cameras, lenses and lights are set up five times for five jobs. Where there is a photograph, the numbers beside it were read from that file.",
+    "skip": "Skip this scene",
+    "index": {
+      "s1": "In the studio",
+      "s2": "A wedding",
+      "s3": "A family",
+      "s4": "A graduation",
+      "s5": "As the light goes"
+    },
+    "plan_note": "The plans below are drawn from above. The angles of view in them are true; the distances and the zone in focus are approximate.",
+    "a11y": {
+      "plan": "Plan of the set, seen from above: {title}",
+      "stage": "An animated plan of the set. The same content follows as photographs and text."
+    },
+    "tag": {
+      "file": "From the file",
+      "plan": "Plan, not a photograph"
+    },
+    "role": {
+      "key": "Key",
+      "fill": "Fill",
+      "rim": "Rim"
+    },
+    "label": {
+      "stays": "Stays in the studio",
+      "same_places": "The same three places",
+      "second_camera": "Second camera",
+      "opening": "Lens opening, to scale",
+      "sharp": "In focus"
+    },
+    "elapsed": {
+      "seconds": "{n} seconds later",
+      "hm": "{h} h {m} min later"
+    },
+    "k1": {
+      "call": "Three lights, three jobs.",
+      "why": "The key shapes the face. The fill opens the shadows. The rim lifts the hair off the wall behind. Each strobe has a modelling lamp, so the shadow is seen before the flash fires.",
+      "kit": "Three mains-powered strobes · three softboxes"
+    },
+    "k2": {
+      "call": "Two people, so the lights move.",
+      "why": "Key and fill stand side by side and work as one wide light. The third turns to the wall. Two continuous lights add colour, and what they do can be seen before the shutter.",
+      "kit": "The same three strobes · two continuous lights"
+    },
+    "k3": {
+      "call": "One camera on the whole lawn. One on a face.",
+      "why": "At {f1}mm the main camera takes in the arch, the guests and the sea. A second camera with an 18-300mm was at {f2}mm on the groom's face. Same ceremony."
+    },
+    "k4a": {
+      "call": "{f1}mm: the family, and the street behind them."
+    },
+    "k4b": {
+      "call": "{f2}mm: just the family."
+    },
+    "k4": {
+      "why": "Same lawn, same light. At {f2}mm the trucks parked behind them are out of the picture."
+    },
+    "k5": {
+      "call": "The 85mm, wide open.",
+      "why": "At f/{n1} only a thin slice is sharp. She is in it. The path behind her is not."
+    },
+    "k6": {
+      "call": "The light went. The aperture stayed.",
+      "why": "ISO {iso1} on the pavement, ISO {iso2} indoors, f/{n1} both times. This zoom holds the same aperture through its whole range. The camera makes up the rest."
+    },
+    "k7": {
+      "call": "The same three places. Smaller lights.",
+      "why": "Three battery flashes on stands do the work of the studio's three strobes. Two continuous lights come out when the result has to be seen before the shutter.",
+      "kit": "Three battery flashes · two continuous lights"
+    },
+    "alt": {
+      "egg": "An egg lit by three lights. Drawn, not photographed.",
+      "k3": "A wedding ceremony on a lawn above the sea, seen from behind the guests.",
+      "k3b": "The groom laughing under the flower arch, holding the bride's hands.",
+      "k4a": "A family of five standing on a lawn, a street and parked trucks behind them.",
+      "k4b": "The same family, framed closer.",
+      "k5": "A graduate in a white dress and a blue stole walking down an ivy-covered path.",
+      "k6a": "A family walking along a pavement in low sun.",
+      "k6b": "A girl indoors reading a book, a red cup in her hand."
+    }
   },
   "about": {
     "eyebrow": "The photographer",
@@ -83,6 +163,13 @@
   "portfolio": {
     "eyebrow": "Selected work",
     "headline": "Recent frames.",
+    "plate": "Pl. {n}",
+    "numeral": { "1": "I", "2": "II", "3": "III" },
+    "alt": {
+      "graduation": "Graduation portrait, plate {n}",
+      "wedding": "Wedding photograph, plate {n}",
+      "family": "Family photograph, plate {n}"
+    },
     "pending": "Still adding to this."
   },
   "contact": {

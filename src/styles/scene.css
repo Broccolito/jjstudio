@@ -1,0 +1,817 @@
+/* The plan-view stage — the drawing side of src/scenes/.
+   Design: docs/design/equipment-and-scenarios.md §3, amended by
+   docs/design/dark-and-type.md §3. The rules are src/scenes/CONTRACT.md.
+
+   NOT YET LINKED FROM src/page.mjs. Step 2 of §8.3 is the glyph sheet only; the <link>
+   goes in with the section itself. docs/design/glyph-sheet.html inlines this file, so it
+   is already being exercised.
+
+   Every selector here is deliberately ANCESTOR-FREE. A `<use>`d symbol is matched by
+   selectors where it is DEFINED — inside the sprite — not where it is used, so a rule like
+   `.run .ln` would match nothing and every hairline would vanish. Custom properties go the
+   other way: they inherit through the `<use>` host, which is why tokens reach a glyph's
+   stroke and fills, and why colour is named as a property here and never as a literal. */
+
+/* ---- the stage's own tone ramp -----------------------------------------------
+   docs/design/dark-and-type.md §3.3. The owner's root tokens in tokens.css are HIS and
+   are not edited. The stage overrides them once, here, on its own container.
+
+   Why: his four root tones are 1.25, 1.44, 1.70 and 2.02:1 against --paper, and a glyph
+   fill at 1.25:1 is invisible. These four are the same warm umber family lifted, with
+   even steps of about 1.25-1.30 between faces: 1.52, 1.90, 2.48 and 3.22:1 on #14120E.
+   They have to sit above every floor the plan can have and below the light — against a
+   90% pool core they read 6.7 / 5.4 / 4.1 / 3.2:1 as dark silhouettes.
+
+   --sun moves with them because the dark palette raised --accent to #C39A72, which is
+   1.31:1 from the old honey at nearly the same hue: "honey means light, walnut means the
+   decision" cannot be read if both are the same tan. At #F4CE8A they are 1.72:1 apart.
+   --sun-hi is new, luminance 0.91 against the type's 0.84 — the one drawn value on this
+   site above the type, used only at the source of a light. */
+.run {
+  --tone-0: #3A342C;
+  --tone-1: #4A4238;
+  --tone-2: #5C5346;
+  --tone-3: #6E6454;
+  --sun:    #F4CE8A;
+  --sun-hi: #FFF4DC;
+}
+
+/* ---- hairlines ---------------------------------------------------------------
+   1px and 0.75px at any rendered size: the stroke width is in viewBox units because every
+   stroked element carries vector-effect="non-scaling-stroke". The limit (CONTRACT rule 5)
+   is that this does not survive a CSS transform on the host element, so a glyph the
+   runtime scales thins its strokes while it scales.
+
+   The hairline is also the load-bearing part of a glyph inside a light pool. Ink on a 35%
+   pool is 6.3:1 and the tone fills have merged with the floor; in a 90% pool core the
+   hairline falls to 1.55:1 and the fill takes over as a silhouette. One of the two is
+   always above 3:1, which is why no glyph may be fill alone. */
+.ln, .cr {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ln { stroke-width: 1; }
+/* stroke-opacity, not opacity: a crease usually sits on an element that also has a fill. */
+.cr { stroke-width: 0.75; stroke-opacity: 0.62; }
+
+/* The third stroke, and the only one on the plan that is not a hairline: the mains cord.
+   A cable used to be drawn in `ln`, which is 1px of full --ink at 15.9:1 — the
+   highest-contrast line anywhere in the drawing, and exactly the weight and the colour a
+   DIMENSION line is drawn in. Three of them, axis-aligned, each ending in a dot, is a
+   drawing sheet's extension lines and not a room.
+
+   A cord is an object lying on a floor, not a measurement of it, so it is the thickest
+   stroke here and the quietest: --tone-3 is 3.22:1 on --paper, well clear of the 1.5:1
+   the build's ramp gate holds the tones to, and under every ink hairline beside it. It is
+   still a stroke and not a fill, so CONTRACT rule 6 is met the only way a cable can meet
+   it — it has no fill to survive a pool with. */
+.cd {
+  fill: none;
+  stroke: var(--tone-3);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ---- the sprite --------------------------------------------------------------
+   One sheet of <symbol> elements per page, never painted itself. Not display:none —
+   zero-size and clipped instead, which is the form every engine agrees on. */
+.sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+/* ---- the plan ----------------------------------------------------------------
+   120 × 100 units (6:5), origin top-left. --u is the unit in pixels: the plan's inline
+   size ÷ 120, cached by the runtime on resize.
+
+   The ground is --paper, the page's own ground, not --paper-deep: #1D1A15 on #14120E is
+   1.08:1, which reads as a rendering fault rather than a panel, and it costs the tones 8%
+   of their contrast. The plan has no edge and no border. Its lit floor is its frame. */
+.plan {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  background-color: var(--paper);
+  overflow: hidden;
+}
+
+/* The floor — the only thing on the plan that implies a measure, and it states no
+   distance. Its own element because the pose table scales it (1 in the studio, 0.3 as the
+   studio recedes), and because 6% is an opacity on a full-strength --ink mark rather than
+   a mixed colour: one fewer colour function between the token and the screen.
+
+   IT IS A STIPPLE, NOT A GRID, AND THAT IS THE WHOLE OF THIS RULE. It used to be two
+   repeating 1px gradients at a four-unit pitch — 21px apart at a 1440px window — running
+   full bleed to all four edges of the plan box. Read as the owner reads, that is graph
+   paper with a border: a square lattice of ruled lines is the surface an engineering plate
+   is drawn ON, and the thing it says about a floor is "this floor is a sheet of squared
+   paper". It was the first of the three marks that still said "technical drawing" after
+   the copy already passed, and the register is the one the whole section was thrown out
+   for once. What the mark MEANS is kept — a regular spacing is what gives the room its
+   sense of scale, and the lane still carries the studio receding at T2 — so the spacing
+   survives and the ruling does not: one soft --ink dot at each node of the same lattice,
+   at a five-unit pitch (about 27px at 1440). A field of dots is a surface seen from above.
+   A field of lines is a sheet to draw on.
+
+   AND IT HAS NO EDGE. dark-and-type §3.3 ends "The plan has no edge; its lit floor is its
+   frame", which the full-bleed grid contradicted every frame it was on. The stipple is
+   faded out by a --paper vignette laid over it — the plan's own ground colour, so the dots
+   simply stop being there rather than turning into something else. The vignette is the
+   FIRST background layer, because layer 1 paints over layer 2.
+
+   THE VIGNETTE IS THE ELLIPSE INSCRIBED IN THE PLAN BOX, and that is not a rounded
+   number: an ellipse of rx 50% and ry 50% centred at 50% 50% reaches normalised distance
+   exactly 1 at all four edge midpoints and 1.414 at the corners, so every point of the
+   box boundary is at full --paper and no dot survives anywhere on it. Pull the centre up
+   to 40% — which reads better, because the room's daylight comes from past the back wall
+   — and the top edge sits at 0.84, which leaves 16% of the stipple in a straight line
+   across the top of the box: the rectangle back, fainter. The geometry decides this one,
+   not the taste.
+
+   Both layers are static. Only the element's transform and opacity ever change, so this
+   is still CONTRACT rule 9.
+
+   THE ORIGIN BELONGS HERE, NOT ON `.stage .floor`. Both renderers scale the floor about
+   the camera by writing translate(cam · (1 − s)) scale(s), which is only that scale if
+   the origin is the plan's own top-left corner. Scoped to the live stage, the plates
+   edition scaled its floor about its CENTRE instead — and the plates edition is the base
+   HTML, so a crawler, a visitor without JavaScript and anyone with reduced motion got a
+   grid displaced by half the plan times (1 − s): 222 × 185px at K3b, where all but a
+   sliver of it was clipped off the bottom. One rule, both editions. */
+.floor {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  opacity: var(--grid-o, 0.06);
+  /* Five units ACROSS and five units DOWN, which is two declarations and not one: a
+     background-size percentage resolves against its own axis of the positioning area, so
+     the vertical pitch has to be written in the vertical unit or the dots sit on a
+     rectangular lattice in the static plan and a square one in the live stage. See --uy
+     where the units are defined. In the live stage both are the same px value. */
+  --grid-pitch: calc(var(--u) * 5);
+  --grid-pitch-y: calc(var(--uy, var(--u)) * 5);
+  background-image:
+    radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0 42%, var(--paper) 100%),
+    radial-gradient(circle at 50% 50%, var(--ink) 0 1.5px, transparent 3.2px);
+  background-size: 100% 100%, var(--grid-pitch) var(--grid-pitch-y);
+  background-repeat: no-repeat, repeat;
+}
+
+/* ---- an actor ----------------------------------------------------------------
+   One absolutely positioned HTML element per actor, each holding a small inline <svg>
+   with a <use> of its symbol. Separate elements are composited; transform attributes on
+   <g> inside one large SVG repaint the whole drawing on the main thread every tick.
+   --ox/--oy are the glyph's anchor in pixels, so rotation and scale happen about the point
+   the pose table positions it by. */
+.gl {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform-origin: var(--ox, 0) var(--oy, 0);
+}
+.gl > svg { display: block; inline-size: 100%; block-size: 100%; }
+
+/* ---- environment -------------------------------------------------------------
+   Walls, wedges and pools are plain CSS, not glyphs: none of them is an object you could
+   pick up, and all of them are rectangles, triangles or gradients a transform can do on
+   its own. */
+.wall { position: absolute; background: var(--rule-strong); }
+
+/* The angle of view, and the only true angle on the plan. The two edges are walnut
+   because the framing is a decision, and they are lines, which is the form walnut always
+   takes. 0.70, up from 0.55: a pool now sits under them. */
+.wedge {
+  position: absolute;
+  background: var(--accent);
+  opacity: 0.08;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  transform-origin: 50% 100%;
+}
+.wedge-edge {
+  position: absolute;
+  inline-size: 1px;
+  background: var(--accent);
+  opacity: 0.70;
+  transform-origin: 50% 100%;
+}
+
+/* A light pool. Honey, aimed, and its opacity is how strong the light is drawn. Pools sit
+   UNDER the actors, so a glyph is never washed out by its own light: in the penumbra the
+   hairline carries it, in the hot core the fill reads as a silhouette. The core is
+   --sun-hi because that is what the source of a light looks like; honey takes over by
+   16% of the radius. Overlapping pools add by ordinary alpha — no blend mode, no filter. */
+.pool {
+  position: absolute;
+  background: radial-gradient(ellipse 58% 68% at 50% 100%,
+    var(--sun-hi) 0%, var(--sun) 16%, transparent 72%);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+/* Spill: the one moment on the site where light leaves its frame. One wide honey radial
+   behind the whole stage, centred on the subject, reaching across the mat and the text.
+   Opacity only, scrub mode only. At 0.07 the page behind the text becomes #241F17 and the
+   type is still 13.9:1. */
+.spill {
+  position: absolute;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, var(--sun) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---- the mat -----------------------------------------------------------------
+   A fixed 3:2 box: every photograph for a pin is stacked inside it, so nothing below it
+   ever moves. The --paper-deep fill and the 1px --rule border — which is what makes a
+   1.08:1 panel read as a panel rather than as a fault — are NOT on this box. They are on
+   .mat__panel, whose opacity the runtime drives from whatever the mat is holding, so the
+   box reserves its space without drawing an empty rectangle through the middle of pack
+   and leave. src/scenes/stage.mjs, above renderStage, has the argument. */
+.mat {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.mat__panel {
+  position: absolute; inset: 0; display: block; opacity: 0;
+  background-color: var(--paper-deep);
+  border: 1px solid var(--rule);
+}
+
+/* ===============================================================================
+   THE PLATES EDITION
+
+   docs/design/equipment-and-scenarios.md §6, amended by docs/design/dark-and-type.md §3.
+   This is the BASE layout, not a fallback: it is what the build writes, what a crawler
+   reads, what a visitor without JavaScript gets, what prefers-reduced-motion gets and
+   what the motion toggle switches to. The animated stage (step 4) applies over this same
+   DOM by adding one class to .run; nothing below is duplicated for it.
+
+   Everything from here down may use ordinary layout properties, because nothing here
+   animates. The rule that only transform and opacity may change governs the stage.
+   =============================================================================== */
+
+/* One plan unit as a fraction of the plan's own box, so the static plans need no pixel
+   maths at build time and no --u from a runtime that is not there yet. The plan is 6:5
+   and 120 × 100 units, so a unit is the same number of pixels across as it is down. The
+   runtime overwrites both with a px value on resize.
+
+   WHY THERE ARE TWO OF THEM. A percentage is not a length until something resolves it,
+   and which box it resolves against depends on the property: `inline-size` takes the
+   containing block's width (so --u is right for every width and every square box), but
+   each component of a `background-size` — and a colour stop in a repeating gradient —
+   takes its OWN axis of the background positioning area. One --u therefore laid the
+   floor's lattice at two pitches: 4.167% of a 120-unit width is 5 units, and 4.167% of a
+   100-unit height is 4.167, so the static plan's dots sat on a rectangular lattice where
+   the live plan — whose --u is a px value and the same in both axes — has a square one.
+   (The same mistake, with the ruled grid this rule used to draw, put 30 horizontal lines
+   in one renderer against 25 in the other.) It is a background, not a transform, which is
+   why §8.4's half-pixel comparison of the two plans could not see it. --uy is the same
+   unit measured down the plan: 1% of a 100-unit height. Use it for any percentage that
+   resolves against a height. */
+.plan { --u: calc(100% / 120); --uy: calc(100% / 100); }
+.plan__draw { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+
+/* A ghost: the other end of a change, drawn under the present one at the 0.40 floor and
+   joined to it by a hairline. This is how a still plan says what a movement said. */
+.gh { fill: none; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+.wedge-edge.is-ghost { background: var(--rule-strong); }
+/* Ghosted walls are dashed rather than dimmed. A wall is drawn in --rule-strong, which is
+   ink at 0.40 and is therefore already AT the opacity floor; taking 40% of it again puts
+   it at 0.16 alpha, which is the "invisible ghost" the amendment's §3.2 is about. Only
+   the two side walls are ever ghosted here, and they are always vertical. */
+.wall.is-ghost { background: none; border-inline-start: 1px dashed var(--rule-strong); }
+
+/* Daylight. An --ink wash, not a paper-coloured one: paper on paper is nothing. Never
+   above 0.10 — at 0.14 the floor equals the old --tone-1 exactly and the glyph fills
+   disappear into it.
+
+   AND IT IS A WASH, NOT A PANEL. This was `background: var(--ink)` on a box that is
+   `inset: 0` of the plan, which is a flat rectangle exactly the size of the plan box: from
+   K3 to K6 the plan therefore carried a hard-edged lighter rectangle with a visible border
+   round it, and dark-and-type §3.3 ends "The plan has no edge; its lit floor is its
+   frame". A tint block with an edge is the second thing in this drawing that still said
+   "technical plate". The edge is the whole of the defect, so the edge is what goes: one
+   broad ellipse of the same --ink, at the same opacity the pose table writes, reaching
+   transparent before the box does. The PEAK is unchanged, so §3.6's 0.10 ceiling still
+   binds exactly as written, and the lane, its four values and its windows are untouched.
+
+   Same geometry as the floor's vignette and for the same measured reason: the ellipse
+   inscribed in the box — rx 50%, ry 50%, centred — is at normalised distance exactly 1 at
+   every edge midpoint and 1.414 at the corners, so the wash is at zero on every point of
+   the boundary. Centred at 40% instead, which is where the daylight would come from, the
+   top edge lands at 0.84 and keeps 20% of the wash in a straight line along it: 0.02 of
+   --ink, 1.04:1, which is invisible and is still an edge. Nothing on the plan gets to
+   have an edge, so it is centred. */
+.ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%,
+    var(--ink) 0 20%, transparent 100%);
+  pointer-events: none;
+}
+/* Found sun: one plan-wide honey wash that travels with the disc. It is a pool he did
+   not place, which is why it is honey and why it is an area. */
+.sweep { position: absolute; pointer-events: none;
+  background: radial-gradient(closest-side, var(--sun) 0%, transparent 72%); }
+.sundisc { position: absolute; inline-size: calc(var(--u) * 10); aspect-ratio: 1;
+  border-radius: 50%; background: var(--sun); }
+.sundisc.is-ghost { background: none; border: 1px dashed var(--rule-strong); }
+
+/* The band of sharpness: two walnut lines across the wedge, and no fill. Walnut is always
+   a line. The number behind it is never printed — it is depth of field from an assumed
+   subject distance, and it is labelled approximate. */
+.band { position: absolute; border-block-start: 1px solid var(--accent);
+  transform-origin: 50% 100%; pointer-events: none; }
+
+/* The three places the studio lights stood in. A stand's footprint, in ink, at the floor. */
+.ring { position: absolute; inline-size: calc(var(--u) * 8); aspect-ratio: 1;
+  border: 1px solid var(--ink); border-radius: 50%; }
+
+/* The words over the plan. HTML, placed from the pose table, because no part is ever
+   labelled inside the drawing (CONTRACT rule 1). */
+.plan__lbl {
+  position: absolute; translate: -50% -50%; white-space: nowrap;
+  font-family: var(--font-label); font-size: var(--fs-label); line-height: 1;
+  letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--ink);
+}
+:lang(zh-Hans) .plan__lbl { text-transform: none; }
+.plan__lbl.is-quiet { translate: 0 0; color: var(--ink-faint); }
+
+/* ---- the section -------------------------------------------------------------- */
+/* The one printing of run.plan_note: what the plans are, said once in the section's own
+   lead rather than as a legend under each of ten drawings (src/scenes/run.mjs says why).
+   `.caption`, not `.u-label`: a whole sentence set in tracked uppercase at 12px is a
+   legend, which is the register this change exists to get rid of. Same size, same colour,
+   sentence case, and it sits under the lead paragraph as an aside. */
+.run__note { margin-block-start: var(--s-4); max-inline-size: 48ch; }
+.run__idx { grid-column: 3 / span 10; display: flex; flex-wrap: wrap; gap: var(--s-5);
+  list-style: none; margin: var(--s-7) 0 0; padding: 0; }
+.run__idx a { font-family: var(--font-label); font-size: var(--fs-label);
+  letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--ink-faint);
+  text-decoration: none; display: inline-flex; gap: var(--s-2); }
+:lang(zh-Hans) .run__idx a { text-transform: none; }
+.run__idx a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.run__idx i { font-style: normal; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.run__scenes { list-style: none; margin: 0; padding: 0; }
+.scene { padding-block-start: var(--s-10); }
+.scene__head { align-items: baseline; row-gap: var(--s-3); }
+.scene__no { grid-column: 1 / span 2; color: var(--accent);
+  font-variant-numeric: tabular-nums; }
+.scene__title { grid-column: 3 / span 6; color: var(--ink); }
+/* A long section needs a way past each part of it. Visible, quiet, and in the tab order
+   where it is useful rather than hidden until focus. */
+.scene__skip { grid-column: 11 / span 2; text-align: end; color: var(--ink-faint);
+  text-decoration: none; }
+.scene__skip:hover { color: var(--ink); text-decoration: underline; }
+
+.kf { margin-block-start: var(--s-8); }
+.kf > .grid { row-gap: var(--s-6); align-items: start; }
+.kf__plan { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.kf__plan > .plan { flex: 1 1 100%; }
+/* K7 repeats K1's plan beside its own at half size, so the two can be compared without
+   scrolling back. That comparison is the ending of the section, and it has to be one
+   glance.
+
+   A grid, not two flex items: a flex item whose only size is an aspect-ratio has no
+   definite main size to grow from and collapses to its content — these two measured
+   19 × 29px as flex children. Trap 2 in CLAUDE.md is the same failure with a different
+   cause: when a box sizes to nothing, look at what was supposed to give it a width. */
+.kf__plan--pair { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.kf__mat { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: var(--s-5); }
+.kf__text { grid-column: 7 / span 6; }
+/* The pack-and-leave plan is its own half-width still at the head of scene 02. Its tag
+   sits beside it rather than under it: every other plate puts the tag at the head of its
+   text column, and a line of label type under a drawing is the legend this section does
+   not print (run.mjs, renderPlate). */
+.kf--plan-only .kf__plan { grid-column: 1 / span 3; }
+.kf--plan-only .kf__text { grid-column: 4 / span 3; }
+.kf--plan-only { margin-block-start: var(--s-7); }
+
+.kf__tag { color: var(--accent); }
+.kf__call { margin-block-start: var(--s-3); }
+.kf__why { margin-block-start: var(--s-4); }
+.kf__kit, .kf__opening { color: var(--ink-faint); margin-block-start: var(--s-4); }
+.kf__ph { position: relative; }
+.kf__ph .caption { margin-block-start: var(--s-3); }
+.kf__ph .kf__call { margin-block-start: var(--s-3); }
+
+/* The run's own mat: a panel the photographs and the egg sit in. It keeps --paper-deep
+   and the 1px --rule border, which is what makes a 1.08:1 fill read as a panel rather
+   than as a rendering fault. In the plates edition it is not forced to 3:2 — nothing is
+   stacked inside it, so a portrait frame is simply a portrait frame. */
+/* The egg sits in the same 3:2 panel a photograph would, so the column does not change
+   height between a plan scene and a scene with a frame in it. Every child is sized by
+   WIDTH and takes its height from the 3:4 viewBox: a percentage block-size against a box
+   whose own height comes from aspect-ratio resolves differently across engines, and when
+   it fell back to the SVG's intrinsic height the panel grew from 423px to 748px and the
+   3:2 was gone. */
+.eggbox { position: relative; display: flex; align-items: flex-end; gap: var(--s-5);
+  padding: var(--s-6); background: var(--paper-deep); border: 1px solid var(--rule);
+  aspect-ratio: 3 / 2; }
+.eggbox > .egg { inline-size: 26%; block-size: auto; flex: none; }
+.eggstrip { display: flex; gap: var(--s-4); align-items: flex-end;
+  margin-inline-start: auto; inline-size: 36%; }
+.eggstrip .egg { inline-size: calc((100% - var(--s-4) * 2) / 3); block-size: auto; }
+
+/* ---- the readout -------------------------------------------------------------
+   §3.1, amended: the focal length in the text face at weight 500, the rest in label type,
+   all of it tabular so nothing shifts sideways between one plate and the next. Plus
+   Jakarta Sans carries real tnum, which is most of why it was chosen over DM Sans. */
+.readout {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4);
+  margin-block-start: var(--s-4); font-feature-settings: "tnum";
+}
+.readout__f { font-size: var(--fs-lede); font-weight: 500; line-height: 1;
+  color: var(--ink); letter-spacing: var(--tr-lede); }
+.readout__f i { font-style: normal; font-size: var(--fs-label); color: var(--ink-faint);
+  margin-inline-start: 1px; }
+.readout__c { font-family: var(--font-label); font-size: var(--fs-label);
+  letter-spacing: var(--tr-label); color: var(--ink-soft); }
+/* A value the two frames of a pair share is printed once and underlined. That it did not
+   move is the thing scenes 03 and 05 are about, so the markup says so. */
+.readout__c.is-held { color: var(--ink); text-decoration: underline;
+  text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.readout__a { color: var(--ink-faint); }
+.chip { font-family: var(--font-label); font-size: var(--fs-label);
+  letter-spacing: var(--tr-label); color: var(--ink); border: 1px solid var(--rule-strong);
+  border-radius: 99px; padding: 2px var(--s-3); }
+:lang(zh-Hans) .chip { letter-spacing: 0; }
+
+/* The lens opening, to scale: entrance pupil = focal ÷ f-number, at 1mm = 1.03px across
+   the whole section. A walnut outline with walnut at 0.25 inside, so it reads as a
+   decision growing and not as a light. */
+.disc { display: inline-block; inline-size: var(--d); block-size: var(--d);
+  border: 1px solid var(--accent); border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  align-self: center; flex: none; }
+.disc--ring { background: none; }
+
+/* The four corner ticks: the region of the first frame that the second one covers.
+   Walnut, and lines. Each is one corner, rotated into place. */
+.phwrap { position: relative; }
+.ticks { position: absolute; inset: 0; pointer-events: none; }
+.ticks i {
+  position: absolute; inline-size: 14px; block-size: 14px;
+  border-block-start: 1px solid var(--accent); border-inline-start: 1px solid var(--accent);
+  transform-origin: 0 0;
+}
+
+.run__kicker { margin-block-start: var(--s-10); }
+
+/* ---- under 900px -------------------------------------------------------------
+   The grid is four columns here. Photograph first, then the plan, then the text: on a
+   phone the thing a client trusts is the photograph, and the drawing is the explanation
+   that follows it. */
+@media (max-width: 899px) {
+  .kf > .grid { display: flex; flex-direction: column; }
+  .kf__mat { order: 1; }
+  .kf__plan { order: 2; }
+  .kf__text { order: 3; }
+  .run__idx { gap: var(--s-4) var(--s-5); }
+  .scene__head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .scene__skip { margin-inline-start: auto; }
+  .eggbox > .egg { inline-size: 30%; }
+  .eggstrip { inline-size: 42%; }
+}
+
+/* A pair of photographs from two different bodies carries a capture line under each,
+   which is the one place §6.2 asks for them. Same row, smaller. */
+.readout--cap { margin-block-start: var(--s-3); gap: var(--s-1) var(--s-3); }
+.readout--cap .readout__f { font-size: var(--fs-body); }
+
+/* ===============================================================================
+   THE SCRUB AND STEP EDITIONS
+
+   docs/design/equipment-and-scenarios.md §3.1, §4.8 and §6.1. Everything above is the
+   plates edition, which is the base HTML. Everything below applies only once src/app.js
+   has added `.run--scrub` or `.run--step` to the section, which it does after writing the
+   first frame — so a visitor with no JavaScript, with reduced motion, or with the motion
+   toggle on never meets any of it.
+
+   THE RULE THIS SECTION IS WRITTEN TO. Only transform and opacity change per frame. Every
+   size, inset and origin below is set once — in CSS, as a multiple of --u, or by the
+   runtime on resize. Nothing that the follower touches is a layout property, which is why
+   a 310svh pin with ninety movers stays on the compositor.
+   =============================================================================== */
+
+/* The track. Its height is the only reason the pin scrolls for longer than it is tall;
+   --travel comes from the pose table's own PINS entry, so 310svh and 360svh are stated
+   once, in src/scenes/run.mjs, and not again here. */
+.run__pin { list-style: none; }
+.run__plates { list-style: none; margin: 0; padding: 0; }
+.run--scrub .run__pin { block-size: var(--travel); }
+
+/* The plates are clipped out of sight here, not removed. §6.1 rests on the plates edition
+   being the accessible copy in EVERY mode, and `display: none` took the five articles out
+   of the accessibility tree: with the sentences and the photographs moved into a stage
+   that is a drawing, the whole of #light was unreachable for a screen reader in the one
+   edition most desktop visitors get. Zero-size and clipped is the form every engine
+   agrees on (the sprite above uses it) and it keeps the subtree exposed; runMove leaves a
+   clone of every sentence and every photograph behind, so the copy here stays complete.
+   1px rather than 0 because that is what the sr-only recipe is tested at, and the pin's
+   own block-size is definite, so it cannot grow the track.
+
+   It costs one layout of the plates per resize — the same layout the browser does before
+   the class is added — and nothing per frame. Nothing inside is painted: the clip is
+   empty and every photograph in it is `loading="lazy"` and never in view. */
+.run--scrub .run__plates {
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+/* The stage. Sticky under the masthead, exactly one viewport tall less the masthead, so
+   the plan never moves while the pin is held and nothing below it can shift. */
+.run--scrub .stage {
+  position: sticky;
+  inset-block-start: var(--masthead-h);
+  block-size: calc(100svh - var(--masthead-h));
+  overflow: hidden;
+}
+.run--scrub .stage__grid {
+  position: relative;
+  block-size: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: var(--s-4);
+  align-content: stretch;
+}
+.run--scrub .stage__index { grid-area: 1 / 1 / 2 / -1; }
+.run--scrub .stage__plan { grid-area: 2 / 1 / 3 / 7; }
+.run--scrub .stage__mat { grid-area: 2 / 7 / 3 / 13; }
+.run--scrub .stage__read { grid-area: 3 / 1 / 4 / 7; }
+.run--scrub .stage__text { grid-area: 3 / 7 / 4 / 13; }
+
+/* Half the stage is the photograph: that is the answer to the judge who said the
+   photographs are the proof and the drawing is the explanation. The mat keeps its fixed
+   3:2 box so that nothing below it moves when a frame develops. */
+.run--scrub .stage__mat { display: flex; align-items: center; min-block-size: 0; }
+.run--scrub .stage__mat > .mat { inline-size: 100%; max-block-size: 100%; }
+.run--scrub .stage__plan { display: flex; flex-direction: column; gap: var(--s-3);
+  min-block-size: 0; align-items: start; }
+/* The plan is sized by the runtime, which caps it by the height of its own cell: six
+   columns of a 1600px grid are 700px wide and at 1440 × 700 the row has 500px to give,
+   so a plan sized by width alone would overflow the stage (§8.4 checks that window). */
+.run--scrub .stage .plan { inline-size: var(--plan-w, 100%); flex: none; }
+
+/* ---- the live plan's hosts ---------------------------------------------------
+   One absolutely positioned host per actor, placed at the plan's origin and moved from
+   there by one transform. --gw/--gh/--gx/--gy are the glyph's box and anchor in plan
+   units, written once by the runtime out of the glyph table, so a redrawn glyph carries
+   its own host and nothing here changes. */
+.stage .plan > * { inset-block-start: 0; inset-inline-start: 0; }
+.stage .gl {
+  position: absolute;
+  display: block;
+  inline-size: calc(var(--u) * var(--gw));
+  block-size: calc(var(--u) * var(--gh));
+  transform-origin: calc(var(--u) * var(--gx)) calc(var(--u) * var(--gy));
+}
+/* Base boxes for the environment. Each is the largest the drawing ever needs, and every
+   other state is a scale of it: a wedge that changed width, or a pool that changed
+   height, would be animating a layout property. The widest angle in the section is 24mm
+   on a 36mm sensor, so a wedge is boxed at 2 × 150 × tan(36.87°) = 225 units across. */
+.stage .pool { inline-size: calc(var(--u) * 50); block-size: calc(var(--u) * 100); }
+.stage .wedge { inline-size: calc(var(--u) * 225); block-size: calc(var(--u) * 150); }
+.stage .wedge-edge { block-size: calc(var(--u) * 150); }
+/* The band is a line, so its box is `block-size: 0` — and under border-box sizing a box
+   that short still keeps its own 1px border, which puts 50% 100% one pixel BELOW the line
+   it is meant to turn. The static band's box is du tall, so there 50% 100% is the camera
+   and its line sits at the top edge. Here the origin is the line itself and the writer
+   steps du up the heading after turning (src/app.js, case "band"): one pixel of origin is
+   (sin r, 1 − cos r) of displacement, which is 0.60px at K3b's 35° and 1.41px at a right
+   angle — over §8.4's half-pixel on the one line in the plan drawn at full --accent. */
+.stage .band { inline-size: calc(var(--u) * 225); block-size: 0; transform-origin: 50% 0; }
+.stage .wall { inline-size: 1px; block-size: calc(var(--u) * 100); transform-origin: 50% 0; }
+.stage [data-k="wallb"] { inline-size: calc(var(--u) * 100); block-size: 1px;
+  transform-origin: 0 50%; }
+.stage [data-k="horiz"] { inline-size: calc(var(--u) * 120); block-size: 1px;
+  transform-origin: 50% 50%; }
+.stage .sweep { inline-size: calc(var(--u) * 200); block-size: calc(var(--u) * 200); }
+.stage .floor, .stage .ambient { inset: 0; }
+.stage .plan__lbl { inset-block-start: 0; inset-inline-start: 0; }
+
+/* will-change on a pin's own actors, and only while that pin is on screen (§3.2). The
+   observer that adds and removes `is-live` is in src/app.js; off-screen the layers go
+   back, because a hundred promoted layers nobody is looking at cost memory on every
+   other section of the page. */
+.stage.is-live .gl, .stage.is-live .pool, .stage.is-live .wedge-edge { will-change: transform; }
+
+/* Spill: the one moment on the site where light leaves its frame. Behind the whole
+   stage, centred on the subject, reaching across the mat and the text column. */
+.stage > .spill { position: absolute; inset: -30% -20%; z-index: 0; }
+
+/* ---- the mat's stack ----------------------------------------------------------
+   Every photograph for the pin is stacked in the one 3:2 box and moved by transform: a
+   frame develops, then shrinks to a 26% contact in the top-left corner while the next
+   fills the mat, so both are on screen at the hold. Origin at the top-left corner,
+   because that is the corner the contact sits in.
+
+   AND THE CONTACT HAS TO BE ON TOP, WHICH THIS RULE IS. The sentence above was true of
+   the intent and false of the page for as long as the stack existed: these are absolutely
+   positioned siblings, so they painted in document order, and the later frame — which
+   fills the whole mat at opacity 1 — covered the earlier one completely. Measured at the
+   first pair's hold: the contact at [747, 184, 912, 294] inside the full frame's
+   [734, 176, 1368, 598], both opaque, nothing of the contact visible anywhere. So at all
+   THREE pairs the visitor never saw the two frames together — and the pair IS the claim
+   in scenes 02, 03 and 05: a wide and a long lens on one ceremony, 40mm and 64mm on one
+   family, the same aperture 1h44 apart. The specification asks for it twice in as many
+   words — §3.1 "so both are on screen at the hold", §4.5 T4 "Both are on screen
+   throughout" — and §4.8 says which way round for the step edition's stacked card,
+   "earlier above later". This is that, for the stack. Trap 27's shape: the comment and
+   the code had drifted, and the comment was the one telling the truth.
+
+   It is one declaration and no new element, because the geometry was already right: the
+   contact is 26% of the mat inset 2% from the top-left (PAD in src/app.js), so the later
+   frame shows round two of its edges and the two read as a print laid on a print.
+
+   AND IT IS A STATE, NOT AN ATTRIBUTE, WHICH IS THE SECOND HALF OF THE SAME LESSON. The
+   first fix raised `.kf__ph[data-cue*="contact:"]` — every frame the build stamps a
+   `contact:` window on, for the whole of that window — and bought the three holds at the
+   price of the one transition where the second frame grows OUT OF the first. At T4 the
+   40mm frame carries the `contact:` window and is therefore raised from 0.30 of T4, when
+   it is still the full-size departing frame and the arriving 64mm frame is a 55% crop
+   sitting inside it. Measured at one sample per 0.001 of pin B: from p = 0.109 to 0.146
+   the arriving frame had 0 of 50 sample points visible — its whole fade-in and the first
+   two fifths of its growth, 89px of scroll — and the wrong frame was on top to p = 0.149,
+   96px. It appeared to emerge from behind the shrinking frame at about 40% size, so the
+   gesture §4.5 T4 asks for, "starts exactly on the ticks and grows to fill the mat", was
+   the one part of it nobody could see. Document order broke the hold and left the grow
+   right; the attribute fixed the hold and broke the grow.
+
+   A frame carrying a `contact:` window is not a contact print for the length of that
+   window. It is the full-size departing frame first and becomes the contact only once it
+   has shrunk past the arriving one — the two scales cross at 0.378 of the eased growth,
+   where both are 72% of the mat. So the raise follows the SIZE, which the runtime already
+   computes every frame: runCues puts `is-above` on the smaller of the mat's visible
+   frames (src/app.js), and only while two of them are visible at once. Smaller above
+   larger is also §4.8's "earlier above later" at every hold, where the earlier frame is
+   the contact — the rule the step edition's stacked card follows — and it is what keeps
+   neither frame wholly hidden at any point of a transition, because through the crossover
+   each one sticks out of the other and only the smaller can ever be contained.
+   `z-index` is a discrete state here, written at a threshold and not a frame, so this is
+   still transform and opacity only for anything that moves.
+
+   Scoped to `.run--scrub .stage__mat` so the clones trap 27 leaves behind in the plates
+   keep `auto`; the five single frames and the plain replacements never get the class. */
+.run--scrub .stage__mat .kf__ph {
+  position: absolute; inset: 0; margin: 0; transform-origin: 0 0; opacity: 0;
+}
+.run--scrub .stage__mat .kf__ph.is-above { z-index: 2; }
+.run--scrub .stage__mat .kf__ph .phwrap,
+.run--scrub .stage__mat .kf__ph picture { display: block; block-size: 100%; }
+.run--scrub .stage__mat .kf__ph img {
+  inline-size: 100%; block-size: 100%; object-fit: contain;
+}
+/* A pair from two different bodies carries a capture line under each in the plates
+   edition. In the scrub the stage's own readout and its second row print exactly those
+   numbers, so the captions would be the same six numbers twice. */
+.run--scrub .stage__mat figcaption { display: none; }
+.run--scrub .stage__egg { position: absolute; inset: 0; display: flex;
+  align-items: flex-end; gap: var(--s-5); padding: var(--s-6); }
+.egg--live { position: relative; inline-size: 26%; aspect-ratio: 30 / 40; flex: none; }
+.egglayer { position: absolute; inset: 0; display: block; inline-size: 100%;
+  block-size: 100%; opacity: 0; }
+
+/* ---- the sentences ------------------------------------------------------------
+   All the keyframes' text blocks are stacked in one cell whose height is the tallest of
+   them, measured by the runtime after the fonts have loaded — CJK faces land late and
+   change every height on the page. */
+.run--scrub .stage__text { position: relative; }
+.run--scrub .stage__text > * {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%;
+  margin: 0; opacity: 0;
+}
+/* Scene 03's two frames each have their own sentence, and they occupy one slot in the
+   text block between the tag and the why — in flow, so the why sits under them, with the
+   sentences themselves stacked inside it and cross-fading as the frames swap. */
+.kf__callslot { position: relative; }
+.run--scrub .kf__callslot > .kf__call {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%;
+  margin: 0; opacity: 0;
+}
+
+/* The readout lives under the plan in the scrub edition (§3.1 row 3), so the copy of it
+   inside a moved text block would be a second one. */
+.run--scrub .stage__text .readout,
+.run--scrub .stage__text .kf__opening { display: none; }
+
+/* ---- the readout's strips -----------------------------------------------------
+   One line tall, hidden overflow, and the strip inside it translates by whole entries. A
+   cell whose value did not change between two states points at the same entry twice and
+   does not move at all. */
+.stage__readout { align-items: center; position: relative; min-block-size: 1lh; }
+/* The lens name is out of the flow, pinned to the readout's start. A plan keyframe
+   prints the lens's short name and no exposure number at all, and a frame keyframe
+   prints numbers and no lens name, so the two never show at once — in the flow its
+   strip would reserve 80px of empty column at every frame keyframe, and at a plan
+   keyframe the name would sit where the clock goes, in the middle of nothing. */
+.strip[data-c="lens"] { position: absolute; inset-inline-start: 0; inset-block-start: 0; }
+/* The strip's own height is written once by the runtime, out of its first entry: 1lh
+   here would be the READOUT's line-height, and the entries carry their own type size. */
+.strip { display: inline-block; overflow: hidden; vertical-align: top; }
+.strip__i { display: block; }
+.strip__i > * { display: block; block-size: 1lh; white-space: nowrap; }
+.strip .readout__f { line-height: 1lh; }
+.stage__opening { color: var(--ink-faint); margin-block-start: var(--s-3); }
+.readout--second { margin-block-start: var(--s-3); opacity: 0; }
+/* The live disc is one SVG circle at the largest pupil the pin shows, scaled down. A
+   non-scaling stroke keeps its outline 1px at every size, which a scaled border would
+   not — and a width that changed every frame would be a layout property. */
+.disc--live { border: 0; background: none; transform-origin: 50% 50%; }
+.disc--live > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.disc--live circle { fill: color-mix(in srgb, var(--accent) 25%, transparent);
+  stroke: var(--accent); stroke-width: 1; }
+
+/* ---- the index ----------------------------------------------------------------
+   The same five scenes in both pins: in pin A the last three are links forward, in pin B
+   the first two are links back. The current one is at --ink, the rest at --ink-faint. */
+.stage__index { display: flex; align-items: baseline; gap: var(--s-4) var(--s-6);
+  flex-wrap: wrap; }
+.stage__idx { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-5); list-style: none;
+  margin: 0; padding: 0; }
+.stage__idx a { font-family: var(--font-label); font-size: var(--fs-label);
+  letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--ink-faint);
+  text-decoration: none; display: inline-flex; gap: var(--s-2); }
+:lang(zh-Hans) .stage__idx a { text-transform: none; }
+.stage__idx a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.stage__idx i { font-style: normal; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stage__idx .is-on a { color: var(--ink); }
+.stage__skip { margin-inline-start: auto; color: var(--ink-faint); text-decoration: none; }
+.stage__skip:hover { color: var(--ink); text-decoration: underline; }
+
+/* ONE INDEX IS DRAWN PER EDITION, AND IT IS NOT THE SAME ONE.
+   The five scenes are listed twice in the DOM by design: once in flow at the section's
+   entrance (.run__index) and once inside each sticky stage (.stage__index). Both were
+   drawn in the scrub edition — the static list, and pin A's sticky copy 77px under it at
+   a different left indent, the two lists touching, for the 860px of scroll that pin A's
+   entrance takes. CLAUDE.md §2 asks how many times the build will print a label before
+   you add one; that count was done for the tags and not for this.
+   The sticky one is the index of this edition: it is on screen for the whole pin, it
+   marks the current scene (.is-on, written by runCues) and §3.1 puts the "Skip this
+   scene" link in it — which trap 27 made the only reachable skip link in scrub mode. So
+   the static one is not drawn here. In the plates edition (no JS, reduced motion) and in
+   step mode it is the other way round: .stage__index is display: none below, the stage
+   is `hidden` in the plates edition, and the static list is the only one there is.
+   This takes nothing away from assistive technology. The same five links, to the same
+   five ids, are in each pin's stage index, which trap 27 deliberately left out of
+   aria-hidden; dropping the duplicate removes one of four readings of the five scene
+   names rather than hiding anything that is only here. It also keeps the focus order
+   honest, which `visibility: hidden` on a list of links would not: a link nobody can
+   see must not take focus (runMove makes the same argument about the clipped plates'
+   skip links). */
+.run--scrub .run__index { display: none; }
+/* The space the hidden list used to hold open. .run__idx carries `margin: var(--s-7) 0 0`,
+   so in the plates and step editions the index's own leading is what separates the
+   section's lead from the scenes; with the list out of the flow the first pin's track
+   began 0px under run.plan_note and the sticky index sat against the caption. Same
+   leading, now in front of the track that owns the index in this edition. */
+.run--scrub .run__scenes { margin-block-start: var(--s-7); }
+
+/* ---- step mode (§4.8) ---------------------------------------------------------
+   Motion allowed, the scrub gate not met: phones, tablets, coarse pointers and short
+   windows. The plan is sticky at the top of the viewport at 42svh, full width, and one
+   card per keyframe scrolls under it in normal flow, so on a phone the photograph is the
+   largest thing on the screen. Nothing is tied to a scroll position, which is why a
+   mobile address bar appearing cannot desync it. */
+.run--step .stage {
+  position: sticky; inset-block-start: var(--masthead-h); z-index: 2;
+  background: var(--paper); padding-block: var(--s-3);
+  /* the same clip the scrub stage has. Without it the spill, which is inset -30% -20%,
+     reached 76px past the document at 375px wide; a phone answers horizontal overflow by
+     zooming the whole page out, so the symptom was a page rendered at 451 CSS px. */
+  overflow: hidden;
+}
+/* No spill in step mode and none in the plates edition (dark-and-type §3.4). The runtime
+   already holds its opacity at 0 there; this takes its box out of the layout too. */
+.run--step .spill { display: none; }
+.run--step .stage__mat, .run--step .stage__read, .run--step .stage__text,
+.run--step .stage__index { display: none; }
+.run--step .stage__plan { grid-column: 1 / -1; display: flex; flex-direction: column;
+  align-items: center; gap: var(--s-2); }
+/* 42svh tall and 6:5, so the width follows the height — the runtime caps --plan-w at
+   42svh × 1.2. Given a block-size instead, the plan was 810 × 336 at 900px wide and the
+   bottom two fifths of the floor were simply clipped away. */
+.run--step .stage .plan { inline-size: var(--plan-w, 100%); }
+.run--step .kf__plan { display: none; }
+.run--step .scene { padding-block-start: var(--s-7); }
+.run--step .kf { min-block-size: 62svh; }
+/* Except the pack-and-leave plate, which step mode does not have. §4.8 is one card per
+   KEYFRAME under a sticky plan, and this plate is a mid-transition still that names no
+   keyframe: the rule above already hides the only thing in it, so the 62svh floor left
+   496px of empty card between scene 01 and scene 02 on the edition phones get, and the
+   tag it carries for the other two editions would be a label with nothing under it.
+
+   This is the one place `display: none` is right rather than trap 27's mistake, and the
+   reason is that it takes nothing out of the accessibility tree that step mode had: the
+   plan inside it is already `display: none` here, so in step mode this plate has never
+   contributed a string. The plates edition and the scrub edition both show it. */
+.run--step .kf--plan-only { display: none; }
+
+/* ---- the plates edition's own hosts ------------------------------------------
+   The static plans keep their inline insets, so these base boxes must not reach them:
+   every rule above is scoped to .stage, and nothing in the plates edition is. */

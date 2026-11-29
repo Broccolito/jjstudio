@@ -37,13 +37,13 @@ is in [`docs/design/dark-and-type.md`](../../docs/design/dark-and-type.md).
 |---|---|---|---|---|---|
 | `plus-jakarta-sans-latin-roman.woff2` | Plus Jakarta Sans, roman | 2.071 | `wght` 200–800 | 450 | 37.1 KiB |
 | `plus-jakarta-sans-latin-italic.woff2` | Plus Jakarta Sans, italic | 2.071 | `wght` 200–800 | 450 | 40.3 KiB |
-| `noto-sans-sc-subset.woff2` | Noto Sans SC | 2.004-H2 | `wght` 100–900 | 870 (316 Han) | 147.4 KiB |
+| `noto-sans-sc-subset.woff2` | Noto Sans SC | 2.004-H2 | `wght` 100–900 | 976 (421 Han) | 174.1 KiB |
 
-**224.8 KiB in all (230 KB), down from 689.2 KiB (706 KB)** for the retired Newsreader
+**251.4 KiB in all (257 KB), down from 689.2 KiB (706 KB)** for the retired Newsreader
 roman + italic, Inter and Noto Serif SC — a 67% cut, and one fewer file. No page loads all
 three: measured on the built pages, an English first view fetches 77.3 KiB of font (roman,
 then the italic when the pull-quote comes into the DOM) and never touches the Chinese file;
-a Chinese first view fetches 184.5 KiB (the CJK subset and the roman) and never touches the
+a Chinese first view fetches 211.2 KiB (the CJK subset and the roman) and never touches the
 italic.
 
 Neither face has an `opsz` axis — no candidate that cleared the figure-set requirement had
